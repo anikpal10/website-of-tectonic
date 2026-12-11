@@ -1,0 +1,394 @@
+{
+  "brand": {
+    "name": "TECTONIC",
+    "tagline": "Build an AI Team Before Your Coffee Cools.",
+    "description": "The AI agent workspace to design, visualize, and supervise intelligent AI teams.",
+    "headline": "Build an AI Team Before Your Coffee Cools.",
+    "subheadline": "Describe what you need in plain language—Tectonic Architect generates structured multi-agent teams, writes verified code, attaches tools and knowledge, and visualizes every step inside a real-time 3D Studio."
+  },
+  "navigation": [
+    { "label": "Features", "sectionId": "features" },
+    { "label": "Workspace", "sectionId": "showcase" },
+    { "label": "How It Works", "sectionId": "how-it-works" },
+    { "label": "Use Cases", "sectionId": "use-cases" },
+    { "label": "Pricing", "sectionId": "pricing" },
+    { "label": "FAQ", "sectionId": "faq" }
+  ],
+  "urls": {
+    "APP_BUILD_URL": "",
+    "APP_LOGIN_URL": "",
+    "CONTACT_EMAIL": "",
+    "DOCUMENTATION_URL": "",
+    "LINKEDIN_URL": "",
+    "YOUTUBE_URL": "",
+    "GITHUB_URL": "",
+    "X_URL": "",
+    "ABOUT_URL": "",
+    "CUSTOMER_STORIES_URL": "",
+    "TUTORIALS_URL": "",
+    "PRIVACY_URL": "",
+    "TERMS_URL": ""
+  },
+  "hero": {
+    "primaryCta": "Request Early Access",
+    "secondaryCta": "Explore Workspace",
+    "valueStatements": [
+      "Turn a one-line prompt into a multi-agent team.",
+      "Observe live execution inside a real-time 3D AI office.",
+      "Inspect code, guardrails, tools, and output in one studio."
+    ]
+  },
+  "features": {
+    "heading": "Everything You Need to Build Your Own AI Team.",
+    "description": "From a single sentence to a verified multi-agent system—Tectonic unifies conversational creation, code synthesis, real-time 3D observability, and safety guardrails.",
+    "items": [
+      {
+        "title": "Conversational Agent Creation",
+        "description": "Describe your goal in everyday language and let Tectonic Architect map requirements, design agent cards, and synthesize a structured agent team automatically.",
+        "icon": "Sparkles",
+        "tag": "Architect Studio"
+      },
+      {
+        "title": "Multi-Agent Collaboration",
+        "description": "Spin up coordinated sub-agents with clear delegation paths—so research, generation, and review happen seamlessly across your workspace.",
+        "icon": "Network",
+        "tag": "3D Blueprint Sync"
+      },
+      {
+        "title": "Short & Long-Term Memory",
+        "description": "Preserve context across sessions with dedicated short-term and persistent memory stations so agents retain project continuity.",
+        "icon": "MemoryStick",
+        "tag": "Context"
+      },
+      {
+        "title": "Connected Tools & Codegen",
+        "description": "Register external tools, generate clean project files, and verify AST & module readiness before putting your team to work.",
+        "icon": "PlugZap",
+        "tag": "Build & Tools"
+      },
+      {
+        "title": "Agentic Knowledge & RAG",
+        "description": "Ground responses in your own brand docs, playbooks, and workspace knowledge base with traceable source lookups.",
+        "icon": "Library",
+        "tag": "Knowledge"
+      },
+      {
+        "title": "Autopilot Workflows",
+        "description": "Run end-to-end multi-step initiatives automatically—from prompt intake to verified deliverable—while keeping every step visible.",
+        "icon": "Workflow",
+        "tag": "Automation"
+      },
+      {
+        "title": "Real-Time 3D Office Trace",
+        "description": "See agents walk between workstations—Thinking, Calling Tools, Delegating, and Verifying—with millisecond step telemetry.",
+        "icon": "ListChecks",
+        "tag": "Observability"
+      },
+      {
+        "title": "Built-In Safety Guardrails",
+        "description": "Every input and tool call passes through inspectable guardrail checkpoints with clear ALLOW and review status indicators.",
+        "icon": "ShieldCheck",
+        "tag": "Governance"
+      },
+      {
+        "title": "Saved Thread History",
+        "description": "Switch cleanly between ongoing conversations, review past runs, and iterate on agent behavior without losing state.",
+        "icon": "History",
+        "tag": "Continuity"
+      },
+      {
+        "title": "Light & Dark Studio Modes",
+        "description": "Work comfortably in crisp daylight or obsidian dark workspace views with instant live sandbox inspection.",
+        "icon": "Users",
+        "tag": "Workspace"
+      }
+    ]
+  },
+  "showcase": {
+    "heading": "Inside the Tectonic Agent Studio.",
+    "description": "Every screen shown below is captured directly from the live Tectonic workspace—combining conversational building with real-time 3D execution visibility.",
+    "panels": [
+      {
+        "id": "architect",
+        "title": "Tectonic Architect",
+        "description": "Turn one sentence into a full multi-agent specification—mapping Orchestrator, Intent, Requirements, Agent Cards, and Critic review live.",
+        "image": "/assets/images/captures/02-architect-synth.webp"
+      },
+      {
+        "id": "workspace",
+        "title": "Studio Workspace",
+        "description": "Start from a pre-built specialist team, launch the 7-step Architect, or explore a live 3D simulation in Light or Dark Studio mode.",
+        "image": "/assets/images/captures/01-launchpad-light.webp"
+      },
+      {
+        "id": "inspector",
+        "title": "Agent & Code Inspector",
+        "description": "Inspect generated project files, AST verification, plan compliance, sub-agent counts, and registered tools before launching in Sandbox.",
+        "image": "/assets/images/captures/04-team-ready.webp"
+      },
+      {
+        "id": "activity",
+        "title": "Guardrails & 3D Trace",
+        "description": "Follow agents routing through Guardrails (ALLOW), Agentic RAG knowledge lookups, and tool execution with millisecond step logs.",
+        "image": "/assets/images/captures/06-guardrails-live.webp"
+      },
+      {
+        "id": "roster",
+        "title": "Deliverables & Roster",
+        "description": "Coordinate specialist agents to ship real outputs—from brand posters and launch copy to structured reports—ready to preview and export.",
+        "image": "/assets/images/captures/08-final-delivery.webp"
+      }
+    ]
+  },
+  "howItWorks": {
+    "heading": "From One Sentence to a Verified AI Team in Five Steps.",
+    "description": "Describe the outcome you want—Tectonic handles architecture, code generation, tool wiring, and live execution tracking.",
+    "cta": "Request Early Access",
+    "steps": [
+      {
+        "title": "Describe the Goal",
+        "description": "Tell Tectonic Architect what team you want to create—whether a brand launch squad, support navigator, or research analyst."
+      },
+      {
+        "title": "Architect Designs Blueprint",
+        "description": "Orchestrator, Intent, Requirements, and Agent Card stations design your specialist roster in real time."
+      },
+      {
+        "title": "Codegen & Tools Wired",
+        "description": "Tectonic writes the project files, verifies AST structure, and binds tools and knowledge sources automatically."
+      },
+      {
+        "title": "Test Live in 3D & Sandbox",
+        "description": "Chat directly with your new agent team while observing guardrails, memory lookups, and delegations in the 3D Studio."
+      },
+      {
+        "title": "Deliver & Iterate",
+        "description": "Review generated assets and structured responses, open in Sandbox, or refine instructions with one click."
+      }
+    ]
+  },
+  "useCases": {
+    "heading": "One Platform. Built for Every Workstream.",
+    "description": "Deploy focused agents tailored to the exact knowledge, tools, and guardrails each team relies on.",
+    "items": [
+      {
+        "title": "Brand & Creative Launch",
+        "category": "Creative",
+        "description": "Coordinate strategy, copywriting, and image generation teams to ship cohesive campaign assets fast.",
+        "beneficiaries": "Founders, brand & marketing teams",
+        "value": "Turn a brand goal into visuals, copy, and launch assets."
+      },
+      {
+        "title": "Customer Support",
+        "category": "Support",
+        "description": "Resolve customer inquiries using verified product documentation and clear escalation rules.",
+        "beneficiaries": "Support teams & founders",
+        "value": "Faster response drafts grounded in official policy."
+      },
+      {
+        "title": "Deep Research",
+        "category": "Analysis",
+        "description": "Synthesize complex briefs, compare source documents, and organize structured findings.",
+        "beneficiaries": "Analysts, researchers & operators",
+        "value": "Turn scattered inputs into clear, traceable summaries."
+      },
+      {
+        "title": "Business Automation",
+        "category": "Operations",
+        "description": "Standardize repeatable multi-step routines across connected tools and shared files.",
+        "beneficiaries": "Operations & scaling teams",
+        "value": "Consistent execution with full step-by-step visibility."
+      },
+      {
+        "title": "Personal Assistants",
+        "category": "Productivity",
+        "description": "Keep ongoing threads, follow-ups, and personal reference materials neatly organized.",
+        "beneficiaries": "Solo builders & executives",
+        "value": "One workspace for context, drafts, and continuity."
+      },
+      {
+        "title": "Sales Enablement",
+        "category": "Revenue",
+        "description": "Prepare prospect briefs, surface product answers, and maintain deal context across threads.",
+        "beneficiaries": "Account & revenue teams",
+        "value": "Better preparation and faster follow-through."
+      },
+      {
+        "title": "Knowledge Assistants",
+        "category": "Knowledge",
+        "description": "Create internal Q&A specialists anchored directly to company handbooks and SOPs.",
+        "beneficiaries": "Internal teams & domain experts",
+        "value": "Make institutional knowledge easy to query."
+      },
+      {
+        "title": "Multi-Agent Engineering",
+        "category": "Multi-Agent",
+        "description": "Generate, inspect, and debug specialized sub-agent teams with live AST and trace telemetry.",
+        "beneficiaries": "Builders & technical teams",
+        "value": "Full code and runtime transparency in one studio."
+      }
+    ]
+  },
+  "security": {
+    "heading": "Stay in Control of Your AI Team.",
+    "description": "Agents should never be black boxes. Tectonic puts guardrails, code inspection, tool boundaries, and live runtime telemetry front and center.",
+    "items": [
+      {
+        "title": "Real-Time Guardrail Checks",
+        "description": "Every prompt and tool invocation logs explicit policy evaluations like guardrails.check: ALLOW."
+      },
+      {
+        "title": "Visible 3D Activity Traces",
+        "description": "Track every delegation, memory lookup, and module call across your workspace."
+      },
+      {
+        "title": "Inspectable Code & Prompts",
+        "description": "Review generated Python files, AST checks, agent cards, and system instructions anytime."
+      },
+      {
+        "title": "Explicit Tool Permissions",
+        "description": "See every bound tool and sandbox boundary before deploying an agent team."
+      },
+      {
+        "title": "Plan Compliance & Limits",
+        "description": "Built-in compliance tracking ensures sub-agent counts and spend stay within clear limits."
+      },
+      {
+        "title": "Live Debug & Monitor Tabs",
+        "description": "Jump straight from Studio to Build, Monitor, Debug, and Platform views without switching tools."
+      }
+    ]
+  },
+  "pricing": {
+    "heading": "Simple Plans That Scale With Your Team.",
+    "description": "Start building your first agent for free during early access, then expand as your multi-agent team grows.",
+    "plans": [
+      {
+        "name": "Starter",
+        "badge": "Individual",
+        "price": "Free",
+        "period": "to get started",
+        "description": "For individuals exploring Tectonic Studio and building their first conversational AI agents.",
+        "features": [
+          "Tectonic Architect conversational builder",
+          "Real-time 3D Office workspace view",
+          "Project file & knowledge attachments",
+          "Step-by-step trace inspection"
+        ],
+        "cta": "Join Early Access"
+      },
+      {
+        "name": "Professional",
+        "badge": "Most Popular",
+        "price": "Early Access",
+        "period": "priority onboarding",
+        "description": "For builders and growing teams orchestrating up to 10 sub-agents with full codegen & guardrails.",
+        "features": [
+          "Everything in Starter",
+          "Multi-agent team coordination (up to 10 sub-agents)",
+          "Automated Python codegen & AST inspection",
+          "Connected tools, API keys & Live Sandbox",
+          "Priority safety guardrails & trace history"
+        ],
+        "cta": "Request Pro Access",
+        "featured": true
+      },
+      {
+        "name": "Enterprise",
+        "badge": "Organization",
+        "price": "Custom",
+        "period": "tailored deployment",
+        "description": "For organizations adopting Tectonic with dedicated onboarding, governance, and support.",
+        "features": [
+          "Everything in Professional",
+          "Dedicated workspace onboarding",
+          "Custom integration & governance review",
+          "Priority engineering support"
+        ],
+        "cta": "Contact Sales"
+      }
+    ]
+  },
+  "faq": {
+    "heading": "Frequently Asked Questions.",
+    "description": "Clear answers on how Tectonic works, what the 3D Studio visualizes, and how you inspect your agents.",
+    "items": [
+      {
+        "question": "What is Tectonic?",
+        "answer": "Tectonic is an AI Agent Studio where you create, code-generate, test, and supervise multi-agent AI teams through natural conversation—paired with a live 3D Isometric AI Office that visualizes every step."
+      },
+      {
+        "question": "How is Tectonic different from a standard AI chatbot?",
+        "answer": "Instead of chatting with a single assistant in isolation, Tectonic builds structured multi-agent teams with dedicated Agent Cards, generated code files, attached knowledge, guardrail checks, and real-time 3D execution traces."
+      },
+      {
+        "question": "Do I need programming experience to create an agent team?",
+        "answer": "No. You describe your goal in one sentence to Tectonic Architect, and Tectonic handles requirements, designs the specialist sub-agents, writes the underlying project files, and makes everything ready to chat with."
+      },
+      {
+        "question": "Can developers still inspect and customize the generated code?",
+        "answer": "Yes. You can inspect generated files, review AST checks, open teams in the Live Sandbox, and monitor runtime traces in the Build, Monitor, and Debug views."
+      },
+      {
+        "question": "What does the 3D Office view actually show?",
+        "answer": "The 3D Office maps directly to live agent activity—highlighting Orchestrator thinking, tool calls, short-term memory, Agentic RAG lookups, guardrails checks, and inter-agent delegations in real time."
+      },
+      {
+        "question": "Can my agents generate assets and use external tools?",
+        "answer": "Yes. Agents can connect to knowledge bases, registered tools, and multimodal generation capabilities while respecting explicit guardrail and compliance policies."
+      },
+      {
+        "question": "Can I switch between Light and Dark studio modes?",
+        "answer": "Yes. Both the Tectonic Agent Studio and this website support full Light and Dark themes that adapt cleanly to your preference."
+      },
+      {
+        "question": "How do I get access to Tectonic?",
+        "answer": "Use the Request Early Access form below to share what you'd like to build and receive an onboarding invite or schedule a live demo."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Let's Build Something Intelligent Together.",
+    "description": "Want early access to Tectonic Agent Studio, a live demo for your team, or answers about custom deployments? Send us a note.",
+    "form": {
+      "name": "Full Name",
+      "email": "Work Email",
+      "company": "Company (optional)",
+      "subject": "Topic",
+      "message": "How can we help?",
+      "submit": "Send Inquiry"
+    },
+    "fallbackMessage": "Submit your details to request early access or schedule a product demo."
+  },
+  "finalCta": {
+    "headline": "Your Next Great Idea Deserves Its Own AI Team.",
+    "description": "Start with one sentence. Let Tectonic Architect build your specialist team, verify the guardrails, and bring your 3D AI office to life.",
+    "primary": "Request Early Access",
+    "secondary": "Book a Live Demo"
+  },
+  "footer": {
+    "copyright": "© 2026 TECTONIC. All rights reserved.",
+    "columns": {
+      "product": [
+        "Features",
+        "Workspace",
+        "How It Works",
+        "Use Cases",
+        "Pricing"
+      ],
+      "company": [
+        "Contact",
+        "FAQ"
+      ],
+      "resources": [
+        "Studio Architecture",
+        "Interactive Sandbox",
+        "Security & Control"
+      ],
+      "legal": [
+        "Privacy Policy",
+        "Terms of Service"
+      ]
+    }
+  }
+}

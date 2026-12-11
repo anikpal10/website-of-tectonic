@@ -1,0 +1,7 @@
+<svg width="240" height="56" viewBox="0 0 240 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M8 14L26 6L44 14L26 22L8 14Z" fill="#153C2B"/>
+  <path d="M13 25L26 19.5L39 25L26 30.5L13 25Z" fill="#8FBF72"/>
+  <path d="M19.5 33L26 29.5L32.5 33V45L26 48.5L19.5 45V33Z" fill="#0B241B"/>
+  <path d="M41 7L42.2 9.4L44.6 10.6L42.2 11.8L41 14.2L39.8 11.8L37.4 10.6L39.8 9.4L41 7Z" fill="#E69A55"/>
+  <text x="58" y="35" fill="#17231D" font-family="Manrope, Inter, system-ui, sans-serif" font-weight="800" font-size="22" letter-spacing="0.16em">TECTONIC</text>
+</svg>

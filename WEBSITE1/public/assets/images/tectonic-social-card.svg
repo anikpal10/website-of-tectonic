@@ -1,0 +1,16 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#090D16"/>
+  <circle cx="240" cy="110" r="240" fill="#4F46E5" fill-opacity="0.22"/>
+  <circle cx="980" cy="500" r="260" fill="#06B6D4" fill-opacity="0.16"/>
+  <rect x="84" y="84" width="1032" height="462" rx="28" fill="#0F172A" fill-opacity="0.72" stroke="#1E293B" stroke-width="2"/>
+  <path d="M138 144L168 134L190 146L160 156L138 144Z" fill="#00F0FF"/>
+  <path d="M142 160L172 150L194 162L164 172L142 160Z" fill="#8B5CF6"/>
+  <text x="212" y="164" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="5">TECTONIC</text>
+  <text x="138" y="256" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="800">Build an AI Team</text>
+  <text x="138" y="320" fill="#00F0FF" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="800">Before Your Coffee Cools.</text>
+  <text x="138" y="396" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="400">Google ADK Python Codegen · Dual-Critic Quality Gate · FinOps Budget Controls</text>
+  <rect x="138" y="446" width="248" height="44" rx="22" fill="#8B5CF6" fill-opacity="0.18" stroke="#8B5CF6" stroke-opacity="0.5"/>
+  <text x="164" y="474" fill="#DDD6FE" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600">Critic Score: 98/100</text>
+  <rect x="404" y="446" width="254" height="44" rx="22" fill="#00F0FF" fill-opacity="0.14" stroke="#00F0FF" stroke-opacity="0.45"/>
+  <text x="430" y="474" fill="#00F0FF" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="600">FinOps Cap: $10/mo</text>
+</svg>
