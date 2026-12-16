@@ -634,3 +634,27 @@ FAM | META SEQ | SST SEQ         | RANGE
   3 | 00000315 | 00000311 SST    | [==================================================================================================] | 0281b6012180ab6f-ff202510a8610e94 (0 MiB, fresh, 5429 bytes, 415 entries, 270 tombstones)
   2 | 00000316 | 00000312 SST    | [==================================================================================================] | 0003b9b17e8dd1ed-fffd70d633fc8c98 (3 MiB, fresh, 3650623 bytes, 16191 entries, 270 tombstones)
   1 | 00000317 | 00000310 SST    | [==================================================================================================] | 00010e634568a428-fffd70d633fc8c98 (1 MiB, fresh, 1687561 bytes, 23199 entries, 270 tombstones)
+Time 2026-12-16T17:24:39.1617064Z
+Commit 00000325 483 keys in 10ms 973µs 300ns
+FAM | META SEQ | SST SEQ         | RANGE
+  0 | 00000322 | 00000321 SST    |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb (0 MiB, fresh, 38 bytes, 1 entries, 0 tombstones)
+  3 | 00000323 | 00000320 SST    |   [================================================================================================] | 06bc6b8b4522c436-fe0e503514c29331 (0 MiB, fresh, 321 bytes, 24 entries, 24 tombstones)
+  2 | 00000324 | 00000319 SST    |    [=============================================================================================]   | 07df08ad3ce69c85-f8964ff95c074678 (0 MiB, fresh, 46063 bytes, 38 entries, 24 tombstones)
+  1 | 00000325 | 00000318 SST    | [==================================================================================================] | 00434c75c485e6a1-ffb312ea66cb0fd6 (0 MiB, fresh, 285407 bytes, 420 entries, 24 tombstones)
+  0 | 00000327 | Compaction:
+  0 | 00000327 | MERGE (1 keys):
+  0 | 00000327 | 00000264 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000327 | 00000270 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000327 | 00000285 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000327 | 00000293 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000327 | 00000305 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000327 | 00000313 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000327 | 00000321 INPUT  |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb
+  0 | 00000327 | 00000326 OUTPUT |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb (compacted)
+Time 2026-12-16T17:24:39.1916138Z
+Commit 00000328 1 keys in 13ms 395µs 400ns
+FAM | META SEQ | SST SEQ         | RANGE
+  0 | 00000327 | 00000326 SST    |                                                                             O                        | c44bdff4074eecdb-c44bdff4074eecdb (0 MiB, compacted, 38 bytes, 1 entries, 0 tombstones)
+  0 | 00000327 | 00000264 00000270 00000285 00000293 00000305 00000313 00000321 OBSOLETE SST
+    |          | 00000264 00000270 00000285 00000293 00000305 00000313 00000321 SST DELETED
+    |          | 00000265 00000271 00000286 00000294 00000306 00000314 00000322 META DELETED
