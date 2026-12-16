@@ -1,153 +1,176 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, BookOpen, Menu, X } from 'lucide-react'
-import { API_DOCS_URL, DEPLOYED_PRODUCT_URL, NAV_LINKS } from '../config/siteConfig'
-import type { StudioTheme } from '../hooks/useStudioTheme'
-import { cn } from '../utils/classNames'
-import { TectonicLogo } from './TectonicLogo'
-import { ThemeToggle } from './ThemeToggle'
+'use client'
+
+import { useState } from 'react'
+import { ArrowRight, Menu, X } from 'lucide-react'
+import { TectonicMark } from './TectonicMark'
 
 type NavbarProps = {
-  theme: StudioTheme
-  onChangeTheme: (next: StudioTheme) => void
+  onOpenSignIn: () => void
+  onOpenStudio: () => void
+  onSelectPlatformSlide: (idx: number) => void
 }
 
-export function Navbar({ theme, onChangeTheme }: NavbarProps) {
-  const [hidden, setHidden] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const lastY = useRef(0)
-
-  useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY
-      setIsScrolled(y > 24)
-
-      const delta = y - lastY.current
-      if (y > 90 && delta > 6) {
-        setHidden(true)
-      } else if (delta < -5 || y <= 90) {
-        setHidden(false)
-      }
-      lastY.current = y
-    }
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
-    if (!mobileOpen) return
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileOpen(false)
-    }
-    window.addEventListener('keydown', handleEsc)
-    return () => window.removeEventListener('keydown', handleEsc)
-  }, [mobileOpen])
+export function Navbar({
+  onOpenSignIn,
+  onOpenStudio,
+  onSelectPlatformSlide,
+}: NavbarProps) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <header
-      className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
-        hidden ? '-translate-y-full' : 'translate-y-0',
-        isScrolled
-          ? 'border-b border-zinc-200 bg-white/90 py-3 shadow-sm backdrop-blur-lg dark:border-zinc-800 dark:bg-[#09090B]/90'
-          : 'border-b border-zinc-200/70 bg-white/75 py-4 backdrop-blur-md dark:border-zinc-800/70 dark:bg-[#09090B]/70',
-      )}
-    >
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        <a href="#top" aria-label="Tectonic Studio Home" className="rounded-lg">
-          <TectonicLogo size="sm" />
-        </a>
-
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-7 lg:flex">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-xs font-semibold tracking-[0.03em] text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="hidden items-center gap-3 lg:flex">
-          <ThemeToggle theme={theme} onChangeTheme={onChangeTheme} />
-
-          <a
-            href={API_DOCS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-transparent px-4 py-2 text-xs font-semibold text-zinc-900 transition-colors hover:border-zinc-900 dark:border-zinc-700 dark:text-zinc-100 dark:hover:border-zinc-400"
-          >
-            <BookOpen className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" aria-hidden="true" />
-            <span>View Docs</span>
+    <header className="sticky top-0 z-50 border-b border-[#E2E8F0] bg-white/80 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10">
+        <div className="flex items-center gap-2.5">
+          <a href="#launchpad" aria-label="Tectonic Agent Builder Studio Home">
+            <TectonicMark size="sm" />
           </a>
-
-          <a
-            href={DEPLOYED_PRODUCT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2 text-xs font-semibold text-zinc-50 transition-all hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
-          >
-            <span>Launch Tectonic Studio</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          <span className="hidden rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-tight text-slate-600 sm:inline-flex">
+            Agent Builder Studio
+          </span>
         </div>
 
-        <button
-          type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-zinc-200 bg-zinc-100 text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 lg:hidden"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-campus-nav"
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setMobileOpen((prev) => !prev)}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden items-center gap-5 text-xs font-medium text-slate-600 xl:flex"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+          <a href="#launchpad" className="transition-colors hover:text-[#0B1120]">
+            Launchpad
+          </a>
+          <a href="#living-office" className="transition-colors hover:text-[#0B1120]">
+            Living 3D Office
+          </a>
+          <button
+            type="button"
+            onClick={() => onSelectPlatformSlide(1)}
+            className="transition-colors hover:text-[#0B1120]"
+          >
+            Human-in-the-Loop
+          </button>
+          <button
+            type="button"
+            onClick={() => onSelectPlatformSlide(2)}
+            className="transition-colors hover:text-[#0B1120]"
+          >
+            Tri-Route Models
+          </button>
+          <button
+            type="button"
+            onClick={() => onSelectPlatformSlide(3)}
+            className="transition-colors hover:text-[#0B1120]"
+          >
+            Projects
+          </button>
+          <button
+            type="button"
+            onClick={() => onSelectPlatformSlide(4)}
+            className="transition-colors hover:text-[#0B1120]"
+          >
+            Pricing
+          </button>
+        </nav>
+
+        <div className="flex items-center gap-2.5">
+          <span className="hidden items-center gap-1.5 rounded-full border border-[#10B981]/30 bg-[#ECFDF5] px-3 py-1 font-mono text-[10px] font-semibold text-emerald-700 md:inline-flex">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#10B981]" />
+            Tri-Route 3D Sync
+          </span>
+
+          <button
+            type="button"
+            onClick={onOpenSignIn}
+            className="hidden rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 sm:inline-flex"
+          >
+            Sign In
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenStudio}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#06B6D4] px-3.5 py-1.5 text-xs font-bold text-[#0B1120] shadow-xs transition-all hover:bg-[#0891B2] hover:text-white"
+          >
+            <span>Open Studio</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label="Toggle navigation menu"
+            className="rounded-lg border border-[#E2E8F0] p-1.5 text-slate-700 xl:hidden"
+          >
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
       </div>
 
-      {mobileOpen ? (
-        <div
-          id="mobile-campus-nav"
-          className="border-t border-zinc-200 bg-white px-5 pb-6 pt-4 shadow-2xl dark:border-zinc-800 dark:bg-[#09090B] lg:hidden"
-        >
-          <div className="mb-3 flex justify-start">
-            <ThemeToggle theme={theme} onChangeTheme={onChangeTheme} />
-          </div>
-          <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-zinc-900 hover:bg-zinc-100 dark:text-zinc-100 dark:hover:bg-zinc-900"
-              >
-                {link.label}
-              </a>
-            ))}
+      {mobileMenuOpen ? (
+        <div className="border-t border-[#E2E8F0] bg-white px-4 py-4 xl:hidden">
+          <nav className="flex flex-col gap-3 text-sm font-medium text-slate-700">
+            <a
+              href="#launchpad"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg px-2 py-1 hover:bg-slate-50"
+            >
+              Launchpad
+            </a>
+            <a
+              href="#living-office"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-lg px-2 py-1 hover:bg-slate-50"
+            >
+              Living 3D Office
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false)
+                onSelectPlatformSlide(1)
+              }}
+              className="rounded-lg px-2 py-1 text-left hover:bg-slate-50"
+            >
+              Human-in-the-Loop
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false)
+                onSelectPlatformSlide(2)
+              }}
+              className="rounded-lg px-2 py-1 text-left hover:bg-slate-50"
+            >
+              Tri-Route Models
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false)
+                onSelectPlatformSlide(3)
+              }}
+              className="rounded-lg px-2 py-1 text-left hover:bg-slate-50"
+            >
+              Projects
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false)
+                onSelectPlatformSlide(4)
+              }}
+              className="rounded-lg px-2 py-1 text-left hover:bg-slate-50"
+            >
+              Pricing
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false)
+                onOpenSignIn()
+              }}
+              className="mt-1 rounded-lg border border-[#E2E8F0] px-3 py-2 text-left text-xs font-semibold text-slate-800"
+            >
+              Sign In
+            </button>
           </nav>
-          <div className="mt-4 flex flex-col gap-2.5 border-t border-zinc-200 pt-4 dark:border-zinc-800">
-            <a
-              href={API_DOCS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-center gap-2 rounded-full border border-zinc-300 px-5 py-2.5 text-xs font-semibold text-zinc-900 dark:border-zinc-700 dark:text-zinc-100"
-            >
-              <span>View Docs</span>
-            </a>
-            <a
-              href={DEPLOYED_PRODUCT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-center gap-2 rounded-full bg-zinc-950 px-5 py-3 text-xs font-semibold text-zinc-50 dark:bg-zinc-50 dark:text-zinc-950"
-            >
-              <span>Launch Tectonic Studio</span>
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
         </div>
       ) : null}
     </header>

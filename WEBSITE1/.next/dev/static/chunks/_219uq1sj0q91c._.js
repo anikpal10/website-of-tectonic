@@ -1,0 +1,5 @@
+(globalThis["TURBOPACK_CHUNK_LISTS"] || (globalThis["TURBOPACK_CHUNK_LISTS"] = [])).push({
+    script: "object"==typeof document?document.currentScript:void 0,
+    chunks: ["static/chunks/src_app_globals_162hn9oqc8uss.css","static/chunks/node_modules_next_dist_11z0esw1whiw4._.js","static/chunks/src_components_ThreeLivingOffice_tsx_07rit72whm7xv._.js","static/chunks/src_1sxjl9r8-6w73._.js","static/chunks/node_modules_motion-dom_dist_es_0rt6h2e6xg0sm._.js","static/chunks/node_modules_framer-motion_dist_es_0o694ddvlhli3._.js","static/chunks/node_modules_gsap_0y9debiq88pkx._.js","static/chunks/node_modules_20494hzsk8l95._.js","static/chunks/node_modules_three_build_three_core_18d0oq6so9l-t.js","static/chunks/node_modules_three_build_three_module_03rsyo66totzs.js","static/chunks/node_modules_three_build_three_module_1_wgwg8fdd16a.js","static/chunks/node_modules_@react-three_fiber_dist_1vcc62tc-4_it._.js","static/chunks/node_modules_0g38u4n1tv5bl._.js","static/chunks/src_components_ThreeLivingOffice_tsx_0im13in0ql-zz._.js"],
+    source: "entry"
+});
