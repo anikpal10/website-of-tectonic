@@ -13,6 +13,7 @@ type ThreeLivingOfficeProps = {
   orbit360: boolean
   labelsMode: 'active' | 'all'
   hasErrorPulse: boolean
+  darkMode?: boolean
   onSelectStation: (idx: number) => void
   fallback2D: ReactNode
 }
@@ -520,6 +521,7 @@ function OfficeSceneContent({
   orbit360,
   labelsMode,
   hasErrorPulse,
+  darkMode = false,
   onSelectStation,
 }: Omit<ThreeLivingOfficeProps, 'fallback2D'>) {
   const controlsRef = useRef<OrbitControlsImpl>(null)
@@ -583,17 +585,20 @@ function OfficeSceneContent({
 
   return (
     <>
-      <color attach="background" args={['#F1EFEA']} />
-      <ambientLight intensity={1.25} />
+      <color attach="background" args={[darkMode ? '#060913' : '#F1EFEA']} />
+      <ambientLight intensity={darkMode ? 0.9 : 1.25} />
       <directionalLight
         castShadow
         position={[11, 16, 11]}
-        intensity={1.35}
+        intensity={darkMode ? 1.1 : 1.35}
         shadow-mapSize={[1024, 1024]}
       />
-      <directionalLight position={[-8, 6, -6]} intensity={0.45} color="#06B6D4" />
+      <directionalLight position={[-8, 6, -6]} intensity={darkMode ? 0.85 : 0.45} color="#06B6D4" />
 
-      <gridHelper args={[28, 28, '#D5D2CA', '#E5E2DA']} position={[0, 0, 0]} />
+      <gridHelper
+        args={[28, 28, darkMode ? '#1E293B' : '#D5D2CA', darkMode ? '#0F172A' : '#E5E2DA']}
+        position={[0, 0, 0]}
+      />
 
       <CentralOpenOffice
         activeIdx={activeIdx}
@@ -650,6 +655,7 @@ export default function ThreeLivingOffice({
   orbit360,
   labelsMode,
   hasErrorPulse,
+  darkMode = false,
   onSelectStation,
   fallback2D,
 }: ThreeLivingOfficeProps) {
@@ -667,6 +673,7 @@ export default function ThreeLivingOffice({
           orbit360={orbit360}
           labelsMode={labelsMode}
           hasErrorPulse={hasErrorPulse}
+          darkMode={darkMode}
           onSelectStation={onSelectStation}
         />
       </Canvas>

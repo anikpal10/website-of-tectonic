@@ -1,111 +1,77 @@
 'use client'
 
-import { useRef, useState } from 'react'
-import { AuthStudioModal } from '../components/AuthStudioModal'
-import { FooterCompareSection } from '../components/FooterCompareSection'
-import { HeroLaunchpad } from '../components/HeroLaunchpad'
-import {
-  LivingOfficeTour,
-  type LivingOfficeTourHandle,
-} from '../components/LivingOfficeTour'
+import { useEffect, useState } from 'react'
+import { BentoPlatformSection } from '../components/BentoPlatformSection'
+import { BottomCtaAndFooter } from '../components/BottomCtaAndFooter'
+import { ComparisonTableSection } from '../components/ComparisonTableSection'
+import { DeploymentSection } from '../components/DeploymentSection'
+import { FaqSection } from '../components/FaqSection'
+import { HeroShowcase, type StudioTabId } from '../components/HeroShowcase'
+import { MetricsStrip } from '../components/MetricsStrip'
 import { Navbar } from '../components/Navbar'
-import {
-  PlatformHorizontalDeck,
-  type PlatformDeckHandle,
-  type RouteModeChoice,
-} from '../components/PlatformHorizontalDeck'
-import { SpecialistAgentsSection } from '../components/SpecialistAgentsSection'
-import { MODEL_CATALOG } from '../data/tectonicData'
-import { useLenisGsapSync } from '../hooks/useLenisGsapSync'
+import { PricingSection } from '../components/PricingSection'
+import { StudioModal, type StudioModalMode } from '../components/StudioModal'
+import { WorkflowStepsSection } from '../components/WorkflowStepsSection'
+import { Workspace3DSection } from '../components/Workspace3DSection'
 
-export default function TectonicShowcasePage() {
-  useLenisGsapSync()
+export default function TectonicLandingPage() {
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark')
+  const [activeStudioTab, setActiveStudioTab] = useState<StudioTabId>('office')
+  const [modalMode, setModalMode] = useState<StudioModalMode>(null)
 
-  const [autopilot, setAutopilot] = useState(true)
-  const [routeMode, setRouteMode] = useState<RouteModeChoice>('tectonic-chosen')
-  const [selectedModelId, setSelectedModelId] = useState('gemini-4-argon')
-  const [autoTourActive, setAutoTourActive] = useState(false)
-  const [inspectedSlug, setInspectedSlug] = useState<string | null>(null)
-  const [modalMode, setModalMode] = useState<'signin' | 'studio' | null>(null)
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+  }, [theme])
 
-  const platformDeckRef = useRef<PlatformDeckHandle | null>(null)
-  const livingOfficeRef = useRef<LivingOfficeTourHandle | null>(null)
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }
 
-  const selectedModel = MODEL_CATALOG.find((m) => m.id === selectedModelId) ?? MODEL_CATALOG[1]
-  const activeRouteLabel =
-    routeMode === 'tectonic-chosen'
-      ? 'Auto-route'
-      : routeMode === 'tectonic-default'
-        ? 'Gemini 4 Hydrogen'
-        : selectedModel.name
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  const jumpToStudioTab = (tab: StudioTabId) => {
+    setActiveStudioTab(tab)
+    const el = document.getElementById('platform')
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
   }
 
   return (
-    <div className="relative min-h-screen bg-[#ECEAE4] text-[#0B1120]">
-      {/* Persistent Fixed Viewport Tectonic 3D Office Background Across All Sections */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
-      >
-        <img
-          src="/images/tectonic-office-clean-light.webp"
-          alt=""
-          className="h-full w-full scale-[1.03] object-cover object-center opacity-55"
-        />
-        <div className="absolute inset-0 bg-[#F8FAFC]/45 backdrop-blur-[1px]" />
-      </div>
-
+    <div className="min-h-screen bg-[var(--tectonic-bg)] text-[var(--tectonic-text)]">
       <Navbar
-        onOpenSignIn={() => setModalMode('signin')}
-        onOpenStudio={() => setModalMode('studio')}
-        onSelectPlatformSlide={(idx) => platformDeckRef.current?.scrollToSlide(idx)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onLaunchStudio={() => setModalMode('studio')}
       />
 
-      <main className="relative z-10">
-        <HeroLaunchpad
-          autopilot={autopilot}
-          activeRouteLabel={activeRouteLabel}
-          onToggleAutopilot={setAutopilot}
-          onOpenModelSelector={() => platformDeckRef.current?.scrollToSlide(2)}
+      <main>
+        <HeroShowcase
+          activeStudioTab={activeStudioTab}
+          onChangeStudioTab={setActiveStudioTab}
+          onStartBuilding={() => setModalMode('studio')}
+          onLaunchSandbox={() => jumpToStudioTab('sandbox')}
         />
 
-        <LivingOfficeTour
-          tourRef={livingOfficeRef}
-          autoTourActive={autoTourActive}
-          onSetAutoTour={setAutoTourActive}
-        />
+        <MetricsStrip />
 
-        {/* Pinned Horizontal Side-by-Side Platform Deck: Topology + Human Loop + Model Choosing + Projects + Pricing */}
-        <PlatformHorizontalDeck
-          deckRef={platformDeckRef}
-          routeMode={routeMode}
-          selectedModelId={selectedModelId}
-          inspectedSlug={inspectedSlug}
-          onChangeRouteMode={setRouteMode}
-          onSelectModel={setSelectedModelId}
-          onInspectSlug={setInspectedSlug}
-          onOpenStudio={() => setModalMode('studio')}
-        />
+        <Workspace3DSection onOpenBlueprintModal={() => setModalMode('blueprint')} />
 
-        {/* Seven Specialist Autonomous Agents After Side-by-Side Scrolling */}
-        <SpecialistAgentsSection
-          onSelectAgentChapter={(idx) => livingOfficeRef.current?.jumpToChapter(idx)}
-          onInspectStudio={() => scrollToSection('living-office')}
-        />
+        <WorkflowStepsSection />
 
-        <FooterCompareSection
-          onSelectPlatformSlide={(idx) => platformDeckRef.current?.scrollToSlide(idx)}
-        />
+        <BentoPlatformSection />
+
+        <DeploymentSection />
+
+        <ComparisonTableSection />
+
+        <PricingSection onSelectPlan={() => setModalMode('studio')} />
+
+        <FaqSection />
+
+        <BottomCtaAndFooter onLaunchStudio={() => setModalMode('studio')} />
       </main>
 
-      <AuthStudioModal
+      <StudioModal
         mode={modalMode}
         onClose={() => setModalMode(null)}
-        onJumpToLaunchpad={() => scrollToSection('launchpad')}
+        onJumpToSandbox={() => jumpToStudioTab('sandbox')}
       />
     </div>
   )

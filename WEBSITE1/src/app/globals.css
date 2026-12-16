@@ -1,41 +1,70 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: 'Instrument Serif', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-:root {
-  --canvas-light: #F8FAFC;
-  --canvas-white: #FFFFFF;
-  --obsidian-card: #0B1120;
-  --slate-hairline: #E2E8F0;
-  --accent-cyan: #06B6D4;
-  --accent-emerald: #10B981;
-  --accent-amber: #F59E0B;
-  --accent-violet: #8B5CF6;
+:root,
+[data-theme="dark"] {
+  --tectonic-bg: #060913;
+  --tectonic-bg-alt: #0B1021;
+  --tectonic-surface: #0F1629;
+  --tectonic-surface-elevated: #131B31;
+  --tectonic-surface-glass: rgba(15, 22, 41, 0.78);
+  --tectonic-border: rgba(255, 255, 255, 0.08);
+  --tectonic-border-strong: rgba(255, 255, 255, 0.14);
+  --tectonic-text: #F8FAFC;
+  --tectonic-text-secondary: #CBD5E1;
+  --tectonic-text-muted: #94A3B8;
+  --tectonic-grid-dot: rgba(148, 163, 184, 0.14);
+  --tectonic-grid-line: rgba(99, 102, 241, 0.06);
+  --tectonic-code-bg: #050812;
+  --tectonic-nav-bg: rgba(6, 9, 19, 0.82);
+  --tectonic-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.72);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --tectonic-bg: #F6F8FC;
+  --tectonic-bg-alt: #EEF2FA;
+  --tectonic-surface: #FFFFFF;
+  --tectonic-surface-elevated: #F8FAFC;
+  --tectonic-surface-glass: rgba(255, 255, 255, 0.86);
+  --tectonic-border: rgba(15, 23, 42, 0.09);
+  --tectonic-border-strong: rgba(15, 23, 42, 0.16);
+  --tectonic-text: #0B1021;
+  --tectonic-text-secondary: #334155;
+  --tectonic-text-muted: #64748B;
+  --tectonic-grid-dot: rgba(15, 23, 42, 0.09);
+  --tectonic-grid-line: rgba(99, 102, 241, 0.07);
+  --tectonic-code-bg: #0B1021;
+  --tectonic-nav-bg: rgba(246, 248, 252, 0.84);
+  --tectonic-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.1);
+  color-scheme: light;
 }
 
 @layer base {
   html {
-    background-color: var(--canvas-light);
-    color: #0F172A;
+    background-color: var(--tectonic-bg);
+    color: var(--tectonic-text);
     font-family: var(--font-sans);
+    scroll-behavior: smooth;
   }
 
   body {
     min-width: 320px;
-    background-color: var(--canvas-light);
-    color: #0F172A;
+    background-color: var(--tectonic-bg);
+    color: var(--tectonic-text);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   ::selection {
-    background-color: #06B6D4;
-    color: #0B1120;
+    background-color: rgba(6, 182, 212, 0.35);
+    color: #F8FAFC;
   }
 
   :where(a:any-link, button, summary, input, textarea, select):focus-visible {
@@ -44,68 +73,112 @@
   }
 }
 
-.architect-grid-bg {
-  background-color: #F8FAFC;
+.tectonic-grid-bg {
   background-image:
-    radial-gradient(circle, rgba(15, 23, 42, 0.08) 1px, transparent 1px),
-    linear-gradient(to right, rgba(226, 232, 240, 0.65) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(226, 232, 240, 0.65) 1px, transparent 1px);
-  background-size: 28px 28px, 28px 28px, 28px 28px;
+    radial-gradient(circle, var(--tectonic-grid-dot) 1px, transparent 1px),
+    linear-gradient(to right, var(--tectonic-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--tectonic-grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-.ticker-outline {
+.tectonic-glass-card {
+  background-color: var(--tectonic-surface);
+  border: 1px solid var(--tectonic-border);
+  box-shadow: var(--tectonic-shadow);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.tectonic-glass-card:hover {
+  border-color: rgba(99, 102, 241, 0.35);
+}
+
+.tectonic-elevated {
+  background-color: var(--tectonic-surface-elevated);
+  border: 1px solid var(--tectonic-border);
+}
+
+.tectonic-gradient-text {
+  background: linear-gradient(135deg, #A5B4FC 0%, #6366F1 42%, #06B6D4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
-  -webkit-text-stroke: 1.4px #0F172A;
 }
 
-@keyframes tectonic-ticker {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+[data-theme="light"] .tectonic-gradient-text {
+  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 45%, #0891B2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.animate-tectonic-ticker {
-  animation: tectonic-ticker 32s linear infinite;
+.tectonic-btn-gradient {
+  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 45%, #06B6D4 100%);
+  color: #FFFFFF;
+  box-shadow: 0 10px 30px -8px rgba(99, 102, 241, 0.55), 0 0 22px -6px rgba(6, 182, 212, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-@keyframes tectonic-station-blink {
+.tectonic-btn-gradient:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 36px -8px rgba(99, 102, 241, 0.72), 0 0 28px -4px rgba(6, 182, 212, 0.6);
+}
+
+@keyframes pulse-beacon {
   0%,
   100% {
-    opacity: 1;
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.72);
+    opacity: 0.95;
+    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.65);
   }
-  45% {
-    opacity: 0.35;
-    transform: scale(1.12);
-    box-shadow: 0 0 24px 8px rgba(6, 182, 212, 0.55);
+  50% {
+    transform: scale(1.1);
+    opacity: 0.55;
+    box-shadow: 0 0 24px 8px rgba(99, 102, 241, 0.4);
   }
 }
 
-.animate-station-blink {
-  animation: tectonic-station-blink 0.9s ease-in-out infinite;
+.animate-tectonic-beacon {
+  animation: pulse-beacon 1.6s ease-in-out infinite;
+}
+
+@keyframes dash-flow {
+  0% {
+    stroke-dashoffset: 32;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-tectonic-ticker,
-  .animate-station-blink {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-tectonic-beacon,
+  .animate-dash-flow {
     animation: none;
   }
 }
 
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F8FAFC;
+  background: var(--tectonic-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: rgba(148, 163, 184, 0.28);
   border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.5);
 }
