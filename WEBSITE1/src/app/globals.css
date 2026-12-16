@@ -5,43 +5,135 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* ==========================================================================
+   1. LIGHT THEME (DEFAULT — CRISP DAYLIGHT & COBALT)
+   ========================================================================== */
 :root,
-[data-theme="dark"] {
-  --tectonic-bg: #060913;
-  --tectonic-bg-alt: #0B1021;
-  --tectonic-surface: #0F1629;
-  --tectonic-surface-elevated: #131B31;
-  --tectonic-surface-glass: rgba(15, 22, 41, 0.78);
-  --tectonic-border: rgba(255, 255, 255, 0.08);
-  --tectonic-border-strong: rgba(255, 255, 255, 0.14);
-  --tectonic-text: #F8FAFC;
-  --tectonic-text-secondary: #CBD5E1;
-  --tectonic-text-muted: #94A3B8;
-  --tectonic-grid-dot: rgba(148, 163, 184, 0.14);
-  --tectonic-grid-line: rgba(99, 102, 241, 0.06);
-  --tectonic-code-bg: #050812;
-  --tectonic-nav-bg: rgba(6, 9, 19, 0.82);
-  --tectonic-shadow: 0 24px 60px -15px rgba(2, 6, 23, 0.72);
-  color-scheme: dark;
+[data-theme="light"] {
+  --tectonic-bg: #F8FAFC;
+  --tectonic-bg-alt: #F1F5F9;
+  --tectonic-surface: #FFFFFF;
+  --tectonic-surface-solid: #FFFFFF;
+  --tectonic-surface-elevated: #F8FAFC;
+  --tectonic-diagram-bg: #F8FAFC;
+  --tectonic-diagram-node: #FFFFFF;
+  --tectonic-border: #E2E8F0;
+  --tectonic-border-strong: #CBD5E1;
+  --tectonic-highlight-border: rgba(37, 99, 235, 0.45);
+  --tectonic-highlight-tint: rgba(37, 99, 235, 0.04);
+
+  --tectonic-text: #0F172A;
+  --tectonic-text-secondary: #475569;
+  --tectonic-text-muted: #64748B;
+
+  --tectonic-primary: #2563EB;
+  --tectonic-primary-soft: #4F46E5;
+  --tectonic-secondary: #0284C7;
+  --tectonic-secondary-node: #0284C7;
+
+  --tectonic-status-pass: #059669;
+  --tectonic-status-pass-bg: rgba(5, 150, 105, 0.10);
+  --tectonic-status-pass-border: rgba(5, 150, 105, 0.30);
+  --tectonic-status-fail: #DC2626;
+  --tectonic-status-fail-bg: rgba(220, 38, 38, 0.10);
+
+  --tectonic-bridge: #2563EB;
+  --tectonic-bridge-active: #0284C7;
+  --tectonic-bridge-idle: #CBD5E1;
+
+  --tectonic-progress-fill: linear-gradient(90deg, #2563EB 0%, #0284C7 100%);
+  --tectonic-progress-warn: linear-gradient(90deg, #F59E0B 0%, #DC2626 100%);
+
+  --tectonic-terminal-bg: #0F172A;
+  --tectonic-terminal-header: #1E293B;
+  --tectonic-terminal-border: rgba(148, 163, 184, 0.2);
+  --tectonic-terminal-code: #7DD3FC;
+  --tectonic-terminal-mint: #6EE7B7;
+  --tectonic-terminal-muted: #94A3B8;
+
+  --tectonic-nav-bg: rgba(248, 250, 252, 0.88);
+  --tectonic-grid-dot: rgba(15, 23, 42, 0.08);
+  --tectonic-grid-line: rgba(15, 23, 42, 0.04);
+  --tectonic-radial-1: rgba(37, 99, 235, 0.05);
+  --tectonic-radial-2: rgba(15, 23, 42, 0.03);
+
+  --tectonic-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
+  --tectonic-highlight-shadow: 0 12px 32px -8px rgba(37, 99, 235, 0.14);
+  --tectonic-btn-bg: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+  --tectonic-btn-text: #FFFFFF;
+  --tectonic-btn-shadow: 0 6px 20px rgba(37, 99, 235, 0.22);
+  --tectonic-btn-shadow-hover: 0 10px 26px rgba(37, 99, 235, 0.34);
+  --tectonic-grad-start: #2563EB;
+  --tectonic-grad-end: #0284C7;
+  --tectonic-banner-border: linear-gradient(135deg, rgba(37, 99, 235, 0.45), rgba(79, 70, 229, 0.42), rgba(2, 132, 199, 0.45));
+  --tectonic-beacon-ring: rgba(37, 99, 235, 0.45);
+  --tectonic-beacon-glow: rgba(2, 132, 199, 0.22);
+  color-scheme: light;
 }
 
-[data-theme="light"] {
-  --tectonic-bg: #F6F8FC;
-  --tectonic-bg-alt: #EEF2FA;
-  --tectonic-surface: #FFFFFF;
-  --tectonic-surface-elevated: #F8FAFC;
-  --tectonic-surface-glass: rgba(255, 255, 255, 0.86);
-  --tectonic-border: rgba(15, 23, 42, 0.09);
-  --tectonic-border-strong: rgba(15, 23, 42, 0.16);
-  --tectonic-text: #0B1021;
-  --tectonic-text-secondary: #334155;
+/* ==========================================================================
+   2. DARK THEME (TOGGLEABLE — DEEP SLATE & SAGE MINT)
+   ========================================================================== */
+[data-theme="dark"] {
+  --tectonic-bg: #0E1215;
+  --tectonic-bg-alt: #14191E;
+  --tectonic-surface: rgba(21, 27, 32, 0.86);
+  --tectonic-surface-solid: #151B20;
+  --tectonic-surface-elevated: #1B2229;
+  --tectonic-diagram-bg: #0A0D10;
+  --tectonic-diagram-node: #151B20;
+  --tectonic-border: rgba(148, 163, 184, 0.14);
+  --tectonic-border-strong: rgba(148, 163, 184, 0.24);
+  --tectonic-highlight-border: rgba(52, 211, 153, 0.38);
+  --tectonic-highlight-tint: rgba(52, 211, 153, 0.07);
+
+  --tectonic-text: #F1F5F9;
+  --tectonic-text-secondary: #94A3B8;
   --tectonic-text-muted: #64748B;
-  --tectonic-grid-dot: rgba(15, 23, 42, 0.09);
-  --tectonic-grid-line: rgba(99, 102, 241, 0.07);
-  --tectonic-code-bg: #0B1021;
-  --tectonic-nav-bg: rgba(246, 248, 252, 0.84);
-  --tectonic-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.1);
-  color-scheme: light;
+
+  --tectonic-primary: #34D399;
+  --tectonic-primary-soft: #6EE7B7;
+  --tectonic-secondary: #2DD4BF;
+  --tectonic-secondary-node: #38BDF8;
+
+  --tectonic-status-pass: #34D399;
+  --tectonic-status-pass-bg: rgba(52, 211, 153, 0.14);
+  --tectonic-status-pass-border: rgba(52, 211, 153, 0.38);
+  --tectonic-status-fail: #F87171;
+  --tectonic-status-fail-bg: rgba(248, 113, 113, 0.15);
+
+  --tectonic-bridge: #10B981;
+  --tectonic-bridge-active: #2DD4BF;
+  --tectonic-bridge-idle: #334155;
+
+  --tectonic-progress-fill: linear-gradient(90deg, #10B981 0%, #2DD4BF 100%);
+  --tectonic-progress-warn: linear-gradient(90deg, #38BDF8 0%, #F87171 100%);
+
+  --tectonic-terminal-bg: #0A0D10;
+  --tectonic-terminal-header: #14191E;
+  --tectonic-terminal-border: rgba(148, 163, 184, 0.16);
+  --tectonic-terminal-code: #6EE7B7;
+  --tectonic-terminal-mint: #38BDF8;
+  --tectonic-terminal-muted: #64748B;
+
+  --tectonic-nav-bg: rgba(14, 18, 21, 0.84);
+  --tectonic-grid-dot: rgba(148, 163, 184, 0.12);
+  --tectonic-grid-line: rgba(148, 163, 184, 0.05);
+  --tectonic-radial-1: rgba(52, 211, 153, 0.08);
+  --tectonic-radial-2: rgba(148, 163, 184, 0.06);
+
+  --tectonic-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+  --tectonic-highlight-shadow: 0 20px 50px -14px rgba(0, 0, 0, 0.65), 0 0 28px -10px rgba(52, 211, 153, 0.16);
+  --tectonic-btn-bg: linear-gradient(135deg, #6EE7B7 0%, #34D399 100%);
+  --tectonic-btn-text: #0B0F12;
+  --tectonic-btn-shadow: 0 0 22px rgba(52, 211, 153, 0.20);
+  --tectonic-btn-shadow-hover: 0 0 28px rgba(52, 211, 153, 0.34);
+  --tectonic-grad-start: #6EE7B7;
+  --tectonic-grad-end: #A7F3D0;
+  --tectonic-banner-border: linear-gradient(135deg, rgba(52, 211, 153, 0.45), rgba(45, 212, 191, 0.45), rgba(56, 189, 248, 0.45));
+  --tectonic-beacon-ring: rgba(52, 211, 153, 0.55);
+  --tectonic-beacon-glow: rgba(45, 212, 191, 0.25);
+  color-scheme: dark;
 }
 
 @layer base {
@@ -54,21 +146,22 @@
 
   body {
     min-width: 320px;
-    background-color: var(--tectonic-bg);
+    background: linear-gradient(180deg, var(--tectonic-bg) 0%, var(--tectonic-bg-alt) 100%);
+    background-attachment: fixed;
     color: var(--tectonic-text);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: clip;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
   }
 
   ::selection {
-    background-color: rgba(6, 182, 212, 0.35);
-    color: #F8FAFC;
+    background-color: var(--tectonic-highlight-tint);
+    color: var(--tectonic-primary);
   }
 
   :where(a:any-link, button, summary, input, textarea, select):focus-visible {
-    outline: 2px solid #06B6D4;
+    outline: 2px solid var(--tectonic-primary);
     outline-offset: 2px;
   }
 }
@@ -83,58 +176,70 @@
 
 .tectonic-glass-card {
   background-color: var(--tectonic-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--tectonic-border);
   box-shadow: var(--tectonic-shadow);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .tectonic-glass-card:hover {
-  border-color: rgba(99, 102, 241, 0.35);
+  border-color: var(--tectonic-highlight-border);
 }
 
-.tectonic-elevated {
-  background-color: var(--tectonic-surface-elevated);
-  border: 1px solid var(--tectonic-border);
+.tectonic-highlighted-card {
+  background:
+    radial-gradient(ellipse 90% 42% at 50% 0%, var(--tectonic-highlight-tint) 0%, transparent 70%),
+    var(--tectonic-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--tectonic-highlight-border);
+  box-shadow: var(--tectonic-highlight-shadow);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .tectonic-gradient-text {
-  background: linear-gradient(135deg, #A5B4FC 0%, #6366F1 42%, #06B6D4 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-[data-theme="light"] .tectonic-gradient-text {
-  background: linear-gradient(135deg, #4F46E5 0%, #6366F1 45%, #0891B2 100%);
+  background: linear-gradient(135deg, var(--tectonic-grad-start) 0%, var(--tectonic-grad-end) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .tectonic-btn-gradient {
-  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 45%, #06B6D4 100%);
-  color: #FFFFFF;
-  box-shadow: 0 10px 30px -8px rgba(99, 102, 241, 0.55), 0 0 22px -6px rgba(6, 182, 212, 0.45);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  background: var(--tectonic-btn-bg);
+  color: var(--tectonic-btn-text);
+  box-shadow: var(--tectonic-btn-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease, background 0.3s ease, color 0.3s ease;
 }
 
 .tectonic-btn-gradient:hover {
   transform: translateY(-1px);
-  filter: brightness(1.08);
-  box-shadow: 0 14px 36px -8px rgba(99, 102, 241, 0.72), 0 0 28px -4px rgba(6, 182, 212, 0.6);
+  filter: brightness(1.04);
+  box-shadow: var(--tectonic-btn-shadow-hover);
 }
 
 @keyframes pulse-beacon {
+
   0%,
   100% {
     transform: scale(1);
     opacity: 0.95;
-    box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.65);
+    box-shadow: 0 0 0 0 var(--tectonic-beacon-ring);
   }
+
   50% {
-    transform: scale(1.1);
-    opacity: 0.55;
-    box-shadow: 0 0 24px 8px rgba(99, 102, 241, 0.4);
+    transform: scale(1.08);
+    opacity: 0.65;
+    box-shadow: 0 0 22px 6px var(--tectonic-beacon-glow);
   }
 }
 
@@ -146,6 +251,7 @@
   0% {
     stroke-dashoffset: 32;
   }
+
   100% {
     stroke-dashoffset: 0;
   }
@@ -159,6 +265,7 @@
   html {
     scroll-behavior: auto;
   }
+
   .animate-tectonic-beacon,
   .animate-dash-flow {
     animation: none;
@@ -175,10 +282,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.28);
+  background: rgba(148, 163, 184, 0.32);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(99, 102, 241, 0.5);
+  background: var(--tectonic-primary);
 }

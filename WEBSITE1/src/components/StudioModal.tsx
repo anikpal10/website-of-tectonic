@@ -9,7 +9,7 @@ import { TectonicLogo } from './TectonicLogo'
 const ThreeLivingOffice = dynamic(() => import('./ThreeLivingOffice'), {
   ssr: false,
   loading: () => (
-    <div className="flex h-full w-full items-center justify-center bg-[#060913] font-mono text-xs text-cyan-300">
+    <div className="flex h-full w-full items-center justify-center bg-[var(--tectonic-diagram-bg)] font-mono text-xs text-[var(--tectonic-primary)]">
       Initializing Interactive 3D Office Canvas...
     </div>
   ),
@@ -18,12 +18,13 @@ const ThreeLivingOffice = dynamic(() => import('./ThreeLivingOffice'), {
 export type StudioModalMode = 'studio' | 'sandbox' | 'blueprint' | null
 
 type StudioModalProps = {
+  theme: 'light' | 'dark'
   mode: StudioModalMode
   onClose: () => void
   onJumpToSandbox: () => void
 }
 
-export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps) {
+export function StudioModal({ theme, mode, onClose, onJumpToSandbox }: StudioModalProps) {
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [activeStationIdx, setActiveStationIdx] = useState(0)
@@ -42,6 +43,8 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
 
   if (!mode) return null
 
+  const isDark = theme === 'dark'
+
   if (mode === 'blueprint') {
     const activeChapter = LIVING_OFFICE_CHAPTERS[activeStationIdx] ?? LIVING_OFFICE_CHAPTERS[0]
     return (
@@ -49,19 +52,19 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
         role="dialog"
         aria-modal="true"
         aria-labelledby="blueprint-modal-title"
-        className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-md"
         onClick={onClose}
       >
         <div
-          className="flex h-[84vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0B1021] text-white shadow-2xl"
+          className="tectonic-highlighted-card flex h-[84vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl text-[var(--tectonic-text)]"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] px-6 py-4">
             <div className="flex items-center gap-3">
               <TectonicLogo size="sm" />
               <span
                 id="blueprint-modal-title"
-                className="rounded-full border border-cyan-400/35 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] font-bold text-cyan-300"
+                className="rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3 py-1 font-mono text-[11px] font-bold text-[var(--tectonic-primary)]"
               >
                 Live 3D Office &amp; ADK Blueprint
               </span>
@@ -73,8 +76,8 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
                 onClick={() => setBlueprintView('3d')}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-bold ${
                   blueprintView === '3d'
-                    ? 'bg-gradient-to-r from-[#6366F1] to-[#06B6D4] text-white'
-                    : 'border border-white/15 bg-white/5 text-slate-300'
+                    ? 'tectonic-btn-gradient'
+                    : 'border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text-secondary)]'
                 }`}
               >
                 <Box className="h-3.5 w-3.5" />
@@ -85,8 +88,8 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
                 onClick={() => setBlueprintView('2d')}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-bold ${
                   blueprintView === '2d'
-                    ? 'bg-gradient-to-r from-[#6366F1] to-[#06B6D4] text-white'
-                    : 'border border-white/15 bg-white/5 text-slate-300'
+                    ? 'tectonic-btn-gradient'
+                    : 'border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text-secondary)]'
                 }`}
               >
                 <MapIcon className="h-3.5 w-3.5" />
@@ -98,8 +101,8 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
                   onClick={() => setOrbit360((v) => !v)}
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-bold ${
                     orbit360
-                      ? 'border-cyan-400/60 bg-cyan-500/20 text-cyan-300'
-                      : 'border-white/15 bg-white/5 text-slate-300'
+                      ? 'border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] text-[var(--tectonic-primary)]'
+                      : 'border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text-secondary)]'
                   }`}
                 >
                   <RotateCw className="h-3.5 w-3.5" />
@@ -110,7 +113,7 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
                 type="button"
                 onClick={onClose}
                 aria-label="Close 3D blueprint modal"
-                className="rounded-lg border border-white/15 bg-white/5 p-2 text-slate-300 hover:text-white"
+                className="rounded-lg border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-solid)] p-2 text-[var(--tectonic-text-secondary)] hover:border-[var(--tectonic-highlight-border)] hover:text-[var(--tectonic-text)]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -118,7 +121,7 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
           </div>
 
           <div className="grid flex-1 overflow-hidden lg:grid-cols-12">
-            <div className="relative h-full min-h-[300px] bg-[#060913] lg:col-span-8">
+            <div className="relative h-full min-h-[300px] bg-[var(--tectonic-diagram-bg)] lg:col-span-8">
               {blueprintView === '3d' ? (
                 <ThreeLivingOffice
                   activeIdx={activeStationIdx}
@@ -126,11 +129,15 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
                   orbit360={orbit360}
                   labelsMode="all"
                   hasErrorPulse={false}
-                  darkMode
+                  darkMode={isDark}
                   onSelectStation={setActiveStationIdx}
                   fallback2D={
                     <img
-                      src="/images/tectonic-office-clean-dark.webp"
+                      src={
+                        isDark
+                          ? '/images/tectonic-office-clean-dark.webp'
+                          : '/images/tectonic-office-clean-light.webp'
+                      }
                       alt="3D Office Fallback"
                       className="h-full w-full object-cover"
                     />
@@ -141,8 +148,10 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
                   <svg viewBox="0 0 640 400" className="h-full max-h-[380px] w-full">
                     <polygon
                       points="320,30 600,195 320,365 40,195"
-                      fill="#0F1629"
-                      stroke="#6366F1"
+                      style={{
+                        fill: 'var(--tectonic-surface-solid)',
+                        stroke: 'var(--tectonic-highlight-border)',
+                      }}
                       strokeWidth="1.5"
                     />
                     {LIVING_OFFICE_CHAPTERS.map((ch, idx) => {
@@ -160,7 +169,11 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
                             y1="235"
                             x2={sx}
                             y2={sy}
-                            stroke={isCurr ? '#06B6D4' : '#334155'}
+                            style={{
+                              stroke: isCurr
+                                ? 'var(--tectonic-bridge-active)'
+                                : 'var(--tectonic-bridge-idle)',
+                            }}
                             strokeWidth={isCurr ? 2.5 : 1.2}
                             strokeDasharray="5 4"
                           />
@@ -168,15 +181,19 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
                             cx={sx}
                             cy={sy}
                             r={isCurr ? 12 : 8}
-                            fill={isCurr ? ch.accentHex : '#131B31'}
-                            stroke={ch.accentHex}
+                            style={{
+                              fill: isCurr
+                                ? 'var(--tectonic-primary)'
+                                : 'var(--tectonic-diagram-node)',
+                              stroke: 'var(--tectonic-primary)',
+                            }}
                             strokeWidth="2"
                           />
                           <text
                             x={sx}
                             y={sy - 16}
                             textAnchor="middle"
-                            fill="#F8FAFC"
+                            style={{ fill: 'var(--tectonic-text)' }}
                             fontSize="10"
                             fontFamily="monospace"
                           >
@@ -190,9 +207,9 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
               )}
             </div>
 
-            <div className="flex flex-col justify-between border-t border-white/10 bg-[#0F1629] p-5 lg:col-span-4 lg:border-t-0 lg:border-l">
+            <div className="flex flex-col justify-between border-t border-[var(--tectonic-border)] bg-[var(--tectonic-surface-solid)] p-5 lg:col-span-4 lg:border-t-0 lg:border-l">
               <div className="space-y-2.5 overflow-y-auto">
-                <div className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-cyan-400">
+                <div className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--tectonic-primary)]">
                   Interactive Stations (Click to Focus)
                 </div>
                 {LIVING_OFFICE_CHAPTERS.map((ch, idx) => {
@@ -204,21 +221,23 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
                       onClick={() => setActiveStationIdx(idx)}
                       className={`w-full rounded-xl border p-3 text-left transition-all ${
                         active
-                          ? 'border-cyan-400 bg-indigo-500/20'
-                          : 'border-white/10 bg-[#0B1021] hover:border-indigo-400/40'
+                          ? 'tectonic-highlighted-card'
+                          : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] hover:border-[var(--tectonic-highlight-border)]'
                       }`}
                     >
-                      <div className="flex items-center justify-between font-mono text-[11px] font-bold">
+                      <div className="flex items-center justify-between font-mono text-[11px] font-bold text-[var(--tectonic-text)]">
                         <span>{ch.title}</span>
-                        <span className="text-cyan-300">{ch.index}</span>
+                        <span className="text-[var(--tectonic-primary)]">{ch.index}</span>
                       </div>
-                      <p className="mt-1 text-[11px] text-slate-400">{ch.badge}</p>
+                      <p className="mt-1 text-[11px] text-[var(--tectonic-text-secondary)]">
+                        {ch.badge}
+                      </p>
                     </button>
                   )
                 })}
               </div>
 
-              <div className="mt-4 rounded-xl border border-white/10 bg-[#050812] p-3 font-mono text-[11px] text-emerald-300">
+              <div className="mt-4 rounded-xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)] p-3 font-mono text-[11px] text-[var(--tectonic-terminal-mint)]">
                 {activeChapter.logLine}
               </div>
             </div>
@@ -233,42 +252,42 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
       role="dialog"
       aria-modal="true"
       aria-labelledby="studio-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-md"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md overflow-hidden rounded-3xl border border-white/15 bg-[#0F1629] p-6 text-white shadow-2xl"
+        className="tectonic-highlighted-card w-full max-w-md overflow-hidden rounded-3xl p-6 text-[var(--tectonic-text)]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="flex items-center justify-between border-b border-[var(--tectonic-border)] pb-4">
           <TectonicLogo size="sm" />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg border border-white/15 bg-white/5 p-1.5 text-slate-300 hover:text-white"
+            className="rounded-lg border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] p-1.5 text-[var(--tectonic-text-secondary)] hover:border-[var(--tectonic-highlight-border)] hover:text-[var(--tectonic-text)]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <h3 id="studio-modal-title" className="mt-5 font-sans text-2xl font-extrabold text-white">
+        <h3 id="studio-modal-title" className="mt-5 font-sans text-2xl font-extrabold text-[var(--tectonic-text)]">
           {mode === 'sandbox'
             ? 'Launch Live ADK Sandbox'
             : 'Start Building in Tectonic Studio'}
         </h3>
-        <p className="mt-2 text-xs leading-relaxed text-slate-300">
+        <p className="mt-2 text-xs leading-relaxed text-[var(--tectonic-text-secondary)]">
           Provision your enterprise multi-agent workspace with built-in PII redaction, FinOps
           hard budget caps, and 100% Google ADK Python export.
         </p>
 
         {submitted ? (
-          <div className="mt-5 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4 text-xs text-emerald-200">
-            <div className="flex items-center gap-2 font-bold">
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+          <div className="mt-5 rounded-2xl border border-[var(--tectonic-status-pass-border)] bg-[var(--tectonic-status-pass-bg)] p-4 text-xs text-[var(--tectonic-text)]">
+            <div className="flex items-center gap-2 font-bold text-[var(--tectonic-status-pass)]">
+              <CheckCircle2 className="h-4 w-4 text-[var(--tectonic-status-pass)]" />
               <span>Workspace provisioned for {email}</span>
             </div>
-            <p className="mt-1.5 text-emerald-300/90">
+            <p className="mt-1.5 text-[var(--tectonic-text-secondary)]">
               Your interactive Tectonic Agent Studio session is ready—explore the Live 3D Office
               and ADK Sandbox below.
             </p>
@@ -281,15 +300,15 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
             }}
             className="mt-5 space-y-3"
           >
-            <div className="flex items-center gap-2 rounded-xl border border-white/15 bg-[#060913] px-3.5 py-2.5 focus-within:border-cyan-400">
-              <Lock className="h-4 w-4 text-slate-400" />
+            <div className="flex items-center gap-2 rounded-xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] px-3.5 py-2.5 focus-within:border-[var(--tectonic-primary)]">
+              <Lock className="h-4 w-4 text-[var(--tectonic-text-muted)]" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="architect@company.com"
-                className="w-full bg-transparent text-xs text-white placeholder:text-slate-500 focus:outline-none"
+                className="w-full bg-transparent text-xs text-[var(--tectonic-text)] placeholder:text-[var(--tectonic-text-muted)] focus:outline-none"
               />
             </div>
 
@@ -299,14 +318,14 @@ export function StudioModal({ mode, onClose, onJumpToSandbox }: StudioModalProps
           </form>
         )}
 
-        <div className="mt-4 border-t border-white/10 pt-4">
+        <div className="mt-4 border-t border-[var(--tectonic-border)] pt-4">
           <button
             type="button"
             onClick={() => {
               onClose()
               onJumpToSandbox()
             }}
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-cyan-400/35 bg-cyan-500/10 py-2.5 font-mono text-xs font-bold text-cyan-300 transition-colors hover:bg-cyan-500/20"
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] py-2.5 font-mono text-xs font-bold text-[var(--tectonic-primary)] transition-opacity hover:opacity-85"
           >
             <span>Open Live Sandbox &amp; ADK Builder Now</span>
             <ArrowRight className="h-3.5 w-3.5" />

@@ -34,8 +34,29 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Workspa
 ;
 ;
 ;
+const THEME_STORAGE_KEY = 'tectonic-theme';
+const THEME_EVENT = 'tectonic-theme-change';
+function readStoredTheme() {
+    try {
+        const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+        return saved === 'dark' ? 'dark' : 'light';
+    } catch  {
+        return 'light';
+    }
+}
+function subscribeTheme(callback) {
+    const onStorage = (e)=>{
+        if (e.key === THEME_STORAGE_KEY) callback();
+    };
+    window.addEventListener('storage', onStorage);
+    window.addEventListener(THEME_EVENT, callback);
+    return ()=>{
+        window.removeEventListener('storage', onStorage);
+        window.removeEventListener(THEME_EVENT, callback);
+    };
+}
 function TectonicLandingPage() {
-    const [theme, setTheme] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('dark');
+    const theme = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useSyncExternalStore"])(subscribeTheme, readStoredTheme, ()=>'light');
     const [activeStudioTab, setActiveStudioTab] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('office');
     const [modalMode, setModalMode] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
@@ -44,7 +65,14 @@ function TectonicLandingPage() {
         theme
     ]);
     const toggleTheme = ()=>{
-        setTheme((prev)=>prev === 'dark' ? 'light' : 'dark');
+        const next = theme === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try {
+            window.localStorage.setItem(THEME_STORAGE_KEY, next);
+        } catch  {
+        // Ignore storage restrictions
+        }
+        window.dispatchEvent(new Event(THEME_EVENT));
     };
     const jumpToStudioTab = (tab)=>{
         setActiveStudioTab(tab);
@@ -55,7 +83,7 @@ function TectonicLandingPage() {
         });
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "min-h-screen bg-[var(--tectonic-bg)] text-[var(--tectonic-text)]",
+        className: "min-h-screen text-[var(--tectonic-text)]",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Navbar$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Navbar"], {
                 theme: theme,
@@ -63,91 +91,94 @@ function TectonicLandingPage() {
                 onLaunchStudio: ()=>setModalMode('studio')
             }, void 0, false, {
                 fileName: "[project]/src/app/page.tsx",
-                lineNumber: 38,
+                lineNumber: 69,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$HeroShowcase$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HeroShowcase"], {
+                        theme: theme,
                         activeStudioTab: activeStudioTab,
                         onChangeStudioTab: setActiveStudioTab,
                         onStartBuilding: ()=>setModalMode('studio'),
                         onLaunchSandbox: ()=>jumpToStudioTab('sandbox')
                     }, void 0, false, {
                         fileName: "[project]/src/app/page.tsx",
-                        lineNumber: 45,
+                        lineNumber: 76,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$MetricsStrip$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MetricsStrip"], {}, void 0, false, {
                         fileName: "[project]/src/app/page.tsx",
-                        lineNumber: 52,
+                        lineNumber: 84,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Workspace3DSection$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Workspace3DSection"], {
+                        theme: theme,
                         onOpenBlueprintModal: ()=>setModalMode('blueprint')
                     }, void 0, false, {
                         fileName: "[project]/src/app/page.tsx",
-                        lineNumber: 54,
+                        lineNumber: 86,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$WorkflowStepsSection$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["WorkflowStepsSection"], {}, void 0, false, {
                         fileName: "[project]/src/app/page.tsx",
-                        lineNumber: 56,
+                        lineNumber: 91,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$BentoPlatformSection$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BentoPlatformSection"], {}, void 0, false, {
                         fileName: "[project]/src/app/page.tsx",
-                        lineNumber: 58,
+                        lineNumber: 93,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$DeploymentSection$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DeploymentSection"], {}, void 0, false, {
                         fileName: "[project]/src/app/page.tsx",
-                        lineNumber: 60,
+                        lineNumber: 95,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ComparisonTableSection$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ComparisonTableSection"], {}, void 0, false, {
                         fileName: "[project]/src/app/page.tsx",
-                        lineNumber: 62,
+                        lineNumber: 97,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$PricingSection$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PricingSection"], {
                         onSelectPlan: ()=>setModalMode('studio')
                     }, void 0, false, {
                         fileName: "[project]/src/app/page.tsx",
-                        lineNumber: 64,
+                        lineNumber: 99,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$FaqSection$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FaqSection"], {}, void 0, false, {
                         fileName: "[project]/src/app/page.tsx",
-                        lineNumber: 66,
+                        lineNumber: 101,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$BottomCtaAndFooter$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BottomCtaAndFooter"], {
                         onLaunchStudio: ()=>setModalMode('studio')
                     }, void 0, false, {
                         fileName: "[project]/src/app/page.tsx",
-                        lineNumber: 68,
+                        lineNumber: 103,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/page.tsx",
-                lineNumber: 44,
+                lineNumber: 75,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$StudioModal$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["StudioModal"], {
+                theme: theme,
                 mode: modalMode,
                 onClose: ()=>setModalMode(null),
                 onJumpToSandbox: ()=>jumpToStudioTab('sandbox')
             }, void 0, false, {
                 fileName: "[project]/src/app/page.tsx",
-                lineNumber: 71,
+                lineNumber: 106,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/app/page.tsx",
-        lineNumber: 37,
+        lineNumber: 68,
         columnNumber: 5
     }, this);
 }
@@ -201,20 +232,14 @@ const RAG_STAGES = [
     }
 ];
 function BentoPlatformSection() {
-    // Card 1: Fleet Node state
     const [selectedNodeId, setSelectedNodeId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('coordinator');
-    // Card 2: Guardrail check pulse
     const [guardCheckTick, setGuardCheckTick] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
-    // Card 3: FinOps Monthly Cap selector
     const [budgetCap, setBudgetCap] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(10);
     const currentSpend = 4.2;
     const spendPct = Math.min(100, Math.round(currentSpend / budgetCap * 100));
     const isNearLimit = spendPct >= 80;
-    // Card 4: Active MCP Tile
     const [activeMcpId, setActiveMcpId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MCP_INTEGRATION_TILES"][0].id);
-    // Card 5: Active RAG pill
     const [activeRagIdx, setActiveRagIdx] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
-    // Card 6: PromptOps rollback state
     const [rolledBack, setRolledBack] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(true);
     const selectedNode = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BENTO_FLEET_NODES"].find((n)=>n.id === selectedNodeId) ?? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BENTO_FLEET_NODES"][0];
     const activeMcp = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MCP_INTEGRATION_TILES"].find((t)=>t.id === activeMcpId) ?? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["MCP_INTEGRATION_TILES"][0];
@@ -223,34 +248,34 @@ function BentoPlatformSection() {
         switch(id){
             case 'meta-ads':
                 return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$megaphone$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Megaphone$3e$__["Megaphone"], {
-                    className: "h-4 w-4 text-indigo-400"
+                    className: "h-4 w-4 text-[var(--tectonic-primary)]"
                 }, void 0, false, {
                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                    lineNumber: 78,
+                    lineNumber: 67,
                     columnNumber: 16
                 }, this);
             case 'ga4':
                 return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chart$2d$column$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__BarChart3$3e$__["BarChart3"], {
-                    className: "h-4 w-4 text-cyan-400"
+                    className: "h-4 w-4 text-[var(--tectonic-secondary-node)]"
                 }, void 0, false, {
                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                    lineNumber: 80,
+                    lineNumber: 69,
                     columnNumber: 16
                 }, this);
             case 'postgres':
                 return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$database$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Database$3e$__["Database"], {
-                    className: "h-4 w-4 text-emerald-400"
+                    className: "h-4 w-4 text-[var(--tectonic-status-pass)]"
                 }, void 0, false, {
                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                    lineNumber: 82,
+                    lineNumber: 71,
                     columnNumber: 16
                 }, this);
             default:
                 return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$globe$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Globe$3e$__["Globe"], {
-                    className: "h-4 w-4 text-violet-400"
+                    className: "h-4 w-4 text-[var(--tectonic-secondary)]"
                 }, void 0, false, {
                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                    lineNumber: 84,
+                    lineNumber: 73,
                     columnNumber: 16
                 }, this);
         }
@@ -265,20 +290,20 @@ function BentoPlatformSection() {
                     className: "max-w-3xl",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300",
+                            className: "inline-flex items-center gap-2 rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--tectonic-primary)]",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2d$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ShieldCheck$3e$__["ShieldCheck"], {
                                     className: "h-3.5 w-3.5"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 97,
+                                    lineNumber: 86,
                                     columnNumber: 13
                                 }, this),
                                 "CORE PLATFORM ARCHITECTURE"
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                            lineNumber: 96,
+                            lineNumber: 85,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -286,13 +311,13 @@ function BentoPlatformSection() {
                             children: "Engineered for Autonomous Reliability & Cost Control"
                         }, void 0, false, {
                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                            lineNumber: 100,
+                            lineNumber: 89,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                    lineNumber: 95,
+                    lineNumber: 84,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -307,20 +332,20 @@ function BentoPlatformSection() {
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-indigo-400",
+                                                    className: "inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--tectonic-primary)]",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$network$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Network$3e$__["Network"], {
                                                             className: "h-3.5 w-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                            lineNumber: 112,
+                                                            lineNumber: 101,
                                                             columnNumber: 19
                                                         }, this),
                                                         "HIERARCHICAL TOPOLOGY"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 111,
+                                                    lineNumber: 100,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -328,31 +353,31 @@ function BentoPlatformSection() {
                                                     children: "Hierarchical Leader & Worker Fleets"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 115,
+                                                    lineNumber: 104,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 110,
+                                            lineNumber: 99,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-1 font-mono text-[10px] font-bold text-cyan-300",
+                                            className: "rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3 py-1 font-mono text-[10px] font-bold text-[var(--tectonic-primary)]",
                                             children: "Click any agent node"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 119,
+                                            lineNumber: 108,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 109,
+                                    lineNumber: 98,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "relative mt-5 overflow-hidden rounded-2xl border border-[var(--tectonic-border)] bg-[#050812] p-4",
+                                    className: "relative mt-5 overflow-hidden rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-diagram-bg)] p-4",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "relative h-[220px] w-full",
@@ -368,19 +393,21 @@ function BentoPlatformSection() {
                                                             y1: "22",
                                                             x2: worker.x,
                                                             y2: worker.y,
-                                                            stroke: isEdgeActive ? '#06B6D4' : '#334155',
-                                                            strokeWidth: isEdgeActive ? 0.75 : 0.4,
+                                                            style: {
+                                                                stroke: isEdgeActive ? 'var(--tectonic-bridge-active)' : 'var(--tectonic-bridge-idle)'
+                                                            },
+                                                            strokeWidth: isEdgeActive ? 0.8 : 0.42,
                                                             strokeDasharray: "2 1.5",
                                                             className: isEdgeActive ? 'animate-dash-flow' : ''
                                                         }, worker.id, false, {
                                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                            lineNumber: 136,
+                                                            lineNumber: 124,
                                                             columnNumber: 23
                                                         }, this);
                                                     })
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 127,
+                                                    lineNumber: 115,
                                                     columnNumber: 17
                                                 }, this),
                                                 __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["BENTO_FLEET_NODES"].map((node)=>{
@@ -393,45 +420,45 @@ function BentoPlatformSection() {
                                                             left: `${node.x}%`,
                                                             top: `${node.y}%`
                                                         },
-                                                        className: `absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border px-3 py-2 text-center transition-all ${active ? 'z-20 border-cyan-400 bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow-[0_0_24px_rgba(6,182,212,0.45)]' : isLeader ? 'z-10 border-indigo-400/50 bg-[#0F1629] text-white hover:border-cyan-400' : 'z-10 border-white/15 bg-[#0F1629] text-slate-200 hover:border-indigo-400'}`,
+                                                        className: `absolute -translate-x-1/2 -translate-y-1/2 rounded-xl border px-3 py-2 text-center transition-all ${active ? 'tectonic-btn-gradient z-20 border-transparent' : isLeader ? 'z-10 border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-diagram-node)] text-[var(--tectonic-text)] hover:border-[var(--tectonic-primary)]' : 'z-10 border-[var(--tectonic-border-strong)] bg-[var(--tectonic-diagram-node)] text-[var(--tectonic-text-secondary)] hover:border-[var(--tectonic-secondary-node)] hover:text-[var(--tectonic-text)]'}`,
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                 className: "font-sans text-[11px] font-bold whitespace-nowrap",
                                                                 children: node.name
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                                lineNumber: 168,
+                                                                lineNumber: 160,
                                                                 columnNumber: 23
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                className: "hidden font-mono text-[9px] text-cyan-200/80 sm:block",
+                                                                className: `hidden font-mono text-[9px] sm:block ${active ? 'opacity-85' : isLeader ? 'text-[var(--tectonic-primary)]' : 'text-[var(--tectonic-secondary-node)]'}`,
                                                                 children: isLeader ? 'Root' : 'Sub-agent'
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                                lineNumber: 171,
+                                                                lineNumber: 163,
                                                                 columnNumber: 23
                                                             }, this)
                                                         ]
                                                     }, node.id, true, {
                                                         fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                        lineNumber: 155,
+                                                        lineNumber: 147,
                                                         columnNumber: 21
                                                     }, this);
                                                 })
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 126,
+                                            lineNumber: 114,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3",
+                                            className: "mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)] px-3.5 py-2.5",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "text-xs text-slate-300",
+                                                    className: "text-xs text-[#CBD5E1]",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                            className: "font-mono text-cyan-300",
+                                                            className: "font-mono text-[var(--tectonic-terminal-mint)]",
                                                             children: [
                                                                 selectedNode.name,
                                                                 ":"
@@ -452,19 +479,19 @@ function BentoPlatformSection() {
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     className: "flex flex-wrap gap-1.5",
                                                     children: selectedNode.tools.map((t)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: "rounded bg-indigo-500/20 px-2 py-0.5 font-mono text-[10px] text-indigo-200",
+                                                            className: "rounded bg-white/10 px-2 py-0.5 font-mono text-[10px] text-[var(--tectonic-terminal-code)]",
                                                             children: [
                                                                 t,
                                                                 "()"
                                                             ]
                                                         }, t, true, {
                                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                            lineNumber: 186,
+                                                            lineNumber: 188,
                                                             columnNumber: 21
                                                         }, this))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 184,
+                                                    lineNumber: 186,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
@@ -476,13 +503,13 @@ function BentoPlatformSection() {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 125,
+                                    lineNumber: 113,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                            lineNumber: 108,
+                            lineNumber: 97,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
@@ -494,20 +521,20 @@ function BentoPlatformSection() {
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-emerald-400",
+                                                    className: "inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--tectonic-status-pass)]",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Shield$3e$__["Shield"], {
                                                             className: "h-3.5 w-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                            lineNumber: 203,
+                                                            lineNumber: 205,
                                                             columnNumber: 19
                                                         }, this),
                                                         "ZERO-LLM RUNTIME GATE"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 202,
+                                                    lineNumber: 204,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -515,44 +542,47 @@ function BentoPlatformSection() {
                                                     children: "Deterministic Guardrails & Safety"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 206,
+                                                    lineNumber: 208,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 201,
+                                            lineNumber: 203,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                             type: "button",
                                             onClick: ()=>setGuardCheckTick((t)=>t + 1),
-                                            className: "rounded-lg border border-emerald-400/40 bg-emerald-500/10 px-2.5 py-1 font-mono text-[10px] font-bold text-emerald-300 hover:bg-emerald-500/20",
+                                            className: "rounded-lg border border-[var(--tectonic-status-pass-border)] bg-[var(--tectonic-status-pass-bg)] px-2.5 py-1 font-mono text-[10px] font-bold text-[var(--tectonic-status-pass)] hover:opacity-90",
                                             children: [
                                                 "Re-verify #",
                                                 guardCheckTick + 1
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 211,
+                                            lineNumber: 213,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 200,
+                                    lineNumber: 202,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "my-4 flex items-center justify-center rounded-2xl border border-[var(--tectonic-border)] bg-gradient-to-b from-[#0B1021] to-[#050812] py-5",
+                                    className: "my-4 flex items-center justify-center rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-diagram-bg)] py-5",
                                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "relative flex items-center justify-center",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "absolute h-24 w-24 rounded-full bg-gradient-to-tr from-indigo-500/35 to-cyan-400/35 blur-xl"
+                                                className: "absolute h-24 w-24 rounded-full opacity-35 blur-xl",
+                                                style: {
+                                                    background: 'linear-gradient(135deg, var(--tectonic-primary) 0%, var(--tectonic-secondary) 100%)'
+                                                }
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                lineNumber: 223,
+                                                lineNumber: 225,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
@@ -562,187 +592,149 @@ function BentoPlatformSection() {
                                                 fill: "none",
                                                 xmlns: "http://www.w3.org/2000/svg",
                                                 "aria-hidden": "true",
-                                                className: "relative drop-shadow-[0_0_18px_rgba(16,185,129,0.45)]",
+                                                className: "relative",
                                                 children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("defs", {
-                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("linearGradient", {
-                                                            id: "shield3d",
-                                                            x1: "12",
-                                                            y1: "8",
-                                                            x2: "76",
-                                                            y2: "88",
-                                                            gradientUnits: "userSpaceOnUse",
-                                                            children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("stop", {
-                                                                    offset: "0%",
-                                                                    stopColor: "#6366F1"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                                    lineNumber: 235,
-                                                                    columnNumber: 23
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("stop", {
-                                                                    offset: "50%",
-                                                                    stopColor: "#06B6D4"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                                    lineNumber: 236,
-                                                                    columnNumber: 23
-                                                                }, this),
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("stop", {
-                                                                    offset: "100%",
-                                                                    stopColor: "#10B981"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                                    lineNumber: 237,
-                                                                    columnNumber: 23
-                                                                }, this)
-                                                            ]
-                                                        }, void 0, true, {
-                                                            fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                            lineNumber: 234,
-                                                            columnNumber: 21
-                                                        }, this)
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                        lineNumber: 233,
-                                                        columnNumber: 19
-                                                    }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                         d: "M44 6L78 20V46C78 67.5 63.4 85.2 44 91C24.6 85.2 10 67.5 10 46V20L44 6Z",
-                                                        fill: "#0F1629",
-                                                        stroke: "url(#shield3d)",
+                                                        style: {
+                                                            fill: 'var(--tectonic-surface-solid)',
+                                                            stroke: 'var(--tectonic-primary)'
+                                                        },
                                                         strokeWidth: "2.5"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                        lineNumber: 240,
+                                                        lineNumber: 241,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                         d: "M44 13L71 24.2V45.6C71 63.1 59.3 77.7 44 82.8V13Z",
-                                                        fill: "url(#shield3d)",
-                                                        fillOpacity: "0.18"
+                                                        style: {
+                                                            fill: 'var(--tectonic-secondary)'
+                                                        },
+                                                        fillOpacity: "0.16"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                        lineNumber: 246,
+                                                        lineNumber: 249,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                                         d: "M32 47L40 55L57 38",
-                                                        stroke: "#34D399",
+                                                        style: {
+                                                            stroke: 'var(--tectonic-status-pass)'
+                                                        },
                                                         strokeWidth: "4",
                                                         strokeLinecap: "round",
                                                         strokeLinejoin: "round"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                        lineNumber: 251,
+                                                        lineNumber: 254,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                lineNumber: 224,
+                                                lineNumber: 232,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                        lineNumber: 222,
+                                        lineNumber: 224,
                                         columnNumber: 15
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 221,
+                                    lineNumber: 223,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "space-y-2 rounded-2xl border border-white/10 bg-[#050812] p-3.5 font-mono text-[11px]",
+                                    className: "space-y-2 rounded-2xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)] p-3.5 font-mono text-[11px]",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "flex items-center justify-between",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "text-slate-300",
+                                                    className: "text-[#CBD5E1]",
                                                     children: "input_policy_check()"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 265,
+                                                    lineNumber: 268,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-300",
+                                                    className: "rounded bg-white/10 px-2 py-0.5 text-[10px] font-bold text-[var(--tectonic-terminal-mint)]",
                                                     children: "ALLOW"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 266,
+                                                    lineNumber: 269,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 264,
+                                            lineNumber: 267,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "flex items-center justify-between",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "text-slate-300",
+                                                    className: "text-[#CBD5E1]",
                                                     children: "redact_pii_schema_validate()"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 271,
+                                                    lineNumber: 274,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "rounded bg-cyan-500/20 px-2 py-0.5 text-[10px] font-bold text-cyan-300",
+                                                    className: "rounded bg-white/10 px-2 py-0.5 text-[10px] font-bold text-[var(--tectonic-terminal-mint)]",
                                                     children: "PASS"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 272,
+                                                    lineNumber: 275,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 270,
+                                            lineNumber: 273,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "flex items-center justify-between",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "text-slate-300",
+                                                    className: "text-[#CBD5E1]",
                                                     children: "finops_quota_guard()"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 277,
+                                                    lineNumber: 280,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "rounded bg-indigo-500/25 px-2 py-0.5 text-[10px] font-bold text-indigo-300",
+                                                    className: "rounded bg-white/10 px-2 py-0.5 text-[10px] font-bold text-[var(--tectonic-terminal-code)]",
                                                     children: "OK"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 278,
+                                                    lineNumber: 281,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 276,
+                                            lineNumber: 279,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 263,
+                                    lineNumber: 266,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                            lineNumber: 199,
+                            lineNumber: 201,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
@@ -751,20 +743,20 @@ function BentoPlatformSection() {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-cyan-400",
+                                            className: "inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--tectonic-primary)]",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$dollar$2d$sign$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__DollarSign$3e$__["DollarSign"], {
                                                     className: "h-3.5 w-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 289,
+                                                    lineNumber: 292,
                                                     columnNumber: 17
                                                 }, this),
                                                 "HARD SPEND ENFORCEMENT"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 288,
+                                            lineNumber: 291,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -772,21 +764,21 @@ function BentoPlatformSection() {
                                             children: "Enterprise FinOps Protection"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 292,
+                                            lineNumber: 295,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "mt-2 text-xs leading-relaxed text-[var(--tectonic-text-muted)]",
+                                            className: "mt-2 text-xs leading-relaxed text-[var(--tectonic-text-secondary)]",
                                             children: "Select a hard monthly budget ceiling. Tectonic triggers alerts at 80% and enforces a strict circuit-breaker at 100%."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 295,
+                                            lineNumber: 298,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 287,
+                                    lineNumber: 290,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -797,7 +789,7 @@ function BentoPlatformSection() {
                                             children: "Monthly Budget Cap"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 303,
+                                            lineNumber: 306,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -807,7 +799,7 @@ function BentoPlatformSection() {
                                                 return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                     type: "button",
                                                     onClick: ()=>setBudgetCap(cap),
-                                                    className: `rounded-xl border py-2 font-mono text-xs font-bold transition-all ${active ? 'border-cyan-400 bg-gradient-to-r from-[#6366F1] to-[#06B6D4] text-white shadow-md' : 'border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] text-[var(--tectonic-text-secondary)] hover:border-indigo-400/50'}`,
+                                                    className: `rounded-xl border py-2 font-mono text-xs font-bold transition-all ${active ? 'tectonic-btn-gradient border-transparent' : 'border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] text-[var(--tectonic-text-secondary)] hover:border-[var(--tectonic-highlight-border)]'}`,
                                                     children: [
                                                         "$",
                                                         cap,
@@ -815,29 +807,29 @@ function BentoPlatformSection() {
                                                     ]
                                                 }, cap, true, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 310,
+                                                    lineNumber: 313,
                                                     columnNumber: 21
                                                 }, this);
                                             })
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 306,
+                                            lineNumber: 309,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 302,
+                                    lineNumber: 305,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "mt-5 rounded-2xl border border-[var(--tectonic-border)] bg-[#050812] p-4",
+                                    className: "mt-5 rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] p-4",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "font-bold text-white",
+                                                    className: "font-bold text-[var(--tectonic-text)]",
                                                     children: [
                                                         "$",
                                                         currentSpend.toFixed(2),
@@ -847,45 +839,49 @@ function BentoPlatformSection() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 330,
+                                                    lineNumber: 333,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: isNearLimit ? 'text-amber-400' : 'text-emerald-400',
+                                                    className: "font-semibold",
+                                                    style: {
+                                                        color: isNearLimit ? 'var(--tectonic-status-fail)' : 'var(--tectonic-status-pass)'
+                                                    },
                                                     children: [
                                                         "Hard Block at $",
                                                         budgetCap.toFixed(2)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 333,
+                                                    lineNumber: 336,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 329,
+                                            lineNumber: 332,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "mt-3 h-3 w-full overflow-hidden rounded-full bg-slate-800",
+                                            className: "mt-3 h-3 w-full overflow-hidden rounded-full bg-[var(--tectonic-border)]",
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: `h-full rounded-full transition-all duration-300 ${isNearLimit ? 'bg-gradient-to-r from-amber-400 to-rose-500' : 'bg-gradient-to-r from-[#6366F1] to-[#06B6D4]'}`,
+                                                className: "h-full rounded-full transition-all duration-300",
                                                 style: {
-                                                    width: `${spendPct}%`
+                                                    width: `${spendPct}%`,
+                                                    background: isNearLimit ? 'var(--tectonic-progress-warn)' : 'var(--tectonic-progress-fill)'
                                                 }
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                lineNumber: 339,
+                                                lineNumber: 349,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 338,
+                                            lineNumber: 348,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "mt-2.5 flex items-center justify-between font-mono text-[10px] text-slate-400",
+                                            className: "mt-2.5 flex items-center justify-between font-mono text-[10px] text-[var(--tectonic-text-muted)]",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: [
@@ -895,32 +891,36 @@ function BentoPlatformSection() {
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 350,
+                                                    lineNumber: 361,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "font-semibold",
+                                                    style: {
+                                                        color: isNearLimit ? 'var(--tectonic-status-fail)' : 'var(--tectonic-status-pass)'
+                                                    },
                                                     children: isNearLimit ? '⚠ 80% Alert Triggered' : '✓ Within Safe Runway'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 351,
+                                                    lineNumber: 362,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 349,
+                                            lineNumber: 360,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 328,
+                                    lineNumber: 331,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                            lineNumber: 286,
+                            lineNumber: 289,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
@@ -933,20 +933,20 @@ function BentoPlatformSection() {
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-indigo-400",
+                                                    className: "inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--tectonic-secondary-node)]",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$activity$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Activity$3e$__["Activity"], {
                                                             className: "h-3.5 w-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                            lineNumber: 364,
+                                                            lineNumber: 384,
                                                             columnNumber: 19
                                                         }, this),
                                                         "MODEL CONTEXT PROTOCOL (MCP)"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 363,
+                                                    lineNumber: 383,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -954,27 +954,27 @@ function BentoPlatformSection() {
                                                     children: "Connect Any App (MCP), Meta Ads, GA4 & Visual Studio"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 367,
+                                                    lineNumber: 387,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 362,
+                                            lineNumber: 382,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3 py-1 font-mono text-[10px] font-semibold text-indigo-300",
+                                            className: "rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3 py-1 font-mono text-[10px] font-semibold text-[var(--tectonic-primary)]",
                                             children: "4 Native Connectors"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 371,
+                                            lineNumber: 391,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 361,
+                                    lineNumber: 381,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -984,31 +984,31 @@ function BentoPlatformSection() {
                                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                             type: "button",
                                             onClick: ()=>setActiveMcpId(tile.id),
-                                            className: `flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${active ? 'border-cyan-400/70 bg-gradient-to-b from-indigo-500/20 to-cyan-500/10 shadow-md' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] hover:border-indigo-400/40'}`,
+                                            className: `flex flex-col justify-between rounded-2xl border p-4 text-left transition-all ${active ? 'tectonic-highlighted-card' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] hover:border-[var(--tectonic-highlight-border)]'}`,
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "flex items-center justify-between",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#060913]",
+                                                                className: "flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--tectonic-border)] bg-[var(--tectonic-surface-solid)]",
                                                                 children: renderMcpIcon(tile.id)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                                lineNumber: 393,
+                                                                lineNumber: 412,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "h-2 w-2 rounded-full bg-emerald-400"
+                                                                className: "h-2 w-2 rounded-full bg-[var(--tectonic-status-pass)]"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                                lineNumber: 396,
+                                                                lineNumber: 415,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                        lineNumber: 392,
+                                                        lineNumber: 411,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1016,7 +1016,7 @@ function BentoPlatformSection() {
                                                         children: tile.name
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                        lineNumber: 398,
+                                                        lineNumber: 417,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1024,62 +1024,62 @@ function BentoPlatformSection() {
                                                         children: tile.category
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                        lineNumber: 401,
+                                                        lineNumber: 420,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                lineNumber: 391,
+                                                lineNumber: 410,
                                                 columnNumber: 21
                                             }, this)
                                         }, tile.id, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 381,
+                                            lineNumber: 400,
                                             columnNumber: 19
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 377,
+                                    lineNumber: 396,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#050812] px-4 py-3 font-mono text-[11px]",
+                                    className: "mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)] px-4 py-3 font-mono text-[11px]",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "text-cyan-300",
+                                            className: "text-[var(--tectonic-terminal-mint)]",
                                             children: activeMcp.endpoint
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 412,
+                                            lineNumber: 430,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "flex flex-wrap gap-1.5",
                                             children: activeMcp.capabilities.map((cap)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[10px] text-slate-300",
+                                                    className: "rounded-full border border-white/15 bg-white/5 px-2.5 py-0.5 text-[10px] text-[#CBD5E1]",
                                                     children: cap
                                                 }, cap, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 415,
+                                                    lineNumber: 433,
                                                     columnNumber: 19
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 413,
+                                            lineNumber: 431,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 411,
+                                    lineNumber: 429,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                            lineNumber: 357,
+                            lineNumber: 377,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
@@ -1088,20 +1088,20 @@ function BentoPlatformSection() {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-cyan-400",
+                                            className: "inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--tectonic-primary)]",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$book$2d$open$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__BookOpen$3e$__["BookOpen"], {
                                                     className: "h-3.5 w-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 430,
+                                                    lineNumber: 448,
                                                     columnNumber: 17
                                                 }, this),
                                                 "GROUNDED KNOWLEDGE + SQLITE"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 429,
+                                            lineNumber: 447,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1109,21 +1109,21 @@ function BentoPlatformSection() {
                                             children: "Company Docs (RAG) & Memory"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 433,
+                                            lineNumber: 451,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "mt-2 text-xs leading-relaxed text-[var(--tectonic-text-muted)]",
+                                            className: "mt-2 text-xs leading-relaxed text-[var(--tectonic-text-secondary)]",
                                             children: "Self-correcting multi-hop RAG over 50 GB shared stores paired with persistent SQLite session memory."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 436,
+                                            lineNumber: 454,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 428,
+                                    lineNumber: 446,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1133,38 +1133,38 @@ function BentoPlatformSection() {
                                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                             type: "button",
                                             onClick: ()=>setActiveRagIdx(idx),
-                                            className: `rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-bold transition-all ${active ? 'border-cyan-400 bg-cyan-500/20 text-cyan-300' : 'border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] text-[var(--tectonic-text-secondary)] hover:border-indigo-400/50'}`,
+                                            className: `rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-bold transition-all ${active ? 'tectonic-btn-gradient border-transparent' : 'border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] text-[var(--tectonic-text-secondary)] hover:border-[var(--tectonic-highlight-border)]'}`,
                                             children: stage.pill
                                         }, stage.id, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 447,
+                                            lineNumber: 464,
                                             columnNumber: 19
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 443,
+                                    lineNumber: 460,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "mt-4 rounded-2xl border border-white/10 bg-[#050812] p-4",
+                                    className: "mt-4 rounded-2xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)] p-4",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "text-xs leading-relaxed text-slate-300",
+                                            className: "text-xs leading-relaxed text-[#CBD5E1]",
                                             children: activeRag.summary
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 464,
+                                            lineNumber: 481,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "mt-3 flex items-center gap-2 border-t border-white/10 pt-2.5 font-mono text-[10.5px] text-emerald-300",
+                                            className: "mt-3 flex items-center gap-2 border-t border-white/10 pt-2.5 font-mono text-[10.5px] text-[var(--tectonic-terminal-mint)]",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$terminal$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Terminal$3e$__["Terminal"], {
-                                                    className: "h-3 w-3 shrink-0 text-cyan-400"
+                                                    className: "h-3 w-3 shrink-0 text-[var(--tectonic-terminal-code)]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 466,
+                                                    lineNumber: 483,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1172,25 +1172,25 @@ function BentoPlatformSection() {
                                                     children: activeRag.trace
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 467,
+                                                    lineNumber: 484,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 465,
+                                            lineNumber: 482,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 463,
+                                    lineNumber: 480,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                            lineNumber: 427,
+                            lineNumber: 445,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
@@ -1202,20 +1202,20 @@ function BentoPlatformSection() {
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-violet-400",
+                                                    className: "inline-flex items-center gap-1.5 font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--tectonic-secondary-node)]",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$git$2d$compare$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__GitCompare$3e$__["GitCompare"], {
                                                             className: "h-3.5 w-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                            lineNumber: 477,
+                                                            lineNumber: 494,
                                                             columnNumber: 19
                                                         }, this),
                                                         "PROMPTOPS & SAFE ROLLBACKS"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 476,
+                                                    lineNumber: 493,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -1223,136 +1223,140 @@ function BentoPlatformSection() {
                                                     children: "In-Place Editing, PromptOps & 1-Click Undo"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 480,
+                                                    lineNumber: 497,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 475,
+                                            lineNumber: 492,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                             type: "button",
                                             onClick: ()=>setRolledBack((r)=>!r),
-                                            className: "inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-3.5 py-1.5 font-mono text-[11px] font-bold text-cyan-300 transition-colors hover:bg-cyan-500/25",
+                                            className: "inline-flex items-center gap-1.5 rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3.5 py-1.5 font-mono text-[11px] font-bold text-[var(--tectonic-primary)] transition-opacity hover:opacity-85",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$rotate$2d$ccw$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__RotateCcw$3e$__["RotateCcw"], {
                                                     className: "h-3.5 w-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 490,
+                                                    lineNumber: 507,
                                                     columnNumber: 17
                                                 }, this),
                                                 rolledBack ? '1-Click Undo Ready (v1.4 Active)' : 'Promote v1.5 Candidate'
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 485,
+                                            lineNumber: 502,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 474,
+                                    lineNumber: 491,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "mt-5 grid gap-3 sm:grid-cols-2",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: `rounded-2xl border p-4 font-mono text-[11px] transition-all ${rolledBack ? 'border-emerald-400/50 bg-[#050812] ring-1 ring-emerald-400/25' : 'border-white/10 bg-[#050812]/70 opacity-75'}`,
+                                            className: `rounded-2xl border bg-[var(--tectonic-terminal-bg)] p-4 font-mono text-[11px] transition-all ${rolledBack ? 'border-[var(--tectonic-status-pass)] ring-1 ring-[var(--tectonic-status-pass-border)]' : 'border-[var(--tectonic-terminal-border)] opacity-75'}`,
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     className: "flex items-center justify-between border-b border-white/10 pb-2",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: "font-bold text-emerald-300",
+                                                            className: "font-bold text-[var(--tectonic-terminal-mint)]",
                                                             children: "v1.4 - Active (Critic Score: 98/100)"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                            lineNumber: 505,
+                                                            lineNumber: 521,
                                                             columnNumber: 19
                                                         }, this),
                                                         rolledBack ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Check$3e$__["Check"], {
-                                                            className: "h-3.5 w-3.5 text-emerald-400"
+                                                            className: "h-3.5 w-3.5 text-[var(--tectonic-terminal-mint)]"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                            lineNumber: 508,
-                                                            columnNumber: 33
+                                                            lineNumber: 525,
+                                                            columnNumber: 21
                                                         }, this) : null
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 504,
+                                                    lineNumber: 520,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("pre", {
-                                                    className: "mt-3 overflow-x-auto leading-relaxed text-slate-300",
+                                                    className: "mt-3 overflow-x-auto leading-relaxed text-[var(--tectonic-terminal-mint)]",
                                                     children: `+ pii_shield: STRICT_REDACT
 + budget_cap_usd: 10.00
 + max_tool_retries: 2
 + require_rag_citation: true`
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 510,
+                                                    lineNumber: 528,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 497,
+                                            lineNumber: 513,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: `rounded-2xl border p-4 font-mono text-[11px] transition-all ${!rolledBack ? 'border-cyan-400/60 bg-[#050812] ring-1 ring-cyan-400/30' : 'border-white/10 bg-[#050812]/80'}`,
+                                            className: `rounded-2xl border bg-[var(--tectonic-terminal-bg)] p-4 font-mono text-[11px] transition-all ${!rolledBack ? 'border-[var(--tectonic-terminal-code)] ring-1 ring-[var(--tectonic-highlight-border)]' : 'border-[var(--tectonic-terminal-border)] opacity-85'}`,
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     className: "flex items-center justify-between border-b border-white/10 pb-2",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: "font-bold text-amber-300",
+                                                            className: "font-bold text-[var(--tectonic-terminal-code)]",
                                                             children: "v1.5 - Candidate"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                            lineNumber: 526,
+                                                            lineNumber: 544,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: "rounded bg-amber-500/20 px-2 py-0.5 text-[9.5px] text-amber-300",
+                                                            className: "rounded px-2 py-0.5 text-[9.5px] font-bold",
+                                                            style: {
+                                                                backgroundColor: 'var(--tectonic-status-fail-bg)',
+                                                                color: 'var(--tectonic-status-fail)'
+                                                            },
                                                             children: "Critic: 89/100"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                            lineNumber: 527,
+                                                            lineNumber: 547,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 525,
+                                                    lineNumber: 543,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("pre", {
-                                                    className: "mt-3 overflow-x-auto leading-relaxed text-slate-400",
+                                                    className: "mt-3 overflow-x-auto leading-relaxed text-[#94A3B8]",
                                                     children: `  pii_shield: STRICT_REDACT
 ~ budget_cap_usd: 25.00
 - max_tool_retries: 5
 ~ require_rag_citation: optional`
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 531,
+                                                    lineNumber: 557,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 518,
+                                            lineNumber: 536,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 496,
+                                    lineNumber: 512,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1363,54 +1367,54 @@ function BentoPlatformSection() {
                                                 "Status:",
                                                 ' ',
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                    className: "text-emerald-400",
+                                                    className: "text-[var(--tectonic-status-pass)]",
                                                     children: rolledBack ? 'v1.4 Restored via 1-Click Rollback • Zero Downtime' : 'Previewing v1.5 Candidate • Rollback available in 1 click'
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                                    lineNumber: 543,
+                                                    lineNumber: 569,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 541,
+                                            lineNumber: 567,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "text-cyan-400",
+                                            className: "text-[var(--tectonic-secondary-node)]",
                                             children: "SHA-256 Revision History"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                            lineNumber: 549,
+                                            lineNumber: 575,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                                    lineNumber: 540,
+                                    lineNumber: 566,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                            lineNumber: 473,
+                            lineNumber: 490,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/BentoPlatformSection.tsx",
-                    lineNumber: 106,
+                    lineNumber: 95,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/BentoPlatformSection.tsx",
-            lineNumber: 93,
+            lineNumber: 82,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/BentoPlatformSection.tsx",
-        lineNumber: 89,
+        lineNumber: 78,
         columnNumber: 5
     }, this);
 }
@@ -1436,35 +1440,42 @@ function BottomCtaAndFooter({ onLaunchStudio }) {
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#6366F1] via-[#3B82F6] to-[#06B6D4] p-[1.5px] shadow-[0_30px_90px_-20px_rgba(99,102,241,0.45)]",
+                        className: "relative overflow-hidden rounded-[2rem] p-[1.5px]",
+                        style: {
+                            background: 'var(--tectonic-banner-border)',
+                            boxShadow: 'var(--tectonic-highlight-shadow)'
+                        },
                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "relative overflow-hidden rounded-[calc(2rem-1.5px)] bg-[#0B1021] px-6 py-14 text-center sm:px-12 lg:py-20",
+                            className: "relative overflow-hidden rounded-[calc(2rem-1.5px)] bg-[var(--tectonic-surface-solid)] px-6 py-14 text-center sm:px-12 lg:py-20",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     "aria-hidden": "true",
-                                    className: "pointer-events-none absolute -top-24 left-1/2 h-72 w-[620px] -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-500/35 to-cyan-500/35 blur-[95px]"
+                                    className: "pointer-events-none absolute -top-24 left-1/2 h-72 w-[620px] -translate-x-1/2 rounded-full blur-[110px]",
+                                    style: {
+                                        background: 'radial-gradient(ellipse at center, var(--tectonic-radial-1) 0%, var(--tectonic-radial-2) 55%, transparent 80%)'
+                                    }
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                                    lineNumber: 18,
+                                    lineNumber: 24,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "relative z-10 mx-auto max-w-3xl",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                            className: "font-sans text-3xl font-extrabold tracking-tight text-white sm:text-5xl",
-                                            children: "Build an AI Team Before Your Coffee Cools."
+                                            className: "font-sans text-3xl font-extrabold tracking-tight text-[var(--tectonic-text)] sm:text-5xl",
+                                            children: "Build an AI Solution before your coffee gets cold"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                                            lineNumber: 24,
+                                            lineNumber: 34,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg",
+                                            className: "mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[var(--tectonic-text-secondary)] sm:text-lg",
                                             children: "Transform your natural language ideas into enterprise-grade multi-agent systems."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                                            lineNumber: 27,
+                                            lineNumber: 37,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1472,34 +1483,34 @@ function BottomCtaAndFooter({ onLaunchStudio }) {
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                 type: "button",
                                                 onClick: onLaunchStudio,
-                                                className: "inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#06B6D4] to-[#3B82F6] px-8 py-4 text-sm font-extrabold text-[#060913] shadow-[0_0_36px_rgba(6,182,212,0.55)] transition-all hover:-translate-y-0.5 hover:brightness-110",
+                                                className: "tectonic-btn-gradient inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm font-extrabold",
                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     children: "Launch Tectonic Studio Free →"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                                                    lineNumber: 37,
+                                                    lineNumber: 47,
                                                     columnNumber: 21
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                                                lineNumber: 32,
+                                                lineNumber: 42,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                                            lineNumber: 31,
+                                            lineNumber: 41,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                                    lineNumber: 23,
+                                    lineNumber: 33,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                            lineNumber: 17,
+                            lineNumber: 23,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
@@ -1518,7 +1529,7 @@ function BottomCtaAndFooter({ onLaunchStudio }) {
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("footer", {
-                className: "border-t border-[var(--tectonic-border)] bg-[var(--tectonic-bg)] py-12",
+                className: "border-t border-[var(--tectonic-border)] py-12",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "mx-auto flex max-w-[1380px] flex-col justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-10",
                     children: [
@@ -1528,7 +1539,7 @@ function BottomCtaAndFooter({ onLaunchStudio }) {
                                     size: "sm"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                                    lineNumber: 50,
+                                    lineNumber: 60,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1536,13 +1547,13 @@ function BottomCtaAndFooter({ onLaunchStudio }) {
                                     children: "Tectonic Agent Studio • Verified Google ADK Multi-Agent Orchestration & Live 3D Workspace"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                                    lineNumber: 51,
+                                    lineNumber: 61,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                            lineNumber: 49,
+                            lineNumber: 59,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
@@ -1550,16 +1561,16 @@ function BottomCtaAndFooter({ onLaunchStudio }) {
                             className: "flex flex-wrap items-center gap-6",
                             children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["NAV_LINKS"].map((link)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
                                     href: link.href,
-                                    className: "font-mono text-xs text-[var(--tectonic-text-muted)] transition-colors hover:text-cyan-400",
+                                    className: "font-mono text-xs text-[var(--tectonic-text-muted)] transition-colors hover:text-[var(--tectonic-primary)]",
                                     children: link.label
                                 }, link.label, false, {
                                     fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                                    lineNumber: 59,
+                                    lineNumber: 69,
                                     columnNumber: 15
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                            lineNumber: 57,
+                            lineNumber: 67,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1567,18 +1578,18 @@ function BottomCtaAndFooter({ onLaunchStudio }) {
                             children: "© 2026 TECTONIC. All rights reserved."
                         }, void 0, false, {
                             fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                            lineNumber: 69,
+                            lineNumber: 79,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                    lineNumber: 48,
+                    lineNumber: 58,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/BottomCtaAndFooter.tsx",
-                lineNumber: 47,
+                lineNumber: 57,
                 columnNumber: 7
             }, this)
         ]
@@ -1614,7 +1625,7 @@ function ComparisonTableSection() {
                     className: "mx-auto max-w-3xl text-center",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-400",
+                            className: "font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--tectonic-primary)]",
                             children: "SIDE-BY-SIDE BENCHMARK"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ComparisonTableSection.tsx",
@@ -1655,7 +1666,10 @@ function ComparisonTableSection() {
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                                className: "w-[39%] px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider text-rose-400",
+                                                className: "w-[39%] px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider",
+                                                style: {
+                                                    color: 'var(--tectonic-status-fail)'
+                                                },
                                                 children: "The Hard Way"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ComparisonTableSection.tsx",
@@ -1663,11 +1677,14 @@ function ComparisonTableSection() {
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("th", {
-                                                className: "w-[39%] px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider text-emerald-400",
+                                                className: "w-[39%] px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider",
+                                                style: {
+                                                    color: 'var(--tectonic-status-pass)'
+                                                },
                                                 children: "The Tectonic Way"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                                lineNumber: 33,
+                                                lineNumber: 36,
                                                 columnNumber: 19
                                             }, this)
                                         ]
@@ -1684,51 +1701,14 @@ function ComparisonTableSection() {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tbody", {
                                     className: "divide-y divide-[var(--tectonic-border)]",
                                     children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["COMPARISON_TABLE_ROWS"].map((row)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("tr", {
-                                            className: "transition-colors hover:bg-indigo-500/[0.04]",
+                                            className: "transition-colors hover:bg-[var(--tectonic-highlight-tint)]",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
                                                     className: "px-6 py-4.5 font-sans text-sm font-bold text-[var(--tectonic-text)]",
                                                     children: row.capability
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                                    lineNumber: 44,
-                                                    columnNumber: 21
-                                                }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
-                                                    className: "px-6 py-4.5",
-                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "flex items-start gap-2.5 text-xs leading-relaxed text-[var(--tectonic-text-muted)] sm:text-[13px]",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-rose-500/15 text-rose-400",
-                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
-                                                                    className: "h-3.5 w-3.5"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                                                    lineNumber: 51,
-                                                                    columnNumber: 27
-                                                                }, this)
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                                                lineNumber: 50,
-                                                                columnNumber: 25
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                children: row.hardWay
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                                                lineNumber: 53,
-                                                                columnNumber: 25
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                                        lineNumber: 49,
-                                                        columnNumber: 23
-                                                    }, this)
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                                    lineNumber: 48,
+                                                    lineNumber: 50,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
@@ -1737,46 +1717,91 @@ function ComparisonTableSection() {
                                                         className: "flex items-start gap-2.5 text-xs leading-relaxed text-[var(--tectonic-text-secondary)] sm:text-[13px]",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400",
-                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Check$3e$__["Check"], {
+                                                                className: "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
+                                                                style: {
+                                                                    backgroundColor: 'var(--tectonic-status-fail-bg)',
+                                                                    color: 'var(--tectonic-status-fail)'
+                                                                },
+                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
                                                                     className: "h-3.5 w-3.5"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                                                    lineNumber: 60,
+                                                                    lineNumber: 63,
                                                                     columnNumber: 27
                                                                 }, this)
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                                                lineNumber: 59,
+                                                                lineNumber: 56,
+                                                                columnNumber: 25
+                                                            }, this),
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                children: row.hardWay
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/components/ComparisonTableSection.tsx",
+                                                                lineNumber: 65,
+                                                                columnNumber: 25
+                                                            }, this)
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/src/components/ComparisonTableSection.tsx",
+                                                        lineNumber: 55,
+                                                        columnNumber: 23
+                                                    }, this)
+                                                }, void 0, false, {
+                                                    fileName: "[project]/src/components/ComparisonTableSection.tsx",
+                                                    lineNumber: 54,
+                                                    columnNumber: 21
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("td", {
+                                                    className: "px-6 py-4.5",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                        className: "flex items-start gap-2.5 text-xs leading-relaxed text-[var(--tectonic-text)] sm:text-[13px]",
+                                                        children: [
+                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                className: "mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
+                                                                style: {
+                                                                    backgroundColor: 'var(--tectonic-status-pass-bg)',
+                                                                    color: 'var(--tectonic-status-pass)'
+                                                                },
+                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Check$3e$__["Check"], {
+                                                                    className: "h-3.5 w-3.5"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/src/components/ComparisonTableSection.tsx",
+                                                                    lineNumber: 78,
+                                                                    columnNumber: 27
+                                                                }, this)
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/components/ComparisonTableSection.tsx",
+                                                                lineNumber: 71,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: row.tectonicWay
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                                                lineNumber: 62,
+                                                                lineNumber: 80,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                                        lineNumber: 58,
+                                                        lineNumber: 70,
                                                         columnNumber: 23
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                                    lineNumber: 57,
+                                                    lineNumber: 69,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, row.capability, true, {
                                             fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                            lineNumber: 40,
+                                            lineNumber: 46,
                                             columnNumber: 19
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ComparisonTableSection.tsx",
-                                    lineNumber: 38,
+                                    lineNumber: 44,
                                     columnNumber: 15
                                 }, this)
                             ]
@@ -1841,7 +1866,7 @@ function DeploymentSection() {
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         "aria-label": "Deployment via API Key and Client SDK",
-        className: "border-b border-[var(--tectonic-border)] bg-[var(--tectonic-bg-alt)] py-20 lg:py-24",
+        className: "border-b border-[var(--tectonic-border)] py-20 lg:py-24",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10",
             children: [
@@ -1849,7 +1874,7 @@ function DeploymentSection() {
                     className: "mx-auto max-w-3xl text-center",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300",
+                            className: "inline-flex items-center gap-2 rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--tectonic-primary)]",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$terminal$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Terminal$3e$__["Terminal"], {
                                     className: "h-3.5 w-3.5"
@@ -1891,7 +1916,7 @@ function DeploymentSection() {
                                             className: "flex items-center justify-between gap-2",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "inline-flex items-center gap-1.5 rounded-full border border-indigo-400/35 bg-indigo-500/15 px-3 py-1 font-mono text-[10.5px] font-bold text-indigo-300",
+                                                    className: "inline-flex items-center gap-1.5 rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3 py-1 font-mono text-[10.5px] font-bold text-[var(--tectonic-primary)]",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$key$2d$round$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__KeyRound$3e$__["KeyRound"], {
                                                             className: "h-3.5 w-3.5"
@@ -1908,7 +1933,7 @@ function DeploymentSection() {
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "font-mono text-[10px] text-emerald-400",
+                                                    className: "font-mono text-[10px] font-semibold text-[var(--tectonic-secondary-node)]",
                                                     children: "CORS + Origin Locked"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/DeploymentSection.tsx",
@@ -1926,15 +1951,15 @@ function DeploymentSection() {
                                             children: "Connect Any Website with a Protected API Key"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                                            lineNumber: 48,
+                                            lineNumber: 50,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "mt-2 text-xs leading-relaxed text-[var(--tectonic-text-muted)]",
+                                            className: "mt-2 text-xs leading-relaxed text-[var(--tectonic-text-secondary)]",
                                             children: "Embed domain-scoped API keys directly into React, Next.js, Webflow, or internal dashboards with built-in PII scrubbing and spend quotas."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                                            lineNumber: 51,
+                                            lineNumber: 53,
                                             columnNumber: 15
                                         }, this)
                                     ]
@@ -1944,37 +1969,37 @@ function DeploymentSection() {
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "mt-5 overflow-hidden rounded-2xl border border-white/10 bg-[#050812]",
+                                    className: "mt-5 overflow-hidden rounded-2xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)]",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "flex items-center justify-between border-b border-white/10 bg-[#0B1021] px-4 py-2.5",
+                                            className: "flex items-center justify-between border-b border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-header)] px-4 py-2.5",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "font-mono text-[11px] text-cyan-300",
+                                                    className: "font-mono text-[11px] text-[var(--tectonic-terminal-code)]",
                                                     children: "POST /v1/agents/invoke"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                    lineNumber: 59,
+                                                    lineNumber: 61,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                     type: "button",
                                                     onClick: ()=>copyCode('curl', __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DEPLOY_CURL_SNIPPET"]),
-                                                    className: "inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] font-semibold text-slate-200 hover:bg-white/10",
+                                                    className: "inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#F8FAFC] hover:border-[var(--tectonic-terminal-mint)]",
                                                     children: copiedTarget === 'curl' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Check$3e$__["Check"], {
-                                                                className: "h-3 w-3 text-emerald-400"
+                                                                className: "h-3 w-3 text-[var(--tectonic-terminal-mint)]"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                                lineNumber: 67,
+                                                                lineNumber: 71,
                                                                 columnNumber: 23
                                                             }, this),
                                                             "Copied!"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                        lineNumber: 66,
+                                                        lineNumber: 70,
                                                         columnNumber: 21
                                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                                         children: [
@@ -1982,45 +2007,45 @@ function DeploymentSection() {
                                                                 className: "h-3 w-3"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                                lineNumber: 72,
+                                                                lineNumber: 76,
                                                                 columnNumber: 23
                                                             }, this),
                                                             "Copy cURL"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                        lineNumber: 71,
+                                                        lineNumber: 75,
                                                         columnNumber: 21
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                    lineNumber: 60,
+                                                    lineNumber: 64,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                                            lineNumber: 58,
+                                            lineNumber: 60,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("pre", {
-                                            className: "overflow-x-auto p-4 font-mono text-[11.5px] leading-relaxed text-indigo-200",
+                                            className: "overflow-x-auto p-4 font-mono text-[11.5px] leading-relaxed text-[var(--tectonic-terminal-mint)]",
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("code", {
                                                 children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DEPLOY_CURL_SNIPPET"]
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                lineNumber: 79,
+                                                lineNumber: 83,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                                            lineNumber: 78,
+                                            lineNumber: 82,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/DeploymentSection.tsx",
-                                    lineNumber: 57,
+                                    lineNumber: 59,
                                     columnNumber: 13
                                 }, this)
                             ]
@@ -2038,34 +2063,34 @@ function DeploymentSection() {
                                             className: "flex items-center justify-between gap-2",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-500/15 px-3 py-1 font-mono text-[10.5px] font-bold text-cyan-300",
+                                                    className: "inline-flex items-center gap-1.5 rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3 py-1 font-mono text-[10.5px] font-bold text-[var(--tectonic-secondary-node)]",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$code$2d$xml$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Code2$3e$__["Code2"], {
                                                             className: "h-3.5 w-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                            lineNumber: 89,
+                                                            lineNumber: 93,
                                                             columnNumber: 19
                                                         }, this),
                                                         "USP #2 • PYTHON & TS SDK"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                    lineNumber: 88,
+                                                    lineNumber: 92,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "font-mono text-[10px] text-emerald-400",
+                                                    className: "font-mono text-[10px] font-semibold text-[var(--tectonic-status-pass)]",
                                                     children: "pip install tectonic-sdk"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                    lineNumber: 92,
+                                                    lineNumber: 96,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                                            lineNumber: 87,
+                                            lineNumber: 91,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -2073,55 +2098,55 @@ function DeploymentSection() {
                                             children: "Install Tectonic's Client SDK Inside Your Systems"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                                            lineNumber: 94,
+                                            lineNumber: 100,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "mt-2 text-xs leading-relaxed text-[var(--tectonic-text-muted)]",
+                                            className: "mt-2 text-xs leading-relaxed text-[var(--tectonic-text-secondary)]",
                                             children: "Run verified Google ADK agent fleets inside your own VPC, microservices, or CI pipelines while streaming live telemetry back to your 3D Office."
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                                            lineNumber: 97,
+                                            lineNumber: 103,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/DeploymentSection.tsx",
-                                    lineNumber: 86,
+                                    lineNumber: 90,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "mt-5 overflow-hidden rounded-2xl border border-white/10 bg-[#050812]",
+                                    className: "mt-5 overflow-hidden rounded-2xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)]",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "flex items-center justify-between border-b border-white/10 bg-[#0B1021] px-4 py-2.5",
+                                            className: "flex items-center justify-between border-b border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-header)] px-4 py-2.5",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "font-mono text-[11px] text-emerald-300",
+                                                    className: "font-mono text-[11px] text-[var(--tectonic-terminal-mint)]",
                                                     children: "run_fleet.py"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                    lineNumber: 105,
+                                                    lineNumber: 111,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                     type: "button",
                                                     onClick: ()=>copyCode('python', __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DEPLOY_PYTHON_SNIPPET"]),
-                                                    className: "inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] font-semibold text-slate-200 hover:bg-white/10",
+                                                    className: "inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] font-semibold text-[#F8FAFC] hover:border-[var(--tectonic-terminal-mint)]",
                                                     children: copiedTarget === 'python' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Check$3e$__["Check"], {
-                                                                className: "h-3 w-3 text-emerald-400"
+                                                                className: "h-3 w-3 text-[var(--tectonic-terminal-mint)]"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                                lineNumber: 113,
+                                                                lineNumber: 121,
                                                                 columnNumber: 23
                                                             }, this),
                                                             "Copied!"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                        lineNumber: 112,
+                                                        lineNumber: 120,
                                                         columnNumber: 21
                                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                                         children: [
@@ -2129,51 +2154,51 @@ function DeploymentSection() {
                                                                 className: "h-3 w-3"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                                lineNumber: 118,
+                                                                lineNumber: 126,
                                                                 columnNumber: 23
                                                             }, this),
                                                             "Copy Python"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                        lineNumber: 117,
+                                                        lineNumber: 125,
                                                         columnNumber: 21
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                    lineNumber: 106,
+                                                    lineNumber: 114,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                                            lineNumber: 104,
+                                            lineNumber: 110,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("pre", {
-                                            className: "overflow-x-auto p-4 font-mono text-[11.5px] leading-relaxed text-emerald-200",
+                                            className: "overflow-x-auto p-4 font-mono text-[11.5px] leading-relaxed text-[var(--tectonic-terminal-code)]",
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("code", {
                                                 children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DEPLOY_PYTHON_SNIPPET"]
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/DeploymentSection.tsx",
-                                                lineNumber: 125,
+                                                lineNumber: 133,
                                                 columnNumber: 17
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                                            lineNumber: 124,
+                                            lineNumber: 132,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/DeploymentSection.tsx",
-                                    lineNumber: 103,
+                                    lineNumber: 109,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                            lineNumber: 85,
+                            lineNumber: 89,
                             columnNumber: 11
                         }, this)
                     ]
@@ -2191,11 +2216,11 @@ function DeploymentSection() {
                                     className: "flex items-center gap-3",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#6366F1] to-[#06B6D4] font-mono text-xs font-bold text-white",
+                                            className: "tectonic-btn-gradient flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold",
                                             children: step.num
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                                            lineNumber: 139,
+                                            lineNumber: 147,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2207,31 +2232,31 @@ function DeploymentSection() {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                                            lineNumber: 142,
+                                            lineNumber: 150,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/DeploymentSection.tsx",
-                                    lineNumber: 138,
+                                    lineNumber: 146,
                                     columnNumber: 15
                                 }, this),
                                 idx < __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DEPLOY_STEPS"].length - 1 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
-                                    className: "hidden h-4 w-4 text-cyan-400 lg:block"
+                                    className: "hidden h-4 w-4 text-[var(--tectonic-primary)] lg:block"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/DeploymentSection.tsx",
-                                    lineNumber: 147,
+                                    lineNumber: 155,
                                     columnNumber: 17
                                 }, this) : null
                             ]
                         }, step.num, true, {
                             fileName: "[project]/src/components/DeploymentSection.tsx",
-                            lineNumber: 134,
+                            lineNumber: 142,
                             columnNumber: 13
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/src/components/DeploymentSection.tsx",
-                    lineNumber: 132,
+                    lineNumber: 140,
                     columnNumber: 9
                 }, this)
             ]
@@ -2275,7 +2300,7 @@ function FaqSection() {
                     className: "text-center",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300",
+                            className: "inline-flex items-center gap-2 rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--tectonic-primary)]",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$book$2d$open$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__BookOpen$3e$__["BookOpen"], {
                                     className: "h-3.5 w-3.5"
@@ -2310,7 +2335,7 @@ function FaqSection() {
                     children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["FAQ_ITEMS"].map((item, idx)=>{
                         const isOpen = openIdx === idx;
                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: `tectonic-glass-card overflow-hidden rounded-2xl transition-all ${isOpen ? 'border-cyan-400/50 ring-1 ring-indigo-500/25' : ''}`,
+                            className: `overflow-hidden rounded-2xl transition-all ${isOpen ? 'tectonic-highlighted-card' : 'tectonic-glass-card'}`,
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
@@ -2327,7 +2352,7 @@ function FaqSection() {
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__["ChevronDown"], {
-                                            className: `h-4 w-4 shrink-0 text-cyan-400 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`
+                                            className: `h-4 w-4 shrink-0 text-[var(--tectonic-primary)] transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/FaqSection.tsx",
                                             lineNumber: 45,
@@ -2340,7 +2365,7 @@ function FaqSection() {
                                     columnNumber: 17
                                 }, this),
                                 isOpen ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "border-t border-[var(--tectonic-border)] px-6 pt-4 pb-5 text-sm leading-relaxed text-[var(--tectonic-text-muted)]",
+                                    className: "border-t border-[var(--tectonic-border)] px-6 pt-4 pb-5 text-sm leading-relaxed text-[var(--tectonic-text-secondary)]",
                                     children: item.answer
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/FaqSection.tsx",
@@ -2408,27 +2433,24 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2
 function redactInputText(input) {
     return input.replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[REDACTED_EMAIL]').replace(/#?ORD-\d{3,}/gi, '[REDACTED_ORDER]').replace(/\b\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}\b/g, '[REDACTED_CARD]');
 }
-function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onLaunchSandbox }) {
-    // Tab 1: Live 3D Office state
-    const [officeDayMode, setOfficeDayMode] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
+function HeroShowcase({ theme, activeStudioTab, onChangeStudioTab, onStartBuilding, onLaunchSandbox }) {
+    // Sync local 3D office lighting with global theme while allowing manual preview override
+    const [officeDayOverride, setOfficeDayOverride] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
+    const officeDayMode = officeDayOverride && officeDayOverride.themeAtPick === theme ? officeDayOverride.isDay : theme === 'light';
     const [simAmbient, setSimAmbient] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(true);
     const [simRunning, setSimRunning] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     const [workingCount, setWorkingCount] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(2);
     const [activeStationIdx, setActiveStationIdx] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
-    // Tab 2: Agent Generation state
     const [genPrompt, setGenPrompt] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["QUICK_START_AGENTS"][0].prompt);
     const [selectedQuickIdx, setSelectedQuickIdx] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
     const [genPulseStep, setGenPulseStep] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(4);
-    // Tab 3: Sandbox & Privacy state
     const [sandboxInput, setSandboxInput] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
     const [customMessages, setCustomMessages] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])([]);
     const [copiedAdk, setCopiedAdk] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
-    // Tab 4: Interactive ADK Builder state
     const [presetId, setPresetId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('marketing');
     const [customAdkInput, setCustomAdkInput] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ADK_BUILDER_PRESETS"][0].userInput);
     const [visibleLogsCount, setVisibleLogsCount] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(5);
     const [adkRunning, setAdkRunning] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
-    // Live 3D Office full simulation loop
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         if (!simRunning) return;
         let step = 0;
@@ -2446,7 +2468,6 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
     }, [
         simRunning
     ]);
-    // Agent generation step animation
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         if (genPulseStep >= 4) return;
         const t = window.setTimeout(()=>setGenPulseStep((s)=>s + 1), 420);
@@ -2454,7 +2475,6 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
     }, [
         genPulseStep
     ]);
-    // ADK Builder terminal simulation
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         if (!adkRunning) return;
         const timer = window.setInterval(()=>{
@@ -2536,34 +2556,34 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
         switch(id){
             case 'zero-coding':
                 return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__["Sparkles"], {
-                    className: "h-4 w-4 text-indigo-400"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/HeroShowcase.tsx",
-                    lineNumber: 188,
-                    columnNumber: 16
-                }, this);
-            case 'live-3d-view':
-                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$eye$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Eye$3e$__["Eye"], {
-                    className: "h-4 w-4 text-cyan-400"
-                }, void 0, false, {
-                    fileName: "[project]/src/components/HeroShowcase.tsx",
-                    lineNumber: 190,
-                    columnNumber: 16
-                }, this);
-            case 'website-api-key':
-                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$key$2d$round$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__KeyRound$3e$__["KeyRound"], {
-                    className: "h-4 w-4 text-violet-400"
+                    className: "h-4 w-4 text-[var(--tectonic-primary)]"
                 }, void 0, false, {
                     fileName: "[project]/src/components/HeroShowcase.tsx",
                     lineNumber: 192,
                     columnNumber: 16
                 }, this);
-            case 'client-sdk':
-                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$terminal$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Terminal$3e$__["Terminal"], {
-                    className: "h-4 w-4 text-emerald-400"
+            case 'live-3d-view':
+                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$eye$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Eye$3e$__["Eye"], {
+                    className: "h-4 w-4 text-[var(--tectonic-secondary-node)]"
                 }, void 0, false, {
                     fileName: "[project]/src/components/HeroShowcase.tsx",
                     lineNumber: 194,
+                    columnNumber: 16
+                }, this);
+            case 'website-api-key':
+                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$key$2d$round$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__KeyRound$3e$__["KeyRound"], {
+                    className: "h-4 w-4 text-[var(--tectonic-secondary)]"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/HeroShowcase.tsx",
+                    lineNumber: 196,
+                    columnNumber: 16
+                }, this);
+            case 'client-sdk':
+                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$terminal$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Terminal$3e$__["Terminal"], {
+                    className: "h-4 w-4 text-[var(--tectonic-status-pass)]"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/HeroShowcase.tsx",
+                    lineNumber: 198,
                     columnNumber: 16
                 }, this);
         }
@@ -2574,21 +2594,32 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 "aria-hidden": "true",
-                className: "pointer-events-none absolute -top-36 left-1/2 h-[540px] w-[960px] -translate-x-1/2 rounded-full opacity-35 blur-[130px]",
+                className: "pointer-events-none absolute -top-28 left-1/2 z-0 h-[500px] w-[880px] -translate-x-1/2 rounded-full blur-[120px]",
                 style: {
-                    background: 'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.55) 0%, rgba(6, 182, 212, 0.32) 55%, transparent 78%)'
+                    background: 'radial-gradient(ellipse at center, var(--tectonic-radial-1) 0%, var(--tectonic-radial-2) 55%, transparent 80%)'
                 }
             }, void 0, false, {
                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                lineNumber: 204,
+                lineNumber: 208,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 "aria-hidden": "true",
-                className: "tectonic-grid-bg pointer-events-none absolute inset-0 opacity-60"
+                className: "pointer-events-none absolute top-52 -right-24 z-0 h-[420px] w-[420px] rounded-full blur-[130px]",
+                style: {
+                    background: 'radial-gradient(circle, var(--tectonic-radial-2) 0%, transparent 72%)'
+                }
             }, void 0, false, {
                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                lineNumber: 212,
+                lineNumber: 216,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                "aria-hidden": "true",
+                className: "tectonic-grid-bg pointer-events-none absolute inset-0 z-0 opacity-60"
+            }, void 0, false, {
+                fileName: "[project]/src/components/HeroShowcase.tsx",
+                lineNumber: 223,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2609,24 +2640,24 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                         className: "mx-auto max-w-4xl text-center",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-4 py-1.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-cyan-300",
+                                className: "inline-flex items-center gap-2 rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-4 py-1.5 font-mono text-[11px] font-semibold tracking-[0.12em] text-[var(--tectonic-primary)] backdrop-blur-[16px]",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "h-2 w-2 animate-pulse rounded-full bg-cyan-400"
+                                        className: "h-2 w-2 animate-pulse rounded-full bg-[var(--tectonic-primary)]"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 223,
+                                        lineNumber: 234,
                                         columnNumber: 13
                                     }, this),
                                     "TECTONIC AGENT STUDIO • ENTERPRISE GOOGLE ADK WORKSPACE"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                lineNumber: 222,
+                                lineNumber: 233,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                                className: "mt-6 font-sans text-4xl font-extrabold tracking-[-0.03em] text-[var(--tectonic-text)] sm:text-6xl lg:text-[4.2rem] lg:leading-[1.05]",
+                                className: "mt-6 font-sans text-4xl font-extrabold tracking-[-0.03em] text-[var(--tectonic-text)] sm:text-6xl lg:text-[4.2rem] lg:leading-[1.06]",
                                 children: [
                                     "Ship Verified AI Agent Teams",
                                     ' ',
@@ -2635,21 +2666,21 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                         children: "From Plain English."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 229,
+                                        lineNumber: 240,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                lineNumber: 227,
+                                lineNumber: 238,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                className: "mx-auto mt-6 max-w-3xl text-base leading-relaxed text-[var(--tectonic-text-muted)] sm:text-lg",
+                                className: "mx-auto mt-6 max-w-3xl text-base leading-relaxed text-[var(--tectonic-text-secondary)] sm:text-lg",
                                 children: "Describe what your team needs in plain English. Tectonic designs verified Google ADK agent teams, visualizes every step in a live 3D Office, and connects via Website API Key or Client SDK."
                             }, void 0, false, {
                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                lineNumber: 232,
+                                lineNumber: 243,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2663,46 +2694,46 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                             children: "Start Building Free →"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/HeroShowcase.tsx",
-                                            lineNumber: 245,
+                                            lineNumber: 256,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 240,
+                                        lineNumber: 251,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                         type: "button",
                                         onClick: onLaunchSandbox,
-                                        className: "inline-flex items-center gap-2 rounded-full border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] px-7 py-3.5 text-sm font-semibold text-[var(--tectonic-text)] shadow-lg transition-all hover:border-cyan-400/50 hover:bg-[var(--tectonic-surface-elevated)]",
+                                        className: "tectonic-glass-card inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-[var(--tectonic-text)] hover:border-[var(--tectonic-highlight-border)]",
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "🚀 Launch Live Sandbox"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/HeroShowcase.tsx",
-                                            lineNumber: 253,
+                                            lineNumber: 264,
                                             columnNumber: 15
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 248,
+                                        lineNumber: 259,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                lineNumber: 239,
+                                lineNumber: 250,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                        lineNumber: 216,
+                        lineNumber: 227,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "mt-12 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4",
                         children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["HERO_HIGHLIGHT_CARDS"].map((card)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "tectonic-glass-card group rounded-2xl p-4.5 backdrop-blur-md",
+                                className: "tectonic-glass-card group rounded-2xl p-4.5",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "flex items-center justify-between gap-2",
@@ -2712,21 +2743,21 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                 children: renderHighlightIcon(card.id)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 266,
+                                                lineNumber: 274,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "rounded-full border border-[var(--tectonic-border)] bg-indigo-500/10 px-2.5 py-0.5 font-mono text-[9.5px] font-semibold text-indigo-300",
+                                                className: "rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-2.5 py-0.5 font-mono text-[9.5px] font-semibold text-[var(--tectonic-primary)]",
                                                 children: card.badge
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 269,
+                                                lineNumber: 277,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 265,
+                                        lineNumber: 273,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -2734,31 +2765,31 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                         children: card.title
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 273,
+                                        lineNumber: 281,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "mt-1 text-xs leading-relaxed text-[var(--tectonic-text-muted)]",
+                                        className: "mt-1 text-xs leading-relaxed text-[var(--tectonic-text-secondary)]",
                                         children: card.description
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 276,
+                                        lineNumber: 284,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, card.id, true, {
                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                lineNumber: 261,
+                                lineNumber: 272,
                                 columnNumber: 13
                             }, this))
                     }, void 0, false, {
                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                        lineNumber: 259,
+                        lineNumber: 270,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         id: "platform",
-                        className: "mt-10 overflow-hidden rounded-3xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] shadow-[0_32px_80px_-20px_rgba(6,182,212,0.18)]",
+                        className: "tectonic-highlighted-card mt-10 overflow-hidden rounded-3xl",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "flex flex-wrap items-center justify-between gap-3 border-b border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] px-4 py-3 sm:px-6",
@@ -2770,42 +2801,42 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                 className: "relative flex h-2.5 w-2.5",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"
+                                                        className: "absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--tectonic-status-pass)] opacity-75"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 292,
+                                                        lineNumber: 300,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400"
+                                                        className: "relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--tectonic-status-pass)]"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 293,
+                                                        lineNumber: 301,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 291,
+                                                lineNumber: 299,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: "● Tectonic Agent Studio • Real Product & ADK Runtime"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 295,
+                                                lineNumber: 303,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 290,
+                                        lineNumber: 298,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         role: "tablist",
                                         "aria-label": "Interactive Studio Modes",
-                                        className: "flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--tectonic-border)] bg-[var(--tectonic-bg)] p-1",
+                                        className: "flex flex-wrap items-center gap-1.5 rounded-xl border border-[var(--tectonic-border)] bg-[var(--tectonic-bg-alt)] p-1",
                                         children: [
                                             {
                                                 id: 'office',
@@ -2830,42 +2861,42 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                 type: "button",
                                                 "aria-selected": active,
                                                 onClick: ()=>onChangeStudioTab(tab.id),
-                                                className: `rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition-all ${active ? 'bg-gradient-to-r from-[#6366F1] to-[#06B6D4] text-white shadow-sm' : 'text-[var(--tectonic-text-muted)] hover:text-[var(--tectonic-text)]'}`,
+                                                className: `rounded-lg px-3 py-1.5 font-mono text-[11px] font-semibold transition-all ${active ? 'tectonic-btn-gradient' : 'text-[var(--tectonic-text-secondary)] hover:text-[var(--tectonic-text)]'}`,
                                                 children: tab.label
                                             }, tab.id, false, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 314,
+                                                lineNumber: 322,
                                                 columnNumber: 19
                                             }, this);
                                         })
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 299,
+                                        lineNumber: 307,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                lineNumber: 289,
+                                lineNumber: 297,
                                 columnNumber: 11
                             }, this),
                             activeStudioTab === 'office' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "p-4 sm:p-6",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-bg-alt)] px-4 py-2.5",
+                                        className: "mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] px-4 py-2.5",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "flex items-center gap-3",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] font-bold text-cyan-300",
+                                                        className: "inline-flex items-center gap-2 rounded-full border border-[var(--tectonic-status-pass-border)] bg-[var(--tectonic-status-pass-bg)] px-3 py-1 font-mono text-[11px] font-bold text-[var(--tectonic-status-pass)]",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "h-2 w-2 animate-pulse rounded-full bg-cyan-400"
+                                                                className: "h-2 w-2 animate-pulse rounded-full bg-[var(--tectonic-status-pass)]"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 340,
+                                                                lineNumber: 348,
                                                                 columnNumber: 21
                                                             }, this),
                                                             workingCount,
@@ -2873,31 +2904,32 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 339,
+                                                        lineNumber: 347,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         className: "hidden font-mono text-[11px] text-[var(--tectonic-text-muted)] md:inline",
                                                         children: [
-                                                            "Active focus: ",
+                                                            "Active focus:",
+                                                            ' ',
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
                                                                 className: "text-[var(--tectonic-text)]",
                                                                 children: activeStation.name
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 344,
-                                                                columnNumber: 35
+                                                                lineNumber: 353,
+                                                                columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 343,
+                                                        lineNumber: 351,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 338,
+                                                lineNumber: 346,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2906,41 +2938,16 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                         type: "button",
                                                         onClick: handleResetOffice,
-                                                        className: "inline-flex items-center gap-1 rounded-lg border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--tectonic-text-secondary)] hover:border-indigo-400/50",
+                                                        className: "inline-flex items-center gap-1 rounded-lg border border-[var(--tectonic-border)] bg-[var(--tectonic-surface-solid)] px-2.5 py-1 font-mono text-[11px] font-semibold text-[var(--tectonic-text-secondary)] hover:border-[var(--tectonic-highlight-border)]",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$rotate$2d$ccw$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__RotateCcw$3e$__["RotateCcw"], {
                                                                 className: "h-3 w-3"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 354,
+                                                                lineNumber: 363,
                                                                 columnNumber: 21
                                                             }, this),
                                                             "Reset"
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 349,
-                                                        columnNumber: 19
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                        type: "button",
-                                                        onClick: ()=>setOfficeDayMode((d)=>!d),
-                                                        className: `inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${officeDayMode ? 'border-amber-400/60 bg-amber-400/15 text-amber-300' : 'border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] text-[var(--tectonic-text-secondary)]'}`,
-                                                        children: [
-                                                            officeDayMode ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sun$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sun$3e$__["Sun"], {
-                                                                className: "h-3 w-3"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 367,
-                                                                columnNumber: 38
-                                                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$moon$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Moon$3e$__["Moon"], {
-                                                                className: "h-3 w-3"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 367,
-                                                                columnNumber: 68
-                                                            }, this),
-                                                            "Day"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
@@ -2949,21 +2956,49 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                         type: "button",
+                                                        onClick: ()=>setOfficeDayOverride({
+                                                                themeAtPick: theme,
+                                                                isDay: !officeDayMode
+                                                            }),
+                                                        className: `inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${officeDayMode ? 'border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] text-[var(--tectonic-primary)]' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text-secondary)]'}`,
+                                                        children: [
+                                                            officeDayMode ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sun$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sun$3e$__["Sun"], {
+                                                                className: "h-3 w-3"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/components/HeroShowcase.tsx",
+                                                                lineNumber: 378,
+                                                                columnNumber: 38
+                                                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$moon$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Moon$3e$__["Moon"], {
+                                                                className: "h-3 w-3"
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/src/components/HeroShowcase.tsx",
+                                                                lineNumber: 378,
+                                                                columnNumber: 68
+                                                            }, this),
+                                                            "Day"
+                                                        ]
+                                                    }, void 0, true, {
+                                                        fileName: "[project]/src/components/HeroShowcase.tsx",
+                                                        lineNumber: 367,
+                                                        columnNumber: 19
+                                                    }, this),
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                        type: "button",
                                                         onClick: ()=>setSimAmbient((s)=>!s),
-                                                        className: `inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${simAmbient ? 'border-indigo-400/60 bg-indigo-500/20 text-indigo-300' : 'border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] text-[var(--tectonic-text-secondary)]'}`,
+                                                        className: `inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${simAmbient ? 'border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] text-[var(--tectonic-primary)]' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text-secondary)]'}`,
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$activity$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Activity$3e$__["Activity"], {
                                                                 className: "h-3 w-3"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 380,
+                                                                lineNumber: 391,
                                                                 columnNumber: 21
                                                             }, this),
                                                             "Sim"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 371,
+                                                        lineNumber: 382,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2975,30 +3010,30 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                 className: "h-3 w-3"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 389,
+                                                                lineNumber: 400,
                                                                 columnNumber: 21
                                                             }, this),
                                                             simRunning ? 'Simulating...' : 'Simulate'
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 384,
+                                                        lineNumber: 395,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 348,
+                                                lineNumber: 357,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 337,
+                                        lineNumber: 345,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "relative h-[360px] w-full overflow-hidden rounded-2xl border border-[var(--tectonic-border-strong)] bg-[#060913] sm:h-[460px]",
+                                        className: "relative h-[360px] w-full overflow-hidden rounded-2xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-diagram-bg)] sm:h-[460px]",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                                                 src: officeDayMode ? '/images/tectonic-office-clean-light.webp' : '/images/tectonic-office-clean-dark.webp',
@@ -3006,18 +3041,18 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                 className: "h-full w-full object-cover object-center transition-all duration-500"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 397,
+                                                lineNumber: 408,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 "aria-hidden": "true",
                                                 className: "pointer-events-none absolute inset-0",
                                                 style: {
-                                                    background: officeDayMode ? 'radial-gradient(circle at 50% 50%, transparent 55%, rgba(6, 9, 19, 0.28) 100%)' : 'radial-gradient(circle at 50% 50%, transparent 45%, rgba(6, 9, 19, 0.55) 100%)'
+                                                    background: officeDayMode ? 'radial-gradient(circle at 50% 50%, transparent 56%, rgba(15, 23, 42, 0.14) 100%)' : 'radial-gradient(circle at 50% 50%, transparent 45%, rgba(10, 13, 16, 0.52) 100%)'
                                                 }
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 408,
+                                                lineNumber: 418,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
@@ -3031,20 +3066,22 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                         y1: "62",
                                                         x2: station.x,
                                                         y2: station.y,
-                                                        stroke: isFocused ? '#06B6D4' : '#6366F1',
-                                                        strokeOpacity: isFocused ? 0.95 : simAmbient ? 0.55 : 0.25,
-                                                        strokeWidth: isFocused ? 0.65 : 0.35,
+                                                        style: {
+                                                            stroke: isFocused ? 'var(--tectonic-bridge-active)' : 'var(--tectonic-bridge)'
+                                                        },
+                                                        strokeOpacity: isFocused ? 0.95 : simAmbient ? 0.55 : 0.24,
+                                                        strokeWidth: isFocused ? 0.68 : 0.36,
                                                         strokeDasharray: "1.8 1.4",
                                                         className: simAmbient || isFocused ? 'animate-dash-flow' : ''
                                                     }, station.id, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 427,
+                                                        lineNumber: 437,
                                                         columnNumber: 23
                                                     }, this);
                                                 })
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 419,
+                                                lineNumber: 429,
                                                 columnNumber: 17
                                             }, this),
                                             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["OFFICE_STATIONS"].map((station, idx)=>{
@@ -3056,7 +3093,7 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                         left: `${station.x}%`,
                                                         top: `${station.y}%`
                                                     },
-                                                    className: `absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold shadow-lg backdrop-blur-md transition-all ${isActive ? 'animate-tectonic-beacon z-20 border-cyan-400 bg-[#060913]/95 text-white' : 'z-10 border-white/20 bg-[#0B1021]/85 text-slate-200 hover:border-indigo-400'}`,
+                                                    className: `absolute -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[10px] font-bold shadow-lg backdrop-blur-md transition-all ${isActive ? 'animate-tectonic-beacon z-20 border-[var(--tectonic-primary)] bg-[var(--tectonic-terminal-bg)] text-[#F8FAFC]' : 'z-10 border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] text-[var(--tectonic-text)] hover:border-[var(--tectonic-primary)]'}`,
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             className: "h-2 w-2 rounded-full",
@@ -3065,7 +3102,7 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                             }
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                            lineNumber: 458,
+                                                            lineNumber: 472,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3073,7 +3110,7 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                             children: station.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                            lineNumber: 462,
+                                                            lineNumber: 476,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3081,21 +3118,21 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                             children: station.zone
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                            lineNumber: 463,
+                                                            lineNumber: 477,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, station.id, true, {
                                                     fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                    lineNumber: 447,
+                                                    lineNumber: 461,
                                                     columnNumber: 21
                                                 }, this);
                                             }),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "absolute inset-x-3 bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 bg-[#060913]/90 px-4 py-2.5 backdrop-blur-xl",
+                                                className: "absolute inset-x-3 bottom-3 z-20 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)]/95 px-4 py-2.5 backdrop-blur-xl",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "flex items-center gap-2.5 font-mono text-[11px] text-slate-200",
+                                                        className: "flex items-center gap-2.5 font-mono text-[11px] text-[#CBD5E1]",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 className: "h-2.5 w-2.5 rounded-full",
@@ -3104,73 +3141,73 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                 }
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 471,
+                                                                lineNumber: 485,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "font-bold text-white",
+                                                                className: "font-bold text-[#F8FAFC]",
                                                                 children: activeStation.name
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 475,
+                                                                lineNumber: 489,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "hidden text-slate-400 sm:inline",
+                                                                className: "hidden text-[#94A3B8] sm:inline",
                                                                 children: [
                                                                     "• ",
                                                                     activeStation.role
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 476,
+                                                                lineNumber: 490,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "rounded bg-indigo-500/20 px-2 py-0.5 text-[10px] text-cyan-300",
+                                                                className: "rounded bg-white/10 px-2 py-0.5 text-[10px] text-[var(--tectonic-terminal-mint)]",
                                                                 children: activeStation.metric
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 477,
+                                                                lineNumber: 491,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 470,
+                                                        lineNumber: 484,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "truncate font-mono text-[10.5px] text-emerald-300",
+                                                        className: "truncate font-mono text-[10.5px] text-[var(--tectonic-terminal-code)]",
                                                         children: activeStation.logLine
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 481,
+                                                        lineNumber: 495,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 469,
+                                                lineNumber: 483,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 396,
+                                        lineNumber: 407,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                lineNumber: 335,
+                                lineNumber: 343,
                                 columnNumber: 13
                             }, this) : null,
                             activeStudioTab === 'generation' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "grid gap-5 p-4 sm:p-6 lg:grid-cols-12",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "flex flex-col justify-between gap-4 rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-bg-alt)] p-5 lg:col-span-7",
+                                        className: "flex flex-col justify-between gap-4 rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] p-5 lg:col-span-7",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 children: [
@@ -3178,34 +3215,34 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                         className: "flex items-center justify-between gap-2",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-cyan-400",
+                                                                className: "inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[var(--tectonic-primary)]",
                                                                 children: [
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$bot$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Bot$3e$__["Bot"], {
                                                                         className: "h-4 w-4"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 497,
+                                                                        lineNumber: 510,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     "TECTONIC ARCHITECT PROMPT"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 496,
+                                                                lineNumber: 509,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-400",
+                                                                className: "rounded-full bg-[var(--tectonic-status-pass-bg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--tectonic-status-pass)]",
                                                                 children: "Autopilot Enabled"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 500,
+                                                                lineNumber: 513,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 495,
+                                                        lineNumber: 508,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -3213,15 +3250,15 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                         children: "Hello, Architect."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 505,
+                                                        lineNumber: 518,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                        className: "mt-1 text-xs text-[var(--tectonic-text-muted)]",
+                                                        className: "mt-1 text-xs text-[var(--tectonic-text-secondary)]",
                                                         children: "Describe your multi-agent workflow or click a quick-start blueprint below."
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 508,
+                                                        lineNumber: 521,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3231,14 +3268,14 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                             return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                                 type: "button",
                                                                 onClick: ()=>handleSelectQuickCard(idx),
-                                                                className: `rounded-xl border p-3 text-left transition-all ${active ? 'border-cyan-400/60 bg-indigo-500/15 shadow-sm' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface)] hover:border-indigo-400/40'}`,
+                                                                className: `rounded-xl border p-3 text-left transition-all ${active ? 'tectonic-highlighted-card' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-solid)] hover:border-[var(--tectonic-highlight-border)]'}`,
                                                                 children: [
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                         className: "font-sans text-xs font-bold text-[var(--tectonic-text)]",
                                                                         children: agent.title
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 527,
+                                                                        lineNumber: 540,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3246,33 +3283,33 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                         children: agent.subtitle
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 530,
+                                                                        lineNumber: 543,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                        className: "mt-2 font-mono text-[10px] text-cyan-400",
+                                                                        className: "mt-2 font-mono text-[10px] font-semibold text-[var(--tectonic-primary)]",
                                                                         children: agent.estCost
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 533,
+                                                                        lineNumber: 546,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 ]
                                                             }, agent.id, true, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 517,
+                                                                lineNumber: 530,
                                                                 columnNumber: 25
                                                             }, this);
                                                         })
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 513,
+                                                        lineNumber: 526,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 494,
+                                                lineNumber: 507,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -3280,35 +3317,35 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                     e.preventDefault();
                                                     setGenPulseStep(1);
                                                 },
-                                                className: "rounded-xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] p-3",
+                                                className: "rounded-xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)] p-3",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
                                                         rows: 2,
                                                         value: genPrompt,
                                                         onChange: (e)=>setGenPrompt(e.target.value),
                                                         "aria-label": "Architect prompt input",
-                                                        className: "w-full resize-none bg-transparent text-xs leading-relaxed text-[var(--tectonic-text)] focus:outline-none"
+                                                        className: "w-full resize-none bg-transparent text-xs leading-relaxed text-[#F8FAFC] focus:outline-none"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 550,
+                                                        lineNumber: 562,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--tectonic-border)] pt-2.5",
+                                                        className: "mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-2.5",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                 className: "flex flex-wrap gap-1.5",
                                                                 children: activeQuickAgent.agents.map((role, rIdx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: `rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold transition-all ${genPulseStep > rIdx ? 'bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30' : 'bg-slate-800 text-slate-400'}`,
+                                                                        className: `rounded-full px-2 py-0.5 font-mono text-[10px] font-semibold transition-all ${genPulseStep > rIdx ? 'bg-white/10 text-[var(--tectonic-terminal-mint)] ring-1 ring-white/20' : 'bg-white/5 text-[#94A3B8]'}`,
                                                                         children: role
                                                                     }, role, false, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 560,
+                                                                        lineNumber: 572,
                                                                         columnNumber: 25
                                                                     }, this))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 558,
+                                                                lineNumber: 570,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3319,85 +3356,85 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                         className: "h-3 w-3"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 576,
+                                                                        lineNumber: 588,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     "Synthesize Team"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 572,
+                                                                lineNumber: 584,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 557,
+                                                        lineNumber: 569,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 543,
+                                                lineNumber: 555,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 493,
+                                        lineNumber: 506,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "flex flex-col justify-between gap-3 rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-bg-alt)] p-4 lg:col-span-5",
+                                        className: "flex flex-col justify-between gap-3 rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] p-4 lg:col-span-5",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "flex items-center justify-between",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "font-mono text-[10.5px] font-bold uppercase tracking-wider text-indigo-300",
+                                                        className: "font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--tectonic-primary)]",
                                                         children: "Live 3D Office Mini-View"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 586,
+                                                        lineNumber: 598,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "font-mono text-[10px] text-emerald-400",
+                                                        className: "font-mono text-[10px] font-semibold text-[var(--tectonic-status-pass)]",
                                                         children: genPulseStep >= 4 ? 'AST Verified · Ready' : 'Compiling ADK...'
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 589,
+                                                        lineNumber: 601,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 585,
+                                                lineNumber: 597,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "relative h-[220px] overflow-hidden rounded-xl border border-[var(--tectonic-border-strong)] bg-[#060913]",
+                                                className: "relative h-[220px] overflow-hidden rounded-xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-diagram-bg)]",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                                        src: "/images/tectonic-office-clean-dark.webp",
+                                                        src: theme === 'light' ? '/images/tectonic-office-clean-light.webp' : '/images/tectonic-office-clean-dark.webp',
                                                         alt: "Live 3D Office Mini-View",
-                                                        className: "h-full w-full object-cover opacity-90"
+                                                        className: "h-full w-full object-cover opacity-95"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 595,
+                                                        lineNumber: 607,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "absolute inset-0 bg-gradient-to-t from-[#060913]/85 via-transparent to-transparent"
+                                                        className: "absolute inset-0 bg-gradient-to-t from-[#0F172A]/80 via-transparent to-transparent"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 600,
+                                                        lineNumber: 616,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "absolute top-3 left-3 flex flex-wrap gap-1.5",
                                                         children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["OFFICE_STATIONS"].slice(0, 4).map((st, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: `inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[9.5px] font-bold backdrop-blur-md ${genPulseStep > idx ? 'border border-cyan-400/60 bg-[#060913]/90 text-cyan-300' : 'border border-white/10 bg-[#060913]/70 text-slate-400'}`,
+                                                                className: `inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[9.5px] font-bold backdrop-blur-md ${genPulseStep > idx ? 'border border-[var(--tectonic-primary)] bg-[var(--tectonic-terminal-bg)]/90 text-[var(--tectonic-terminal-mint)]' : 'border border-white/15 bg-[var(--tectonic-terminal-bg)]/70 text-[#94A3B8]'}`,
                                                                 children: [
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                         className: "h-1.5 w-1.5 rounded-full",
@@ -3406,30 +3443,31 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                         }
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 611,
+                                                                        lineNumber: 627,
                                                                         columnNumber: 25
                                                                     }, this),
                                                                     st.zone
                                                                 ]
                                                             }, st.id, true, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 603,
+                                                                lineNumber: 619,
                                                                 columnNumber: 23
                                                             }, this))
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 601,
+                                                        lineNumber: 617,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "absolute inset-x-3 bottom-3 rounded-lg border border-white/10 bg-[#060913]/90 px-3 py-2 font-mono text-[10px] text-slate-200",
+                                                        className: "absolute inset-x-3 bottom-3 rounded-lg border border-white/15 bg-[var(--tectonic-terminal-bg)]/92 px-3 py-2 font-mono text-[10px] text-[#CBD5E1]",
                                                         children: [
                                                             "✓ Synthesized ",
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                                className: "text-[#F8FAFC]",
                                                                 children: activeQuickAgent.title
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 620,
+                                                                lineNumber: 636,
                                                                 columnNumber: 35
                                                             }, this),
                                                             " (",
@@ -3438,13 +3476,13 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 619,
+                                                        lineNumber: 635,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 594,
+                                                lineNumber: 606,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3454,97 +3492,97 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                         children: "Dual-Critic Score: 98/100"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 625,
+                                                        lineNumber: 641,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                         type: "button",
                                                         onClick: ()=>onChangeStudioTab('office'),
-                                                        className: "inline-flex items-center gap-1 font-bold text-cyan-400 hover:underline",
+                                                        className: "inline-flex items-center gap-1 font-bold text-[var(--tectonic-primary)] hover:underline",
                                                         children: [
                                                             "Expand Full 3D Office ",
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
                                                                 className: "h-3 w-3"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 631,
+                                                                lineNumber: 647,
                                                                 columnNumber: 43
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 626,
+                                                        lineNumber: 642,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 624,
+                                                lineNumber: 640,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 584,
+                                        lineNumber: 596,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                lineNumber: 491,
+                                lineNumber: 505,
                                 columnNumber: 13
                             }, this) : null,
                             activeStudioTab === 'sandbox' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "grid gap-5 p-4 sm:p-6 lg:grid-cols-12",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "flex flex-col justify-between gap-3 rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-bg-alt)] p-4 lg:col-span-6",
+                                        className: "flex flex-col justify-between gap-3 rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] p-4 lg:col-span-6",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "flex items-center justify-between border-b border-[var(--tectonic-border)] pb-2.5",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "flex items-center gap-2 font-mono text-[11px] font-bold text-emerald-400",
+                                                        className: "flex items-center gap-2 font-mono text-[11px] font-bold text-[var(--tectonic-status-pass)]",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2d$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ShieldCheck$3e$__["ShieldCheck"], {
                                                                 className: "h-4 w-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 645,
+                                                                lineNumber: 660,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: "PRIVACY SHIELD SANDBOX"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 646,
+                                                                lineNumber: 661,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 644,
+                                                        lineNumber: 659,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300",
+                                                        className: "rounded-full bg-[var(--tectonic-status-pass-bg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--tectonic-status-pass)]",
                                                         children: "[REDACTED_ORDER] Active"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 648,
+                                                        lineNumber: 663,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 643,
+                                                lineNumber: 658,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "max-h-[250px] space-y-2.5 overflow-y-auto pr-1",
                                                 children: [
                                                     __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SANDBOX_MESSAGES"].map((msg, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                            className: `rounded-xl border p-3 text-xs ${msg.role === 'guardrail' ? 'border-emerald-500/30 bg-emerald-500/10 font-mono text-[11px] text-emerald-300' : msg.role === 'user' ? 'border-indigo-500/30 bg-indigo-500/10 text-[var(--tectonic-text)]' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface)] text-[var(--tectonic-text-secondary)]'}`,
+                                                            className: `rounded-xl border p-3 text-xs ${msg.role === 'guardrail' ? 'border-[var(--tectonic-status-pass-border)] bg-[var(--tectonic-status-pass-bg)] font-mono text-[11px] text-[var(--tectonic-status-pass)]' : msg.role === 'user' ? 'border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] text-[var(--tectonic-text)]' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text-secondary)]'}`,
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                     className: "mb-1 flex items-center justify-between font-mono text-[9.5px] uppercase text-[var(--tectonic-text-muted)]",
@@ -3553,20 +3591,20 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                             children: msg.role === 'guardrail' ? '0-LLM PII Filter' : msg.role
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                            lineNumber: 666,
+                                                                            lineNumber: 681,
                                                                             columnNumber: 25
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                             children: msg.timestamp
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                            lineNumber: 667,
+                                                                            lineNumber: 682,
                                                                             columnNumber: 25
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                    lineNumber: 665,
+                                                                    lineNumber: 680,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3574,17 +3612,17 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                     children: msg.redacted
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                    lineNumber: 669,
+                                                                    lineNumber: 684,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             ]
                                                         }, idx, true, {
                                                             fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                            lineNumber: 655,
+                                                            lineNumber: 670,
                                                             columnNumber: 21
                                                         }, this)),
                                                     customMessages.map((msg, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                            className: `rounded-xl border p-3 text-xs ${msg.role === 'guardrail' ? 'border-emerald-500/30 bg-emerald-500/10 font-mono text-[11px] text-emerald-300' : msg.role === 'user' ? 'border-indigo-500/30 bg-indigo-500/10 text-[var(--tectonic-text)]' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface)] text-[var(--tectonic-text-secondary)]'}`,
+                                                            className: `rounded-xl border p-3 text-xs ${msg.role === 'guardrail' ? 'border-[var(--tectonic-status-pass-border)] bg-[var(--tectonic-status-pass-bg)] font-mono text-[11px] text-[var(--tectonic-status-pass)]' : msg.role === 'user' ? 'border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] text-[var(--tectonic-text)]' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text-secondary)]'}`,
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                     className: "mb-1 flex items-center justify-between font-mono text-[9.5px] uppercase text-[var(--tectonic-text-muted)]",
@@ -3593,20 +3631,20 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                             children: msg.role
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                            lineNumber: 685,
+                                                                            lineNumber: 700,
                                                                             columnNumber: 25
                                                                         }, this),
                                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                             children: msg.time
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                            lineNumber: 686,
+                                                                            lineNumber: 701,
                                                                             columnNumber: 25
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                    lineNumber: 684,
+                                                                    lineNumber: 699,
                                                                     columnNumber: 23
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3614,24 +3652,24 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                     children: msg.text
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                    lineNumber: 688,
+                                                                    lineNumber: 703,
                                                                     columnNumber: 23
                                                                 }, this)
                                                             ]
                                                         }, `custom-${idx}`, true, {
                                                             fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                            lineNumber: 674,
+                                                            lineNumber: 689,
                                                             columnNumber: 21
                                                         }, this))
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 653,
+                                                lineNumber: 668,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                                                 onSubmit: handleSendSandboxTest,
-                                                className: "flex items-center gap-2 rounded-xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] px-3 py-2",
+                                                className: "flex items-center gap-2 rounded-xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)] px-3 py-2",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                                         type: "text",
@@ -3639,134 +3677,134 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                         onChange: (e)=>setSandboxInput(e.target.value),
                                                         placeholder: "Try typing: Refund #ORD-7821 for john@acme.com...",
                                                         "aria-label": "Test PII redaction in sandbox",
-                                                        className: "w-full bg-transparent font-mono text-[11px] text-[var(--tectonic-text)] placeholder:text-[var(--tectonic-text-muted)] focus:outline-none"
+                                                        className: "w-full bg-transparent font-mono text-[11px] text-[#F8FAFC] placeholder:text-[#94A3B8] focus:outline-none"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 697,
+                                                        lineNumber: 712,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                         type: "submit",
-                                                        className: "rounded-lg bg-cyan-500 px-3 py-1.5 font-mono text-[10.5px] font-bold text-[#060913] transition-colors hover:bg-cyan-400",
+                                                        className: "tectonic-btn-gradient rounded-lg px-3 py-1.5 font-mono text-[10.5px] font-bold",
                                                         children: "Test PII"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 705,
+                                                        lineNumber: 720,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 693,
+                                                lineNumber: 708,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 642,
+                                        lineNumber: 657,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "flex flex-col overflow-hidden rounded-2xl border border-[var(--tectonic-border)] bg-[#050812] text-slate-200 lg:col-span-6",
+                                        className: "flex flex-col overflow-hidden rounded-2xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)] text-[#CBD5E1] lg:col-span-6",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex items-center justify-between border-b border-white/10 bg-[#0B1021] px-4 py-2.5",
+                                                className: "flex items-center justify-between border-b border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-header)] px-4 py-2.5",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "flex items-center gap-2 font-mono text-[11px] font-semibold text-cyan-300",
+                                                        className: "flex items-center gap-2 font-mono text-[11px] font-semibold text-[var(--tectonic-terminal-code)]",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$code$2d$xml$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Code2$3e$__["Code2"], {
                                                                 className: "h-3.5 w-3.5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 718,
+                                                                lineNumber: 733,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                 children: "support_coordinator/agent.py"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 719,
+                                                                lineNumber: 734,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 717,
+                                                        lineNumber: 732,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "flex items-center gap-2",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "rounded bg-emerald-500/20 px-2 py-0.5 font-mono text-[9.5px] font-bold text-emerald-300",
+                                                                className: "rounded bg-white/10 px-2 py-0.5 font-mono text-[9.5px] font-bold text-[var(--tectonic-terminal-mint)]",
                                                                 children: "AST Verified"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 722,
+                                                                lineNumber: 737,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                                 type: "button",
                                                                 onClick: handleCopyAdkCode,
-                                                                className: "inline-flex items-center gap-1 rounded border border-white/15 bg-white/5 px-2 py-1 font-mono text-[10px] text-slate-200 hover:bg-white/10",
+                                                                className: "inline-flex items-center gap-1 rounded border border-white/15 bg-white/5 px-2 py-1 font-mono text-[10px] text-[#F8FAFC] hover:border-[var(--tectonic-terminal-mint)]",
                                                                 children: [
                                                                     copiedAdk ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Check$3e$__["Check"], {
-                                                                        className: "h-3 w-3 text-emerald-400"
+                                                                        className: "h-3 w-3 text-[var(--tectonic-terminal-mint)]"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 730,
+                                                                        lineNumber: 745,
                                                                         columnNumber: 36
                                                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$copy$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Copy$3e$__["Copy"], {
                                                                         className: "h-3 w-3"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 730,
-                                                                        columnNumber: 85
+                                                                        lineNumber: 745,
+                                                                        columnNumber: 105
                                                                     }, this),
                                                                     copiedAdk ? 'Copied' : 'Copy'
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 725,
+                                                                lineNumber: 740,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 721,
+                                                        lineNumber: 736,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 716,
+                                                lineNumber: 731,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("pre", {
-                                                className: "flex-1 overflow-x-auto p-4 font-mono text-[11.5px] leading-relaxed text-indigo-200",
+                                                className: "flex-1 overflow-x-auto p-4 font-mono text-[11.5px] leading-relaxed text-[var(--tectonic-terminal-mint)]",
                                                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("code", {
                                                     children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SANDBOX_ADK_CODE"]
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                    lineNumber: 736,
+                                                    lineNumber: 751,
                                                     columnNumber: 19
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 735,
+                                                lineNumber: 750,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 715,
+                                        lineNumber: 730,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                lineNumber: 640,
+                                lineNumber: 656,
                                 columnNumber: 13
                             }, this) : null,
                             activeStudioTab === 'builder' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3783,7 +3821,7 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                         children: "Presets:"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 748,
+                                                        lineNumber: 762,
                                                         columnNumber: 19
                                                     }, this),
                                                     __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["ADK_BUILDER_PRESETS"].map((preset)=>{
@@ -3791,18 +3829,18 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                             type: "button",
                                                             onClick: ()=>handleSwitchPreset(preset.id),
-                                                            className: `rounded-full border px-3.5 py-1 font-mono text-[11px] font-bold transition-all ${active ? 'border-cyan-400 bg-cyan-500/20 text-cyan-300' : 'border-[var(--tectonic-border-strong)] bg-[var(--tectonic-bg-alt)] text-[var(--tectonic-text-secondary)] hover:border-indigo-400/50'}`,
+                                                            className: `rounded-full border px-3.5 py-1 font-mono text-[11px] font-bold transition-all ${active ? 'tectonic-btn-gradient border-transparent' : 'border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] text-[var(--tectonic-text-secondary)] hover:border-[var(--tectonic-highlight-border)]'}`,
                                                             children: preset.label
                                                         }, preset.id, false, {
                                                             fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                            lineNumber: 754,
+                                                            lineNumber: 768,
                                                             columnNumber: 23
                                                         }, this);
                                                     })
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 747,
+                                                lineNumber: 761,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3817,36 +3855,36 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                         className: "h-3 w-3"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 778,
+                                                        lineNumber: 792,
                                                         columnNumber: 19
                                                     }, this),
                                                     adkRunning ? 'Running ADK...' : 'Simulate Workflow'
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 770,
+                                                lineNumber: 784,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 746,
+                                        lineNumber: 760,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "grid gap-4 lg:grid-cols-12",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex flex-col justify-between rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-bg-alt)] p-4 lg:col-span-3",
+                                                className: "flex flex-col justify-between rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] p-4 lg:col-span-3",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                className: "font-mono text-[10px] font-bold uppercase tracking-wider text-indigo-400",
+                                                                className: "font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--tectonic-primary)]",
                                                                 children: "1. User Input"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 788,
+                                                                lineNumber: 801,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -3854,16 +3892,16 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                 value: customAdkInput,
                                                                 onChange: (e)=>setCustomAdkInput(e.target.value),
                                                                 "aria-label": "ADK workflow user input",
-                                                                className: "mt-2.5 w-full resize-none rounded-xl border border-[var(--tectonic-border)] bg-[var(--tectonic-surface)] p-3 text-xs leading-relaxed text-[var(--tectonic-text)] focus:border-cyan-400 focus:outline-none"
+                                                                className: "mt-2.5 w-full resize-none rounded-xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)] p-3 text-xs leading-relaxed text-[#F8FAFC] focus:border-[var(--tectonic-primary)] focus:outline-none"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 791,
+                                                                lineNumber: 804,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 787,
+                                                        lineNumber: 800,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3873,41 +3911,41 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                 children: "Google ADK Runtime"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 800,
+                                                                lineNumber: 813,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "text-emerald-400",
+                                                                className: "font-semibold text-[var(--tectonic-status-pass)]",
                                                                 children: "FinOps Cap OK"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 801,
+                                                                lineNumber: 814,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 799,
+                                                        lineNumber: 812,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 786,
+                                                lineNumber: 799,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex flex-col justify-between rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-bg-alt)] p-4 lg:col-span-5",
+                                                className: "flex flex-col justify-between rounded-2xl border border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] p-4 lg:col-span-5",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "flex items-center justify-between",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "font-mono text-[10px] font-bold uppercase tracking-wider text-cyan-400",
+                                                                className: "font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--tectonic-secondary-node)]",
                                                                 children: "2. Agent Topology Graph"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 808,
+                                                                lineNumber: 820,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -3915,33 +3953,33 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                 children: "Coordinator → Sub-agents"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 811,
+                                                                lineNumber: 823,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 807,
+                                                        lineNumber: 819,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         className: "my-3 flex flex-col items-center gap-3",
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                className: "flex items-center gap-2 rounded-xl border border-indigo-400/60 bg-indigo-500/20 px-4 py-2 font-mono text-xs font-bold text-white shadow-md",
+                                                                className: "flex items-center gap-2 rounded-xl border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-4 py-2 font-mono text-xs font-bold text-[var(--tectonic-text)] shadow-sm",
                                                                 children: [
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$cpu$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Cpu$3e$__["Cpu"], {
-                                                                        className: "h-3.5 w-3.5 text-cyan-300"
+                                                                        className: "h-3.5 w-3.5 text-[var(--tectonic-primary)]"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 819,
+                                                                        lineNumber: 830,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     activePreset.coordinator
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 818,
+                                                                lineNumber: 829,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3950,21 +3988,24 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                         className: "flex flex-col items-center",
                                                                         children: [
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                                className: `h-4 w-0.5 transition-colors ${visibleLogsCount > sIdx ? 'bg-cyan-400' : 'bg-slate-700'}`
+                                                                                className: "h-4 w-0.5 transition-colors",
+                                                                                style: {
+                                                                                    backgroundColor: visibleLogsCount > sIdx ? 'var(--tectonic-secondary)' : 'var(--tectonic-border-strong)'
+                                                                                }
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                                lineNumber: 827,
+                                                                                lineNumber: 837,
                                                                                 columnNumber: 27
                                                                             }, this),
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                                className: "w-full rounded-xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] p-2.5 text-center",
+                                                                                className: "w-full rounded-xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-solid)] p-2.5 text-center",
                                                                                 children: [
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                                         className: "font-sans text-[11px] font-bold text-[var(--tectonic-text)]",
                                                                                         children: sub.name
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                                        lineNumber: 833,
+                                                                                        lineNumber: 847,
                                                                                         columnNumber: 29
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3972,166 +4013,166 @@ function HeroShowcase({ activeStudioTab, onChangeStudioTab, onStartBuilding, onL
                                                                                         children: sub.role
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                                        lineNumber: 836,
+                                                                                        lineNumber: 850,
                                                                                         columnNumber: 29
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                                        className: "mt-1.5 truncate rounded bg-[#050812] px-1.5 py-0.5 font-mono text-[9px] text-cyan-300",
+                                                                                        className: "mt-1.5 truncate rounded bg-[var(--tectonic-terminal-bg)] px-1.5 py-0.5 font-mono text-[9px] text-[var(--tectonic-terminal-code)]",
                                                                                         children: sub.tool
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                                        lineNumber: 839,
+                                                                                        lineNumber: 853,
                                                                                         columnNumber: 29
                                                                                     }, this),
                                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                                        className: "mt-1 font-mono text-[9px] font-bold text-emerald-400",
+                                                                                        className: "mt-1 font-mono text-[9px] font-bold text-[var(--tectonic-status-pass)]",
                                                                                         children: sub.status
                                                                                     }, void 0, false, {
                                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                                        lineNumber: 842,
+                                                                                        lineNumber: 856,
                                                                                         columnNumber: 29
                                                                                     }, this)
                                                                                 ]
                                                                             }, void 0, true, {
                                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                                lineNumber: 832,
+                                                                                lineNumber: 846,
                                                                                 columnNumber: 27
                                                                             }, this)
                                                                         ]
                                                                     }, sub.name, true, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 826,
+                                                                        lineNumber: 836,
                                                                         columnNumber: 25
                                                                     }, this))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 824,
+                                                                lineNumber: 834,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 816,
+                                                        lineNumber: 828,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 806,
+                                                lineNumber: 818,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex flex-col justify-between rounded-2xl border border-white/10 bg-[#050812] p-4 text-slate-200 lg:col-span-4",
+                                                className: "flex flex-col justify-between rounded-2xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)] p-4 text-[#CBD5E1] lg:col-span-4",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                         children: [
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                className: "flex items-center justify-between border-b border-white/10 pb-2",
+                                                                className: "flex items-center justify-between border-b border-[var(--tectonic-terminal-border)] pb-2",
                                                                 children: [
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-400",
+                                                                        className: "flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--tectonic-terminal-mint)]",
                                                                         children: [
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$terminal$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Terminal$3e$__["Terminal"], {
                                                                                 className: "h-3.5 w-3.5"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                                lineNumber: 857,
+                                                                                lineNumber: 870,
                                                                                 columnNumber: 25
                                                                             }, this),
                                                                             "3. System Terminal"
                                                                         ]
                                                                     }, void 0, true, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 856,
+                                                                        lineNumber: 869,
                                                                         columnNumber: 23
                                                                     }, this),
                                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "font-mono text-[9.5px] text-slate-400",
+                                                                        className: "font-mono text-[9.5px] text-[#94A3B8]",
                                                                         children: "stdout • adk-cli"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 860,
+                                                                        lineNumber: 873,
                                                                         columnNumber: 23
                                                                     }, this)
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 855,
+                                                                lineNumber: 868,
                                                                 columnNumber: 21
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                 className: "mt-3 space-y-2 font-mono text-[10.5px] leading-relaxed",
                                                                 children: activePreset.terminalLogs.slice(0, visibleLogsCount).map((line, i)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                        className: "text-slate-300",
+                                                                        className: "text-[#CBD5E1]",
                                                                         children: [
                                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                                className: "mr-1.5 text-cyan-400",
+                                                                                className: "mr-1.5 text-[var(--tectonic-terminal-code)]",
                                                                                 children: "$"
                                                                             }, void 0, false, {
                                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                                lineNumber: 866,
+                                                                                lineNumber: 879,
                                                                                 columnNumber: 27
                                                                             }, this),
                                                                             line
                                                                         ]
                                                                     }, i, true, {
                                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                        lineNumber: 865,
+                                                                        lineNumber: 878,
                                                                         columnNumber: 25
                                                                     }, this))
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                                lineNumber: 863,
+                                                                lineNumber: 876,
                                                                 columnNumber: 21
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 854,
+                                                        lineNumber: 867,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "mt-3 border-t border-white/10 pt-2 font-mono text-[10px] text-emerald-400",
+                                                        className: "mt-3 border-t border-[var(--tectonic-terminal-border)] pt-2 font-mono text-[10px] text-[var(--tectonic-terminal-mint)]",
                                                         children: "✓ Critic Verified · 0 Hallucinated Tool Calls"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                        lineNumber: 873,
+                                                        lineNumber: 886,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                                lineNumber: 853,
+                                                lineNumber: 866,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                                        lineNumber: 784,
+                                        lineNumber: 798,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                                lineNumber: 744,
+                                lineNumber: 759,
                                 columnNumber: 13
                             }, this) : null
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/HeroShowcase.tsx",
-                        lineNumber: 284,
+                        lineNumber: 292,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/HeroShowcase.tsx",
-                lineNumber: 214,
+                lineNumber: 225,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/HeroShowcase.tsx",
-        lineNumber: 199,
+        lineNumber: 203,
         columnNumber: 5
     }, this);
 }
@@ -4150,7 +4191,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2
 function MetricsStrip() {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         "aria-label": "Key Platform Metrics",
-        className: "border-b border-[var(--tectonic-border)] bg-[var(--tectonic-bg-alt)] py-10",
+        className: "border-b border-[var(--tectonic-border)] py-10",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "mx-auto grid max-w-[1380px] gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-10",
             children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["KEY_METRICS"].map((metric)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4214,7 +4255,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$Tectoni
 function Navbar({ theme, onToggleTheme, onLaunchStudio }) {
     const [mobileOpen, setMobileOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
-        className: "sticky top-0 z-50 border-b border-[var(--tectonic-border)] bg-[var(--tectonic-nav-bg)] backdrop-blur-xl transition-colors duration-200",
+        className: "sticky top-0 z-50 border-b border-[var(--tectonic-border)] bg-[var(--tectonic-nav-bg)] backdrop-blur-[16px] transition-colors duration-300",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "mx-auto flex max-w-[1380px] items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-10",
@@ -4237,10 +4278,10 @@ function Navbar({ theme, onToggleTheme, onLaunchStudio }) {
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
                         "aria-label": "Primary Navigation",
-                        className: "hidden items-center gap-7 text-[13px] font-medium text-[var(--tectonic-text-muted)] lg:flex",
+                        className: "hidden items-center gap-7 text-[13px] font-medium text-[var(--tectonic-text-secondary)] lg:flex",
                         children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["NAV_LINKS"].map((link)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
                                 href: link.href,
-                                className: "transition-colors hover:text-[var(--tectonic-text)]",
+                                className: "transition-colors hover:text-[var(--tectonic-primary)]",
                                 children: link.label
                             }, link.label, false, {
                                 fileName: "[project]/src/components/Navbar.tsx",
@@ -4258,51 +4299,80 @@ function Navbar({ theme, onToggleTheme, onLaunchStudio }) {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                 type: "button",
                                 onClick: onToggleTheme,
-                                "aria-label": `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`,
-                                className: "inline-flex items-center gap-1.5 rounded-full border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] px-3 py-1.5 font-mono text-[11px] font-semibold text-[var(--tectonic-text-secondary)] transition-all hover:border-cyan-400/50 hover:text-[var(--tectonic-text)]",
-                                children: theme === 'dark' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
+                                "aria-label": `Switch to ${theme === 'light' ? 'dark' : 'light'} theme`,
+                                "aria-pressed": theme === 'dark',
+                                className: "inline-flex items-center gap-2 rounded-full border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] px-3 py-1.5 font-mono text-[11px] font-semibold text-[var(--tectonic-text)] shadow-2xs transition-all hover:border-[var(--tectonic-highlight-border)]",
+                                children: theme === 'light' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$moon$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Moon$3e$__["Moon"], {
-                                            className: "h-3.5 w-3.5 text-indigo-400"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/components/Navbar.tsx",
-                                            lineNumber: 55,
-                                            columnNumber: 17
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "hidden sm:inline",
-                                            children: "Obsidian"
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sun$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sun$3e$__["Sun"], {
+                                            className: "h-3.5 w-3.5 text-[var(--tectonic-primary)]"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/Navbar.tsx",
                                             lineNumber: 56,
                                             columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "hidden sm:inline",
+                                            children: "Light"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/Navbar.tsx",
+                                            lineNumber: 57,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "inline-flex h-4 w-7 items-center rounded-full bg-[var(--tectonic-bg-alt)] p-0.5 ring-1 ring-[var(--tectonic-border-strong)]",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: "h-3 w-3 rounded-full bg-[var(--tectonic-primary)] transition-transform"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/Navbar.tsx",
+                                                lineNumber: 59,
+                                                columnNumber: 19
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/Navbar.tsx",
+                                            lineNumber: 58,
+                                            columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/Navbar.tsx",
-                                    lineNumber: 54,
+                                    lineNumber: 55,
                                     columnNumber: 15
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sun$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sun$3e$__["Sun"], {
-                                            className: "h-3.5 w-3.5 text-amber-500"
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$moon$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Moon$3e$__["Moon"], {
+                                            className: "h-3.5 w-3.5 text-[var(--tectonic-primary)]"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/Navbar.tsx",
-                                            lineNumber: 60,
+                                            lineNumber: 64,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             className: "hidden sm:inline",
-                                            children: "Daylight"
+                                            children: "Dark"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/Navbar.tsx",
-                                            lineNumber: 61,
+                                            lineNumber: 65,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "inline-flex h-4 w-7 items-center justify-end rounded-full bg-[var(--tectonic-bg)] p-0.5 ring-1 ring-[var(--tectonic-highlight-border)]",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                className: "h-3 w-3 rounded-full bg-[var(--tectonic-primary)] transition-transform"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/components/Navbar.tsx",
+                                                lineNumber: 67,
+                                                columnNumber: 19
+                                            }, this)
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/components/Navbar.tsx",
+                                            lineNumber: 66,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/Navbar.tsx",
-                                    lineNumber: 59,
+                                    lineNumber: 63,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
@@ -4319,20 +4389,20 @@ function Navbar({ theme, onToggleTheme, onLaunchStudio }) {
                                         children: "Launch Studio"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/Navbar.tsx",
-                                        lineNumber: 71,
+                                        lineNumber: 78,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
                                         className: "h-3.5 w-3.5"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/Navbar.tsx",
-                                        lineNumber: 72,
+                                        lineNumber: 79,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/Navbar.tsx",
-                                lineNumber: 66,
+                                lineNumber: 73,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -4340,23 +4410,23 @@ function Navbar({ theme, onToggleTheme, onLaunchStudio }) {
                                 onClick: ()=>setMobileOpen((prev)=>!prev),
                                 "aria-label": "Toggle mobile navigation",
                                 "aria-expanded": mobileOpen,
-                                className: "inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] text-[var(--tectonic-text)] lg:hidden",
+                                className: "inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text)] lg:hidden",
                                 children: mobileOpen ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
                                     className: "h-4 w-4"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/Navbar.tsx",
-                                    lineNumber: 82,
+                                    lineNumber: 89,
                                     columnNumber: 27
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$menu$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Menu$3e$__["Menu"], {
                                     className: "h-4 w-4"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/Navbar.tsx",
-                                    lineNumber: 82,
+                                    lineNumber: 89,
                                     columnNumber: 55
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/Navbar.tsx",
-                                lineNumber: 75,
+                                lineNumber: 82,
                                 columnNumber: 11
                             }, this)
                         ]
@@ -4372,27 +4442,27 @@ function Navbar({ theme, onToggleTheme, onLaunchStudio }) {
                 columnNumber: 7
             }, this),
             mobileOpen ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "border-t border-[var(--tectonic-border)] bg-[var(--tectonic-surface)] px-4 py-4 lg:hidden",
+                className: "border-t border-[var(--tectonic-border)] bg-[var(--tectonic-surface-solid)] px-4 py-4 lg:hidden",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
                     className: "flex flex-col gap-2 text-sm font-medium text-[var(--tectonic-text-secondary)]",
                     children: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["NAV_LINKS"].map((link)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
                             href: link.href,
                             onClick: ()=>setMobileOpen(false),
-                            className: "rounded-lg px-3 py-2 transition-colors hover:bg-indigo-500/10 hover:text-[var(--tectonic-text)]",
+                            className: "rounded-lg px-3 py-2 transition-colors hover:bg-[var(--tectonic-highlight-tint)] hover:text-[var(--tectonic-text)]",
                             children: link.label
                         }, link.label, false, {
                             fileName: "[project]/src/components/Navbar.tsx",
-                            lineNumber: 92,
+                            lineNumber: 99,
                             columnNumber: 15
                         }, this))
                 }, void 0, false, {
                     fileName: "[project]/src/components/Navbar.tsx",
-                    lineNumber: 90,
+                    lineNumber: 97,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/Navbar.tsx",
-                lineNumber: 89,
+                lineNumber: 96,
                 columnNumber: 9
             }, this) : null
         ]
@@ -4424,7 +4494,7 @@ function PricingSection({ onSelectPlan }) {
     const [annual, setAnnual] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(true);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         id: "pricing",
-        className: "scroll-mt-20 border-b border-[var(--tectonic-border)] bg-[var(--tectonic-bg-alt)] py-20 lg:py-24",
+        className: "scroll-mt-20 border-b border-[var(--tectonic-border)] py-20 lg:py-24",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10",
             children: [
@@ -4432,7 +4502,7 @@ function PricingSection({ onSelectPlan }) {
                     className: "flex flex-col items-center text-center",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-400",
+                            className: "font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--tectonic-primary)]",
                             children: "PREDICTABLE FINOPS PRICING"
                         }, void 0, false, {
                             fileName: "[project]/src/components/PricingSection.tsx",
@@ -4450,12 +4520,12 @@ function PricingSection({ onSelectPlan }) {
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             role: "group",
                             "aria-label": "Billing Interval Toggle",
-                            className: "mt-8 inline-flex items-center gap-1 rounded-full border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] p-1.5",
+                            className: "mt-8 inline-flex items-center gap-1 rounded-full border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] p-1.5 backdrop-blur-[16px]",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
                                     onClick: ()=>setAnnual(false),
-                                    className: `rounded-full px-4 py-1.5 font-mono text-xs font-bold transition-all ${!annual ? 'bg-gradient-to-r from-[#6366F1] to-[#06B6D4] text-white shadow-sm' : 'text-[var(--tectonic-text-muted)] hover:text-[var(--tectonic-text)]'}`,
+                                    className: `rounded-full px-4 py-1.5 font-mono text-xs font-bold transition-all ${!annual ? 'tectonic-btn-gradient' : 'text-[var(--tectonic-text-secondary)] hover:text-[var(--tectonic-text)]'}`,
                                     children: "Monthly"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/PricingSection.tsx",
@@ -4465,7 +4535,7 @@ function PricingSection({ onSelectPlan }) {
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
                                     onClick: ()=>setAnnual(true),
-                                    className: `inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-xs font-bold transition-all ${annual ? 'bg-gradient-to-r from-[#6366F1] to-[#06B6D4] text-white shadow-sm' : 'text-[var(--tectonic-text-muted)] hover:text-[var(--tectonic-text)]'}`,
+                                    className: `inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-xs font-bold transition-all ${annual ? 'tectonic-btn-gradient' : 'text-[var(--tectonic-text-secondary)] hover:text-[var(--tectonic-text)]'}`,
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                             children: "Annual"
@@ -4475,7 +4545,7 @@ function PricingSection({ onSelectPlan }) {
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] text-emerald-200",
+                                            className: `rounded-full px-2 py-0.5 text-[10px] ${annual ? 'bg-black/15' : 'bg-[var(--tectonic-status-pass-bg)] text-[var(--tectonic-status-pass)]'}`,
                                             children: "Save 20%"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/PricingSection.tsx",
@@ -4507,7 +4577,7 @@ function PricingSection({ onSelectPlan }) {
                         const displayPrice = annual ? plan.annualPrice : plan.monthlyPrice;
                         const billingNote = annual ? plan.billingNoteAnnual : plan.billingNoteMonthly;
                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("article", {
-                            className: `relative flex flex-col justify-between rounded-3xl p-6 transition-all ${isPopular ? 'border border-cyan-400/70 bg-gradient-to-b from-[#131B31] to-[#0F1629] text-white shadow-[0_0_45px_-10px_rgba(6,182,212,0.45)] ring-1 ring-indigo-500/40' : 'tectonic-glass-card'}`,
+                            className: `relative flex flex-col justify-between rounded-3xl p-6 transition-all ${isPopular ? 'tectonic-highlighted-card' : 'tectonic-glass-card'}`,
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     children: [
@@ -4515,15 +4585,15 @@ function PricingSection({ onSelectPlan }) {
                                             className: "flex items-center justify-between gap-2",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                                    className: `font-sans text-lg font-bold ${isPopular ? 'text-white' : 'text-[var(--tectonic-text)]'}`,
+                                                    className: "font-sans text-lg font-bold text-[var(--tectonic-text)]",
                                                     children: plan.name
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/PricingSection.tsx",
-                                                    lineNumber: 80,
+                                                    lineNumber: 84,
                                                     columnNumber: 21
                                                 }, this),
                                                 plan.badge ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: `inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${isPopular ? 'bg-gradient-to-r from-[#6366F1] to-[#06B6D4] text-white' : 'border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] text-cyan-400'}`,
+                                                    className: `inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${isPopular ? 'tectonic-btn-gradient' : 'border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] text-[var(--tectonic-primary)]'}`,
                                                     children: [
                                                         isPopular ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__["Sparkles"], {
                                                             className: "h-2.5 w-2.5"
@@ -4542,14 +4612,14 @@ function PricingSection({ onSelectPlan }) {
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/PricingSection.tsx",
-                                            lineNumber: 79,
+                                            lineNumber: 83,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "mt-5 flex flex-wrap items-baseline gap-2",
                                             children: [
                                                 annual && plan.crossedOutMonthly ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "font-mono text-lg text-slate-400 line-through",
+                                                    className: "font-mono text-lg text-[var(--tectonic-text-muted)] line-through",
                                                     children: plan.crossedOutMonthly
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/PricingSection.tsx",
@@ -4557,7 +4627,7 @@ function PricingSection({ onSelectPlan }) {
                                                     columnNumber: 23
                                                 }, this) : null,
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: `font-sans text-4xl font-extrabold tracking-tight ${isPopular ? 'text-white' : 'text-[var(--tectonic-text)]'}`,
+                                                    className: `font-sans text-4xl font-extrabold tracking-tight ${isPopular ? 'tectonic-gradient-text' : 'text-[var(--tectonic-text)]'}`,
                                                     children: displayPrice
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/PricingSection.tsx",
@@ -4565,7 +4635,7 @@ function PricingSection({ onSelectPlan }) {
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: `font-mono text-xs ${isPopular ? 'text-cyan-300' : 'text-[var(--tectonic-text-muted)]'}`,
+                                                    className: `font-mono text-xs ${isPopular ? 'text-[var(--tectonic-primary)]' : 'text-[var(--tectonic-text-muted)]'}`,
                                                     children: billingNote
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/PricingSection.tsx",
@@ -4579,7 +4649,7 @@ function PricingSection({ onSelectPlan }) {
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: `mt-3 text-xs leading-relaxed ${isPopular ? 'text-slate-300' : 'text-[var(--tectonic-text-muted)]'}`,
+                                            className: "mt-3 text-xs leading-relaxed text-[var(--tectonic-text-secondary)]",
                                             children: plan.subtitle
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/PricingSection.tsx",
@@ -4587,72 +4657,72 @@ function PricingSection({ onSelectPlan }) {
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
-                                            className: `mt-6 space-y-2.5 border-t pt-5 text-xs ${isPopular ? 'border-white/10' : 'border-[var(--tectonic-border)]'}`,
+                                            className: "mt-6 space-y-2.5 border-t border-[var(--tectonic-border)] pt-5 text-xs",
                                             children: plan.features.map((feat)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
                                                     className: "flex items-start gap-2",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Check$3e$__["Check"], {
-                                                            className: `mt-0.5 h-3.5 w-3.5 shrink-0 ${isPopular ? 'text-cyan-400' : 'text-emerald-400'}`
+                                                            className: "mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--tectonic-status-pass)]"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/PricingSection.tsx",
-                                                            lineNumber: 138,
+                                                            lineNumber: 130,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: isPopular ? 'text-slate-200' : 'text-[var(--tectonic-text-secondary)]',
+                                                            className: "text-[var(--tectonic-text-secondary)]",
                                                             children: feat
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/PricingSection.tsx",
-                                                            lineNumber: 143,
+                                                            lineNumber: 131,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, feat, true, {
                                                     fileName: "[project]/src/components/PricingSection.tsx",
-                                                    lineNumber: 137,
+                                                    lineNumber: 129,
                                                     columnNumber: 23
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/PricingSection.tsx",
-                                            lineNumber: 131,
+                                            lineNumber: 127,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/PricingSection.tsx",
-                                    lineNumber: 78,
+                                    lineNumber: 82,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
                                     onClick: onSelectPlan,
-                                    className: `mt-7 w-full rounded-xl py-3 font-sans text-xs font-bold transition-all ${isPopular ? 'tectonic-btn-gradient' : 'border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] text-[var(--tectonic-text)] hover:border-cyan-400/50'}`,
+                                    className: `mt-7 w-full rounded-xl py-3 font-sans text-xs font-bold transition-all ${isPopular ? 'tectonic-btn-gradient' : 'border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] text-[var(--tectonic-text)] hover:border-[var(--tectonic-highlight-border)]'}`,
                                     children: plan.ctaLabel
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/PricingSection.tsx",
-                                    lineNumber: 155,
+                                    lineNumber: 137,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, plan.id, true, {
                             fileName: "[project]/src/components/PricingSection.tsx",
-                            lineNumber: 70,
+                            lineNumber: 76,
                             columnNumber: 15
                         }, this);
                     })
                 }, void 0, false, {
                     fileName: "[project]/src/components/PricingSection.tsx",
-                    lineNumber: 63,
+                    lineNumber: 69,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "tectonic-glass-card mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 rounded-2xl px-6 py-4 text-center font-mono text-xs text-[var(--tectonic-text-secondary)]",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2d$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ShieldCheck$3e$__["ShieldCheck"], {
-                            className: "h-4 w-4 text-emerald-400"
+                            className: "h-4 w-4 text-[var(--tectonic-status-pass)]"
                         }, void 0, false, {
                             fileName: "[project]/src/components/PricingSection.tsx",
-                            lineNumber: 173,
+                            lineNumber: 155,
                             columnNumber: 11
                         }, this),
                         __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PRICING_TRUST_ITEMS"].map((item, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -4662,28 +4732,28 @@ function PricingSection({ onSelectPlan }) {
                                         children: item
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/PricingSection.tsx",
-                                        lineNumber: 176,
+                                        lineNumber: 158,
                                         columnNumber: 15
                                     }, this),
                                     idx < __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["PRICING_TRUST_ITEMS"].length - 1 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         "aria-hidden": "true",
-                                        className: "hidden text-indigo-400 sm:inline",
+                                        className: "hidden text-[var(--tectonic-primary)] sm:inline",
                                         children: "•"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/PricingSection.tsx",
-                                        lineNumber: 178,
+                                        lineNumber: 160,
                                         columnNumber: 17
                                     }, this) : null
                                 ]
                             }, item, true, {
                                 fileName: "[project]/src/components/PricingSection.tsx",
-                                lineNumber: 175,
+                                lineNumber: 157,
                                 columnNumber: 13
                             }, this))
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/PricingSection.tsx",
-                    lineNumber: 172,
+                    lineNumber: 154,
                     columnNumber: 9
                 }, this)
             ]
@@ -4733,7 +4803,7 @@ const ThreeLivingOffice = (0, __TURBOPACK__imported__module__$5b$project$5d2f$no
     },
     ssr: false,
     loading: ()=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "flex h-full w-full items-center justify-center bg-[#060913] font-mono text-xs text-cyan-300",
+            className: "flex h-full w-full items-center justify-center bg-[var(--tectonic-diagram-bg)] font-mono text-xs text-[var(--tectonic-primary)]",
             children: "Initializing Interactive 3D Office Canvas..."
         }, void 0, false, {
             fileName: "[project]/src/components/StudioModal.tsx",
@@ -4741,7 +4811,7 @@ const ThreeLivingOffice = (0, __TURBOPACK__imported__module__$5b$project$5d2f$no
             columnNumber: 5
         }, ("TURBOPACK compile-time value", void 0))
 });
-function StudioModal({ mode, onClose, onJumpToSandbox }) {
+function StudioModal({ theme, mode, onClose, onJumpToSandbox }) {
     const [email, setEmail] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
     const [submitted, setSubmitted] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     const [activeStationIdx, setActiveStationIdx] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
@@ -4760,20 +4830,21 @@ function StudioModal({ mode, onClose, onJumpToSandbox }) {
         onClose
     ]);
     if (!mode) return null;
+    const isDark = theme === 'dark';
     if (mode === 'blueprint') {
         const activeChapter = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$tectonicData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["LIVING_OFFICE_CHAPTERS"][activeStationIdx] ?? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$tectonicData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["LIVING_OFFICE_CHAPTERS"][0];
         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             role: "dialog",
             "aria-modal": "true",
             "aria-labelledby": "blueprint-modal-title",
-            className: "fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-md",
+            className: "fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-md",
             onClick: onClose,
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "flex h-[84vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-[#0B1021] text-white shadow-2xl",
+                className: "tectonic-highlighted-card flex h-[84vh] w-full max-w-6xl flex-col overflow-hidden rounded-3xl text-[var(--tectonic-text)]",
                 onClick: (e)=>e.stopPropagation(),
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-4",
+                        className: "flex flex-wrap items-center justify-between gap-3 border-b border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] px-6 py-4",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "flex items-center gap-3",
@@ -4782,22 +4853,22 @@ function StudioModal({ mode, onClose, onJumpToSandbox }) {
                                         size: "sm"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/StudioModal.tsx",
-                                        lineNumber: 61,
+                                        lineNumber: 64,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                         id: "blueprint-modal-title",
-                                        className: "rounded-full border border-cyan-400/35 bg-cyan-500/10 px-3 py-1 font-mono text-[11px] font-bold text-cyan-300",
+                                        className: "rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3 py-1 font-mono text-[11px] font-bold text-[var(--tectonic-primary)]",
                                         children: "Live 3D Office & ADK Blueprint"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/StudioModal.tsx",
-                                        lineNumber: 62,
+                                        lineNumber: 65,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/StudioModal.tsx",
-                                lineNumber: 60,
+                                lineNumber: 63,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -4806,114 +4877,114 @@ function StudioModal({ mode, onClose, onJumpToSandbox }) {
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                         type: "button",
                                         onClick: ()=>setBlueprintView('3d'),
-                                        className: `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-bold ${blueprintView === '3d' ? 'bg-gradient-to-r from-[#6366F1] to-[#06B6D4] text-white' : 'border border-white/15 bg-white/5 text-slate-300'}`,
+                                        className: `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-bold ${blueprintView === '3d' ? 'tectonic-btn-gradient' : 'border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text-secondary)]'}`,
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$box$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Box$3e$__["Box"], {
                                                 className: "h-3.5 w-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/StudioModal.tsx",
-                                                lineNumber: 80,
+                                                lineNumber: 83,
                                                 columnNumber: 17
                                             }, this),
                                             "3D Orbit"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/StudioModal.tsx",
-                                        lineNumber: 71,
+                                        lineNumber: 74,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                         type: "button",
                                         onClick: ()=>setBlueprintView('2d'),
-                                        className: `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-bold ${blueprintView === '2d' ? 'bg-gradient-to-r from-[#6366F1] to-[#06B6D4] text-white' : 'border border-white/15 bg-white/5 text-slate-300'}`,
+                                        className: `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-bold ${blueprintView === '2d' ? 'tectonic-btn-gradient' : 'border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text-secondary)]'}`,
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$map$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Map$3e$__["Map"], {
                                                 className: "h-3.5 w-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/StudioModal.tsx",
-                                                lineNumber: 92,
+                                                lineNumber: 95,
                                                 columnNumber: 17
                                             }, this),
                                             "2D Blueprint"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/StudioModal.tsx",
-                                        lineNumber: 83,
+                                        lineNumber: 86,
                                         columnNumber: 15
                                     }, this),
                                     blueprintView === '3d' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                         type: "button",
                                         onClick: ()=>setOrbit360((v)=>!v),
-                                        className: `inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-bold ${orbit360 ? 'border-cyan-400/60 bg-cyan-500/20 text-cyan-300' : 'border-white/15 bg-white/5 text-slate-300'}`,
+                                        className: `inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-mono text-xs font-bold ${orbit360 ? 'border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] text-[var(--tectonic-primary)]' : 'border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text-secondary)]'}`,
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$rotate$2d$cw$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__RotateCw$3e$__["RotateCw"], {
                                                 className: "h-3.5 w-3.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/StudioModal.tsx",
-                                                lineNumber: 105,
+                                                lineNumber: 108,
                                                 columnNumber: 19
                                             }, this),
                                             orbit360 ? 'Spinning' : 'Paused'
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/StudioModal.tsx",
-                                        lineNumber: 96,
+                                        lineNumber: 99,
                                         columnNumber: 17
                                     }, this) : null,
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                         type: "button",
                                         onClick: onClose,
                                         "aria-label": "Close 3D blueprint modal",
-                                        className: "rounded-lg border border-white/15 bg-white/5 p-2 text-slate-300 hover:text-white",
+                                        className: "rounded-lg border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-solid)] p-2 text-[var(--tectonic-text-secondary)] hover:border-[var(--tectonic-highlight-border)] hover:text-[var(--tectonic-text)]",
                                         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/StudioModal.tsx",
-                                            lineNumber: 115,
+                                            lineNumber: 118,
                                             columnNumber: 17
                                         }, this)
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/StudioModal.tsx",
-                                        lineNumber: 109,
+                                        lineNumber: 112,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/StudioModal.tsx",
-                                lineNumber: 70,
+                                lineNumber: 73,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/StudioModal.tsx",
-                        lineNumber: 59,
+                        lineNumber: 62,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "grid flex-1 overflow-hidden lg:grid-cols-12",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "relative h-full min-h-[300px] bg-[#060913] lg:col-span-8",
+                                className: "relative h-full min-h-[300px] bg-[var(--tectonic-diagram-bg)] lg:col-span-8",
                                 children: blueprintView === '3d' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(ThreeLivingOffice, {
                                     activeIdx: activeStationIdx,
                                     scrollProgressRef: scrollProgressRef,
                                     orbit360: orbit360,
                                     labelsMode: "all",
                                     hasErrorPulse: false,
-                                    darkMode: true,
+                                    darkMode: isDark,
                                     onSelectStation: setActiveStationIdx,
                                     fallback2D: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                        src: "/images/tectonic-office-clean-dark.webp",
+                                        src: isDark ? '/images/tectonic-office-clean-dark.webp' : '/images/tectonic-office-clean-light.webp',
                                         alt: "3D Office Fallback",
                                         className: "h-full w-full object-cover"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/StudioModal.tsx",
-                                        lineNumber: 132,
+                                        lineNumber: 135,
                                         columnNumber: 21
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/StudioModal.tsx",
-                                    lineNumber: 123,
+                                    lineNumber: 126,
                                     columnNumber: 17
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "tectonic-grid-bg flex h-full items-center justify-center p-6",
@@ -4923,12 +4994,14 @@ function StudioModal({ mode, onClose, onJumpToSandbox }) {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("polygon", {
                                                 points: "320,30 600,195 320,365 40,195",
-                                                fill: "#0F1629",
-                                                stroke: "#6366F1",
+                                                style: {
+                                                    fill: 'var(--tectonic-surface-solid)',
+                                                    stroke: 'var(--tectonic-highlight-border)'
+                                                },
                                                 strokeWidth: "1.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/StudioModal.tsx",
-                                                lineNumber: 142,
+                                                lineNumber: 149,
                                                 columnNumber: 21
                                             }, this),
                                             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$tectonicData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["LIVING_OFFICE_CHAPTERS"].map((ch, idx)=>{
@@ -4944,74 +5017,80 @@ function StudioModal({ mode, onClose, onJumpToSandbox }) {
                                                             y1: "235",
                                                             x2: sx,
                                                             y2: sy,
-                                                            stroke: isCurr ? '#06B6D4' : '#334155',
+                                                            style: {
+                                                                stroke: isCurr ? 'var(--tectonic-bridge-active)' : 'var(--tectonic-bridge-idle)'
+                                                            },
                                                             strokeWidth: isCurr ? 2.5 : 1.2,
                                                             strokeDasharray: "5 4"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/StudioModal.tsx",
-                                                            lineNumber: 158,
+                                                            lineNumber: 167,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
                                                             cx: sx,
                                                             cy: sy,
                                                             r: isCurr ? 12 : 8,
-                                                            fill: isCurr ? ch.accentHex : '#131B31',
-                                                            stroke: ch.accentHex,
+                                                            style: {
+                                                                fill: isCurr ? 'var(--tectonic-primary)' : 'var(--tectonic-diagram-node)',
+                                                                stroke: 'var(--tectonic-primary)'
+                                                            },
                                                             strokeWidth: "2"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/StudioModal.tsx",
-                                                            lineNumber: 167,
+                                                            lineNumber: 180,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
                                                             x: sx,
                                                             y: sy - 16,
                                                             textAnchor: "middle",
-                                                            fill: "#F8FAFC",
+                                                            style: {
+                                                                fill: 'var(--tectonic-text)'
+                                                            },
                                                             fontSize: "10",
                                                             fontFamily: "monospace",
                                                             children: ch.shortLabel.replace('● ', '')
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/StudioModal.tsx",
-                                                            lineNumber: 175,
+                                                            lineNumber: 192,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, ch.id, true, {
                                                     fileName: "[project]/src/components/StudioModal.tsx",
-                                                    lineNumber: 153,
+                                                    lineNumber: 162,
                                                     columnNumber: 25
                                                 }, this);
                                             })
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/StudioModal.tsx",
-                                        lineNumber: 141,
+                                        lineNumber: 148,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/StudioModal.tsx",
-                                    lineNumber: 140,
+                                    lineNumber: 147,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/StudioModal.tsx",
-                                lineNumber: 121,
+                                lineNumber: 124,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex flex-col justify-between border-t border-white/10 bg-[#0F1629] p-5 lg:col-span-4 lg:border-t-0 lg:border-l",
+                                className: "flex flex-col justify-between border-t border-[var(--tectonic-border)] bg-[var(--tectonic-surface-solid)] p-5 lg:col-span-4 lg:border-t-0 lg:border-l",
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "space-y-2.5 overflow-y-auto",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "font-mono text-[10.5px] font-bold uppercase tracking-wider text-cyan-400",
+                                                className: "font-mono text-[10.5px] font-bold uppercase tracking-wider text-[var(--tectonic-primary)]",
                                                 children: "Interactive Stations (Click to Focus)"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/StudioModal.tsx",
-                                                lineNumber: 195,
+                                                lineNumber: 212,
                                                 columnNumber: 17
                                             }, this),
                                             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$tectonicData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["LIVING_OFFICE_CHAPTERS"].map((ch, idx)=>{
@@ -5019,82 +5098,82 @@ function StudioModal({ mode, onClose, onJumpToSandbox }) {
                                                 return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                     type: "button",
                                                     onClick: ()=>setActiveStationIdx(idx),
-                                                    className: `w-full rounded-xl border p-3 text-left transition-all ${active ? 'border-cyan-400 bg-indigo-500/20' : 'border-white/10 bg-[#0B1021] hover:border-indigo-400/40'}`,
+                                                    className: `w-full rounded-xl border p-3 text-left transition-all ${active ? 'tectonic-highlighted-card' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] hover:border-[var(--tectonic-highlight-border)]'}`,
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                            className: "flex items-center justify-between font-mono text-[11px] font-bold",
+                                                            className: "flex items-center justify-between font-mono text-[11px] font-bold text-[var(--tectonic-text)]",
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                                     children: ch.title
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/StudioModal.tsx",
-                                                                    lineNumber: 212,
+                                                                    lineNumber: 229,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                    className: "text-cyan-300",
+                                                                    className: "text-[var(--tectonic-primary)]",
                                                                     children: ch.index
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/components/StudioModal.tsx",
-                                                                    lineNumber: 213,
+                                                                    lineNumber: 230,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/components/StudioModal.tsx",
-                                                            lineNumber: 211,
+                                                            lineNumber: 228,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                            className: "mt-1 text-[11px] text-slate-400",
+                                                            className: "mt-1 text-[11px] text-[var(--tectonic-text-secondary)]",
                                                             children: ch.badge
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/StudioModal.tsx",
-                                                            lineNumber: 215,
+                                                            lineNumber: 232,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, ch.id, true, {
                                                     fileName: "[project]/src/components/StudioModal.tsx",
-                                                    lineNumber: 201,
+                                                    lineNumber: 218,
                                                     columnNumber: 21
                                                 }, this);
                                             })
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/StudioModal.tsx",
-                                        lineNumber: 194,
+                                        lineNumber: 211,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "mt-4 rounded-xl border border-white/10 bg-[#050812] p-3 font-mono text-[11px] text-emerald-300",
+                                        className: "mt-4 rounded-xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)] p-3 font-mono text-[11px] text-[var(--tectonic-terminal-mint)]",
                                         children: activeChapter.logLine
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/StudioModal.tsx",
-                                        lineNumber: 221,
+                                        lineNumber: 240,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/StudioModal.tsx",
-                                lineNumber: 193,
+                                lineNumber: 210,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/StudioModal.tsx",
-                        lineNumber: 120,
+                        lineNumber: 123,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/StudioModal.tsx",
-                lineNumber: 55,
+                lineNumber: 58,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/StudioModal.tsx",
-            lineNumber: 48,
+            lineNumber: 51,
             columnNumber: 7
         }, this);
     }
@@ -5102,73 +5181,73 @@ function StudioModal({ mode, onClose, onJumpToSandbox }) {
         role: "dialog",
         "aria-modal": "true",
         "aria-labelledby": "studio-modal-title",
-        className: "fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-md",
+        className: "fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-md",
         onClick: onClose,
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            className: "w-full max-w-md overflow-hidden rounded-3xl border border-white/15 bg-[#0F1629] p-6 text-white shadow-2xl",
+            className: "tectonic-highlighted-card w-full max-w-md overflow-hidden rounded-3xl p-6 text-[var(--tectonic-text)]",
             onClick: (e)=>e.stopPropagation(),
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "flex items-center justify-between border-b border-white/10 pb-4",
+                    className: "flex items-center justify-between border-b border-[var(--tectonic-border)] pb-4",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$TectonicLogo$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TectonicLogo"], {
                             size: "sm"
                         }, void 0, false, {
                             fileName: "[project]/src/components/StudioModal.tsx",
-                            lineNumber: 244,
+                            lineNumber: 263,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                             type: "button",
                             onClick: onClose,
                             "aria-label": "Close modal",
-                            className: "rounded-lg border border-white/15 bg-white/5 p-1.5 text-slate-300 hover:text-white",
+                            className: "rounded-lg border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] p-1.5 text-[var(--tectonic-text-secondary)] hover:border-[var(--tectonic-highlight-border)] hover:text-[var(--tectonic-text)]",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
                                 className: "h-4 w-4"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/StudioModal.tsx",
-                                lineNumber: 251,
+                                lineNumber: 270,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/StudioModal.tsx",
-                            lineNumber: 245,
+                            lineNumber: 264,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/StudioModal.tsx",
-                    lineNumber: 243,
+                    lineNumber: 262,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
                     id: "studio-modal-title",
-                    className: "mt-5 font-sans text-2xl font-extrabold text-white",
+                    className: "mt-5 font-sans text-2xl font-extrabold text-[var(--tectonic-text)]",
                     children: mode === 'sandbox' ? 'Launch Live ADK Sandbox' : 'Start Building in Tectonic Studio'
                 }, void 0, false, {
                     fileName: "[project]/src/components/StudioModal.tsx",
-                    lineNumber: 255,
+                    lineNumber: 274,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                    className: "mt-2 text-xs leading-relaxed text-slate-300",
+                    className: "mt-2 text-xs leading-relaxed text-[var(--tectonic-text-secondary)]",
                     children: "Provision your enterprise multi-agent workspace with built-in PII redaction, FinOps hard budget caps, and 100% Google ADK Python export."
                 }, void 0, false, {
                     fileName: "[project]/src/components/StudioModal.tsx",
-                    lineNumber: 260,
+                    lineNumber: 279,
                     columnNumber: 9
                 }, this),
                 submitted ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "mt-5 rounded-2xl border border-emerald-400/30 bg-emerald-500/10 p-4 text-xs text-emerald-200",
+                    className: "mt-5 rounded-2xl border border-[var(--tectonic-status-pass-border)] bg-[var(--tectonic-status-pass-bg)] p-4 text-xs text-[var(--tectonic-text)]",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center gap-2 font-bold",
+                            className: "flex items-center gap-2 font-bold text-[var(--tectonic-status-pass)]",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__["CheckCircle2"], {
-                                    className: "h-4 w-4 text-emerald-400"
+                                    className: "h-4 w-4 text-[var(--tectonic-status-pass)]"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/StudioModal.tsx",
-                                    lineNumber: 268,
+                                    lineNumber: 287,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5178,27 +5257,27 @@ function StudioModal({ mode, onClose, onJumpToSandbox }) {
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/StudioModal.tsx",
-                                    lineNumber: 269,
+                                    lineNumber: 288,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/StudioModal.tsx",
-                            lineNumber: 267,
+                            lineNumber: 286,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "mt-1.5 text-emerald-300/90",
+                            className: "mt-1.5 text-[var(--tectonic-text-secondary)]",
                             children: "Your interactive Tectonic Agent Studio session is ready—explore the Live 3D Office and ADK Sandbox below."
                         }, void 0, false, {
                             fileName: "[project]/src/components/StudioModal.tsx",
-                            lineNumber: 271,
+                            lineNumber: 290,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/StudioModal.tsx",
-                    lineNumber: 266,
+                    lineNumber: 285,
                     columnNumber: 11
                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
                     onSubmit: (e)=>{
@@ -5208,13 +5287,13 @@ function StudioModal({ mode, onClose, onJumpToSandbox }) {
                     className: "mt-5 space-y-3",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "flex items-center gap-2 rounded-xl border border-white/15 bg-[#060913] px-3.5 py-2.5 focus-within:border-cyan-400",
+                            className: "flex items-center gap-2 rounded-xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] px-3.5 py-2.5 focus-within:border-[var(--tectonic-primary)]",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$lock$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Lock$3e$__["Lock"], {
-                                    className: "h-4 w-4 text-slate-400"
+                                    className: "h-4 w-4 text-[var(--tectonic-text-muted)]"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/StudioModal.tsx",
-                                    lineNumber: 285,
+                                    lineNumber: 304,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -5223,16 +5302,16 @@ function StudioModal({ mode, onClose, onJumpToSandbox }) {
                                     value: email,
                                     onChange: (e)=>setEmail(e.target.value),
                                     placeholder: "architect@company.com",
-                                    className: "w-full bg-transparent text-xs text-white placeholder:text-slate-500 focus:outline-none"
+                                    className: "w-full bg-transparent text-xs text-[var(--tectonic-text)] placeholder:text-[var(--tectonic-text-muted)] focus:outline-none"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/StudioModal.tsx",
-                                    lineNumber: 286,
+                                    lineNumber: 305,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/StudioModal.tsx",
-                            lineNumber: 284,
+                            lineNumber: 303,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -5241,59 +5320,59 @@ function StudioModal({ mode, onClose, onJumpToSandbox }) {
                             children: "Continue Free with Work Email →"
                         }, void 0, false, {
                             fileName: "[project]/src/components/StudioModal.tsx",
-                            lineNumber: 296,
+                            lineNumber: 315,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/StudioModal.tsx",
-                    lineNumber: 277,
+                    lineNumber: 296,
                     columnNumber: 11
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "mt-4 border-t border-white/10 pt-4",
+                    className: "mt-4 border-t border-[var(--tectonic-border)] pt-4",
                     children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                         type: "button",
                         onClick: ()=>{
                             onClose();
                             onJumpToSandbox();
                         },
-                        className: "flex w-full items-center justify-center gap-1.5 rounded-xl border border-cyan-400/35 bg-cyan-500/10 py-2.5 font-mono text-xs font-bold text-cyan-300 transition-colors hover:bg-cyan-500/20",
+                        className: "flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] py-2.5 font-mono text-xs font-bold text-[var(--tectonic-primary)] transition-opacity hover:opacity-85",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                 children: "Open Live Sandbox & ADK Builder Now"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/StudioModal.tsx",
-                                lineNumber: 311,
+                                lineNumber: 330,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
                                 className: "h-3.5 w-3.5"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/StudioModal.tsx",
-                                lineNumber: 312,
+                                lineNumber: 331,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/StudioModal.tsx",
-                        lineNumber: 303,
+                        lineNumber: 322,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/StudioModal.tsx",
-                    lineNumber: 302,
+                    lineNumber: 321,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/StudioModal.tsx",
-            lineNumber: 239,
+            lineNumber: 258,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/StudioModal.tsx",
-        lineNumber: 232,
+        lineNumber: 251,
         columnNumber: 5
     }, this);
 }
@@ -5317,7 +5396,10 @@ function TectonicLogo({ size = 'md', showWordmark = true }) {
                 children: [
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                         "aria-hidden": "true",
-                        className: "absolute inset-0 rounded-xl bg-gradient-to-br from-[#6366F1]/50 to-[#06B6D4]/50 blur-md opacity-75"
+                        className: "absolute inset-0 rounded-xl opacity-65 blur-md",
+                        style: {
+                            background: 'linear-gradient(135deg, var(--tectonic-primary) 0%, var(--tectonic-secondary) 100%)'
+                        }
                     }, void 0, false, {
                         fileName: "[project]/src/components/TectonicLogo.tsx",
                         lineNumber: 14,
@@ -5332,136 +5414,67 @@ function TectonicLogo({ size = 'md', showWordmark = true }) {
                         "aria-hidden": "true",
                         className: "relative shrink-0",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("defs", {
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("linearGradient", {
-                                        id: "tectonicLogoGrad",
-                                        x1: "4",
-                                        y1: "4",
-                                        x2: "36",
-                                        y2: "36",
-                                        gradientUnits: "userSpaceOnUse",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("stop", {
-                                                offset: "0%",
-                                                stopColor: "#818CF8"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/TectonicLogo.tsx",
-                                                lineNumber: 29,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("stop", {
-                                                offset: "50%",
-                                                stopColor: "#6366F1"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/TectonicLogo.tsx",
-                                                lineNumber: 30,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("stop", {
-                                                offset: "100%",
-                                                stopColor: "#06B6D4"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/TectonicLogo.tsx",
-                                                lineNumber: 31,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/TectonicLogo.tsx",
-                                        lineNumber: 28,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("linearGradient", {
-                                        id: "tectonicCubeTop",
-                                        x1: "10",
-                                        y1: "7",
-                                        x2: "30",
-                                        y2: "18",
-                                        gradientUnits: "userSpaceOnUse",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("stop", {
-                                                offset: "0%",
-                                                stopColor: "#22D3EE"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/TectonicLogo.tsx",
-                                                lineNumber: 34,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("stop", {
-                                                offset: "100%",
-                                                stopColor: "#6366F1"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/components/TectonicLogo.tsx",
-                                                lineNumber: 35,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/src/components/TectonicLogo.tsx",
-                                        lineNumber: 33,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/src/components/TectonicLogo.tsx",
-                                lineNumber: 27,
-                                columnNumber: 11
-                            }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
                                 x: "1.5",
                                 y: "1.5",
                                 width: "37",
                                 height: "37",
                                 rx: "10",
-                                fill: "#0B1021",
-                                stroke: "url(#tectonicLogoGrad)",
+                                style: {
+                                    fill: 'var(--tectonic-terminal-bg)',
+                                    stroke: 'var(--tectonic-primary)'
+                                },
+                                strokeOpacity: "0.65",
                                 strokeWidth: "1.4"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/TectonicLogo.tsx",
-                                lineNumber: 38,
+                                lineNumber: 31,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                 d: "M20 7.5L31 13.8L20 20L9 13.8L20 7.5Z",
-                                fill: "url(#tectonicCubeTop)"
+                                style: {
+                                    fill: 'var(--tectonic-primary-soft)'
+                                }
                             }, void 0, false, {
                                 fileName: "[project]/src/components/TectonicLogo.tsx",
-                                lineNumber: 49,
+                                lineNumber: 41,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                 d: "M9 15.8L20 22V32.5L9 26.2V15.8Z",
-                                fill: "#A5B4FC",
+                                fill: "#CBD5E1",
                                 fillOpacity: "0.9"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/TectonicLogo.tsx",
-                                lineNumber: 50,
+                                lineNumber: 45,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                 d: "M31 15.8L20 22V32.5L31 26.2V15.8Z",
-                                fill: "#06B6D4",
-                                fillOpacity: "0.88"
+                                style: {
+                                    fill: 'var(--tectonic-secondary)'
+                                },
+                                fillOpacity: "0.92"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/TectonicLogo.tsx",
-                                lineNumber: 51,
+                                lineNumber: 46,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
                                 d: "M20 7.5L31 13.8V26.2L20 32.5L9 26.2V13.8L20 7.5Z",
-                                stroke: "#E0F2FE",
-                                strokeOpacity: "0.45",
+                                stroke: "#F8FAFC",
+                                strokeOpacity: "0.4",
                                 strokeWidth: "0.9"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/TectonicLogo.tsx",
-                                lineNumber: 52,
+                                lineNumber: 51,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/TectonicLogo.tsx",
-                        lineNumber: 18,
+                        lineNumber: 22,
                         columnNumber: 9
                     }, this)
                 ]
@@ -5471,11 +5484,11 @@ function TectonicLogo({ size = 'md', showWordmark = true }) {
                 columnNumber: 7
             }, this),
             showWordmark ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                className: "font-sans text-[15px] font-extrabold tracking-[0.16em] text-[var(--tectonic-text)]",
+                className: "font-sans text-[15px] font-extrabold tracking-[0.18em] text-[var(--tectonic-text)]",
                 children: "TECTONIC"
             }, void 0, false, {
                 fileName: "[project]/src/components/TectonicLogo.tsx",
-                lineNumber: 62,
+                lineNumber: 61,
                 columnNumber: 9
             }, this) : null
         ]
@@ -5509,7 +5522,7 @@ function WorkflowStepsSection() {
     const [undoReverted, setUndoReverted] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(false);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         "aria-label": "Three-Step Agent Synthesis Workflow",
-        className: "border-b border-[var(--tectonic-border)] bg-[var(--tectonic-bg-alt)] py-20",
+        className: "border-b border-[var(--tectonic-border)] py-20",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10",
             children: [
@@ -5517,7 +5530,7 @@ function WorkflowStepsSection() {
                     className: "mx-auto max-w-2xl text-center",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-cyan-400",
+                            className: "font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--tectonic-primary)]",
                             children: "FROM IDEA TO PRODUCTION ADK"
                         }, void 0, false, {
                             fileName: "[project]/src/components/WorkflowStepsSection.tsx",
@@ -5559,7 +5572,7 @@ function WorkflowStepsSection() {
                                                 step.number === '01' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                     type: "button",
                                                     onClick: ()=>setAutopilotOn((v)=>!v),
-                                                    className: `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10.5px] font-bold transition-all ${autopilotOn ? 'border-indigo-400/50 bg-indigo-500/20 text-indigo-300' : 'border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] text-[var(--tectonic-text-muted)]'}`,
+                                                    className: `inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10.5px] font-bold transition-all ${autopilotOn ? 'border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] text-[var(--tectonic-primary)]' : 'border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-elevated)] text-[var(--tectonic-text-muted)]'}`,
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__["Sparkles"], {
                                                             className: "h-3 w-3"
@@ -5575,7 +5588,7 @@ function WorkflowStepsSection() {
                                                     lineNumber: 39,
                                                     columnNumber: 21
                                                 }, this) : step.number === '02' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 font-mono text-[10.5px] font-bold text-emerald-300",
+                                                    className: "inline-flex items-center gap-1 rounded-full border border-[var(--tectonic-status-pass-border)] bg-[var(--tectonic-status-pass-bg)] px-3 py-1 font-mono text-[10.5px] font-bold text-[var(--tectonic-status-pass)]",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shield$2d$check$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ShieldCheck$3e$__["ShieldCheck"], {
                                                             className: "h-3 w-3"
@@ -5593,7 +5606,7 @@ function WorkflowStepsSection() {
                                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                     type: "button",
                                                     onClick: ()=>setUndoReverted((u)=>!u),
-                                                    className: "inline-flex items-center gap-1 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-3 py-1 font-mono text-[10.5px] font-bold text-cyan-300 transition-colors hover:bg-cyan-500/25",
+                                                    className: "inline-flex items-center gap-1 rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3 py-1 font-mono text-[10.5px] font-bold text-[var(--tectonic-secondary-node)] transition-opacity hover:opacity-85",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$rotate$2d$ccw$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__RotateCcw$3e$__["RotateCcw"], {
                                                             className: "h-3 w-3"
@@ -5624,7 +5637,7 @@ function WorkflowStepsSection() {
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "mt-2.5 text-sm leading-relaxed text-[var(--tectonic-text-muted)]",
+                                            className: "mt-2.5 text-sm leading-relaxed text-[var(--tectonic-text-secondary)]",
                                             children: step.description
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WorkflowStepsSection.tsx",
@@ -5638,13 +5651,13 @@ function WorkflowStepsSection() {
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "mt-6 rounded-2xl border border-white/10 bg-[#050812] p-3.5 font-mono text-[11px] text-slate-300",
+                                    className: "mt-6 rounded-2xl border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)] p-3.5 font-mono text-[11px] text-[#CBD5E1]",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "mb-1.5 flex items-center justify-between text-[9.5px] uppercase tracking-wider text-slate-400",
+                                            className: "mb-1.5 flex items-center justify-between text-[9.5px] uppercase tracking-wider text-[var(--tectonic-terminal-muted)]",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "inline-flex items-center gap-1.5 text-cyan-400",
+                                                    className: "inline-flex items-center gap-1.5 text-[var(--tectonic-terminal-code)]",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$terminal$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Terminal$3e$__["Terminal"], {
                                                             className: "h-3 w-3"
@@ -5661,7 +5674,7 @@ function WorkflowStepsSection() {
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "text-emerald-400",
+                                                    className: "text-[var(--tectonic-terminal-mint)]",
                                                     children: "LIVE"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WorkflowStepsSection.tsx",
@@ -5680,7 +5693,7 @@ function WorkflowStepsSection() {
                                                 "customer:",
                                                 ' ',
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "rounded bg-emerald-500/20 px-1.5 py-0.5 text-emerald-300",
+                                                    className: "rounded bg-white/10 px-1.5 py-0.5 text-[var(--tectonic-terminal-mint)]",
                                                     children: "[REDACTED_EMAIL]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WorkflowStepsSection.tsx",
@@ -5691,7 +5704,7 @@ function WorkflowStepsSection() {
                                                 "· order:",
                                                 ' ',
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                    className: "rounded bg-cyan-500/20 px-1.5 py-0.5 text-cyan-300",
+                                                    className: "rounded bg-white/10 px-1.5 py-0.5 text-[var(--tectonic-terminal-code)]",
                                                     children: "[REDACTED_ORDER]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/WorkflowStepsSection.tsx",
@@ -5706,14 +5719,14 @@ function WorkflowStepsSection() {
                                             lineNumber: 87,
                                             columnNumber: 19
                                         }, this) : step.number === '03' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "leading-relaxed text-indigo-200",
+                                            className: "leading-relaxed text-[var(--tectonic-terminal-mint)]",
                                             children: undoReverted ? '✓ Rolled back safely to v1.4 - Active (Critic Score: 98/100)' : step.previewSnippet
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WorkflowStepsSection.tsx",
                                             lineNumber: 99,
                                             columnNumber: 19
                                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                            className: "leading-relaxed text-indigo-200",
+                                            className: "leading-relaxed text-[var(--tectonic-terminal-code)]",
                                             children: autopilotOn ? step.previewSnippet : 'Human Checkpoint paused at Step 2: Schema Review'
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/WorkflowStepsSection.tsx",
@@ -5770,9 +5783,16 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2
 ;
 ;
 ;
-function Workspace3DSection({ onOpenBlueprintModal }) {
-    const [mode, setMode] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('obsidian');
+function Workspace3DSection({ theme, onOpenBlueprintModal }) {
+    const [modeSelection, setModeSelection] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     const [activeBreakdownIdx, setActiveBreakdownIdx] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(0);
+    const mode = modeSelection && (modeSelection.mode === 'topology' || modeSelection.themeAtPick === theme) ? modeSelection.mode : theme === 'light' ? 'daylight' : 'obsidian';
+    const selectMode = (next)=>{
+        setModeSelection({
+            themeAtPick: theme,
+            mode: next
+        });
+    };
     const activeGroup = __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["WORKSPACE_3D_BREAKDOWN"][activeBreakdownIdx] ?? __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["WORKSPACE_3D_BREAKDOWN"][0];
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
         id: "architecture",
@@ -5787,20 +5807,20 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                             className: "max-w-2xl",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300",
+                                    className: "inline-flex items-center gap-2 rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--tectonic-primary)]",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$layers$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Layers$3e$__["Layers"], {
                                             className: "h-3.5 w-3.5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                            lineNumber: 29,
+                                            lineNumber: 44,
                                             columnNumber: 15
                                         }, this),
                                         "3D WORKSPACE OBSERVABILITY"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                    lineNumber: 28,
+                                    lineNumber: 43,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -5808,94 +5828,94 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                     children: "Watch Your AI Team Work in a Simple, Live 3D Office"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                    lineNumber: 32,
+                                    lineNumber: 47,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                            lineNumber: 27,
+                            lineNumber: 42,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             role: "group",
                             "aria-label": "3D Office Visualization Modes",
-                            className: "flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] p-1.5",
+                            className: "flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] p-1.5 backdrop-blur-[16px]",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
-                                    onClick: ()=>setMode('daylight'),
-                                    className: `inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold transition-all ${mode === 'daylight' ? 'bg-amber-400 text-[#060913] shadow-sm' : 'text-[var(--tectonic-text-muted)] hover:text-[var(--tectonic-text)]'}`,
+                                    onClick: ()=>selectMode('daylight'),
+                                    className: `inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold transition-all ${mode === 'daylight' ? 'tectonic-btn-gradient' : 'text-[var(--tectonic-text-secondary)] hover:text-[var(--tectonic-text)]'}`,
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sun$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Sun$3e$__["Sun"], {
                                             className: "h-3.5 w-3.5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                            lineNumber: 52,
+                                            lineNumber: 67,
                                             columnNumber: 15
                                         }, this),
                                         "Bright Daylight Mode"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                    lineNumber: 43,
+                                    lineNumber: 58,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
-                                    onClick: ()=>setMode('obsidian'),
-                                    className: `inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold transition-all ${mode === 'obsidian' ? 'bg-gradient-to-r from-[#6366F1] to-[#06B6D4] text-white shadow-sm' : 'text-[var(--tectonic-text-muted)] hover:text-[var(--tectonic-text)]'}`,
+                                    onClick: ()=>selectMode('obsidian'),
+                                    className: `inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold transition-all ${mode === 'obsidian' ? 'tectonic-btn-gradient' : 'text-[var(--tectonic-text-secondary)] hover:text-[var(--tectonic-text)]'}`,
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$moon$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Moon$3e$__["Moon"], {
                                             className: "h-3.5 w-3.5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                            lineNumber: 65,
+                                            lineNumber: 80,
                                             columnNumber: 15
                                         }, this),
                                         "Obsidian Dark Mode"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                    lineNumber: 56,
+                                    lineNumber: 71,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
-                                    onClick: ()=>setMode('topology'),
-                                    className: `inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold transition-all ${mode === 'topology' ? 'bg-cyan-500 text-[#060913] shadow-sm' : 'text-[var(--tectonic-text-muted)] hover:text-[var(--tectonic-text)]'}`,
+                                    onClick: ()=>selectMode('topology'),
+                                    className: `inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold transition-all ${mode === 'topology' ? 'tectonic-btn-gradient' : 'text-[var(--tectonic-text-secondary)] hover:text-[var(--tectonic-text)]'}`,
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$network$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Network$3e$__["Network"], {
                                             className: "h-3.5 w-3.5"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                            lineNumber: 78,
+                                            lineNumber: 93,
                                             columnNumber: 15
                                         }, this),
                                         "Coordinator Topology"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                    lineNumber: 69,
+                                    lineNumber: 84,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                            lineNumber: 38,
+                            lineNumber: 53,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/Workspace3DSection.tsx",
-                    lineNumber: 26,
+                    lineNumber: 41,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "tectonic-glass-card mt-10 grid items-stretch gap-6 rounded-3xl p-4 sm:p-6 lg:grid-cols-12",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "relative flex min-h-[360px] flex-col overflow-hidden rounded-2xl border border-[var(--tectonic-border-strong)] bg-[#060913] sm:min-h-[440px] lg:col-span-7",
+                            className: "relative flex min-h-[360px] flex-col overflow-hidden rounded-2xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-diagram-bg)] sm:min-h-[440px] lg:col-span-7",
                             children: mode === 'topology' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "tectonic-grid-bg relative flex h-full flex-1 flex-col justify-between p-6",
                                 children: [
@@ -5903,25 +5923,25 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                         className: "flex items-center justify-between",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-400",
+                                                className: "font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--tectonic-primary)]",
                                                 children: "COORDINATOR TOPOLOGY GRAPH"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                lineNumber: 91,
+                                                lineNumber: 106,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300",
+                                                className: "rounded-full border border-[var(--tectonic-status-pass-border)] bg-[var(--tectonic-status-pass-bg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--tectonic-status-pass)]",
                                                 children: "ADK Edges Verified"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                lineNumber: 94,
+                                                lineNumber: 109,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                        lineNumber: 90,
+                                        lineNumber: 105,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
@@ -5930,13 +5950,15 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("polygon", {
                                                 points: "320,26 596,180 320,334 44,180",
-                                                fill: "#0F1629",
-                                                fillOpacity: "0.9",
-                                                stroke: "rgba(99, 102, 241, 0.4)",
+                                                style: {
+                                                    fill: 'var(--tectonic-surface-solid)',
+                                                    stroke: 'var(--tectonic-highlight-border)'
+                                                },
+                                                fillOpacity: "0.92",
                                                 strokeWidth: "1.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                lineNumber: 101,
+                                                lineNumber: 115,
                                                 columnNumber: 19
                                             }, this),
                                             __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["OFFICE_STATIONS"].slice(1).map((station)=>{
@@ -5950,45 +5972,51 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                                             y1: "215",
                                                             x2: sx,
                                                             y2: sy,
-                                                            stroke: highlighted ? '#06B6D4' : '#475569',
+                                                            style: {
+                                                                stroke: highlighted ? 'var(--tectonic-bridge-active)' : 'var(--tectonic-bridge-idle)'
+                                                            },
                                                             strokeWidth: highlighted ? 2.5 : 1.3,
                                                             strokeDasharray: "6 4",
                                                             className: highlighted ? 'animate-dash-flow' : ''
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                            lineNumber: 114,
+                                                            lineNumber: 130,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
                                                             cx: sx,
                                                             cy: sy,
                                                             r: highlighted ? 11 : 7,
-                                                            fill: highlighted ? station.accent : '#131B31',
-                                                            stroke: station.accent,
+                                                            style: {
+                                                                fill: highlighted ? station.accent : 'var(--tectonic-diagram-node)',
+                                                                stroke: station.accent
+                                                            },
                                                             strokeWidth: "2"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                            lineNumber: 124,
+                                                            lineNumber: 144,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
                                                             x: sx,
                                                             y: sy - 16,
                                                             textAnchor: "middle",
-                                                            fill: "#E2E8F0",
+                                                            style: {
+                                                                fill: 'var(--tectonic-text)'
+                                                            },
                                                             fontSize: "10",
                                                             fontFamily: "monospace",
                                                             fontWeight: "600",
                                                             children: station.name.split('·')[0].trim()
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                            lineNumber: 132,
+                                                            lineNumber: 154,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, station.id, true, {
                                                     fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                    lineNumber: 113,
+                                                    lineNumber: 129,
                                                     columnNumber: 23
                                                 }, this);
                                             }),
@@ -5996,62 +6024,66 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                                 cx: "329",
                                                 cy: "215",
                                                 r: "15",
-                                                fill: "#6366F1",
-                                                stroke: "#06B6D4",
+                                                style: {
+                                                    fill: 'var(--tectonic-primary)',
+                                                    stroke: 'var(--tectonic-secondary)'
+                                                },
                                                 strokeWidth: "3"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                lineNumber: 147,
+                                                lineNumber: 168,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
                                                 x: "329",
                                                 y: "246",
                                                 textAnchor: "middle",
-                                                fill: "#FFFFFF",
+                                                style: {
+                                                    fill: 'var(--tectonic-text)'
+                                                },
                                                 fontSize: "11",
                                                 fontFamily: "monospace",
                                                 fontWeight: "700",
                                                 children: "Lead Coordinator"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                lineNumber: 148,
+                                                lineNumber: 175,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                        lineNumber: 100,
+                                        lineNumber: 114,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "flex items-center justify-between font-mono text-[10.5px] text-slate-400",
+                                        className: "flex items-center justify-between font-mono text-[10.5px] text-[var(--tectonic-text-muted)]",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: "Click breakdown cards on the right to highlight active wings"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                lineNumber: 162,
+                                                lineNumber: 189,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "text-cyan-300",
+                                                className: "font-semibold text-[var(--tectonic-secondary-node)]",
                                                 children: "8 Nodes Synchronized"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                lineNumber: 163,
+                                                lineNumber: 190,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                        lineNumber: 161,
+                                        lineNumber: 188,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                lineNumber: 89,
+                                lineNumber: 104,
                                 columnNumber: 15
                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Fragment"], {
                                 children: [
@@ -6061,7 +6093,18 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                         className: "h-full w-full object-cover object-center transition-all duration-500"
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                        lineNumber: 168,
+                                        lineNumber: 197,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        "aria-hidden": "true",
+                                        className: "pointer-events-none absolute inset-0",
+                                        style: {
+                                            background: mode === 'daylight' ? 'radial-gradient(circle at 50% 50%, transparent 56%, rgba(15, 23, 42, 0.14) 100%)' : 'radial-gradient(circle at 50% 50%, transparent 48%, rgba(10, 13, 16, 0.45) 100%)'
+                                        }
+                                    }, void 0, false, {
+                                        fileName: "[project]/src/components/Workspace3DSection.tsx",
+                                        lineNumber: 211,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
@@ -6075,20 +6118,22 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                                 y1: "62",
                                                 x2: st.x,
                                                 y2: st.y,
-                                                stroke: isHighlighted ? '#06B6D4' : '#6366F1',
-                                                strokeOpacity: isHighlighted ? 0.95 : 0.3,
-                                                strokeWidth: isHighlighted ? 0.7 : 0.35,
+                                                style: {
+                                                    stroke: isHighlighted ? 'var(--tectonic-bridge-active)' : 'var(--tectonic-bridge)'
+                                                },
+                                                strokeOpacity: isHighlighted ? 0.95 : 0.32,
+                                                strokeWidth: isHighlighted ? 0.72 : 0.36,
                                                 strokeDasharray: "1.8 1.4",
                                                 className: isHighlighted ? 'animate-dash-flow' : ''
                                             }, st.id, false, {
                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                lineNumber: 191,
+                                                lineNumber: 230,
                                                 columnNumber: 23
                                             }, this);
                                         })
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                        lineNumber: 183,
+                                        lineNumber: 222,
                                         columnNumber: 17
                                     }, this),
                                     __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$landingData$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["OFFICE_STATIONS"].map((station)=>{
@@ -6098,7 +6143,7 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                                 left: `${station.x}%`,
                                                 top: `${station.y}%`
                                             },
-                                            className: `pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border px-2.5 py-0.5 font-mono text-[9.5px] font-bold whitespace-nowrap backdrop-blur-md transition-all ${isHighlighted ? 'animate-tectonic-beacon z-20 border-cyan-400 bg-[#060913]/95 text-white shadow-lg' : 'z-10 border-white/15 bg-[#060913]/65 text-slate-300 opacity-75'}`,
+                                            className: `pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border px-2.5 py-0.5 font-mono text-[9.5px] font-bold whitespace-nowrap backdrop-blur-md transition-all ${isHighlighted ? 'animate-tectonic-beacon z-20 border-[var(--tectonic-primary)] bg-[var(--tectonic-terminal-bg)] text-[#F8FAFC] shadow-lg' : 'z-10 border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] text-[var(--tectonic-text)] opacity-85'}`,
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                     className: "mr-1.5 inline-block h-1.5 w-1.5 rounded-full",
@@ -6107,25 +6152,25 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                                     }
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                    lineNumber: 219,
+                                                    lineNumber: 262,
                                                     columnNumber: 23
                                                 }, this),
                                                 station.name.split('·')[0].trim()
                                             ]
                                         }, station.id, true, {
                                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                            lineNumber: 210,
+                                            lineNumber: 253,
                                             columnNumber: 21
                                         }, this);
                                     }),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "absolute bottom-3 left-3 z-20 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#060913]/90 px-3 py-1.5 font-mono text-[10.5px] text-slate-200 backdrop-blur-md",
+                                        className: "absolute bottom-3 left-3 z-20 inline-flex items-center gap-2 rounded-full border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)]/92 px-3 py-1.5 font-mono text-[10.5px] text-[#CBD5E1] backdrop-blur-md",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$cpu$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Cpu$3e$__["Cpu"], {
-                                                className: "h-3.5 w-3.5 text-cyan-400"
+                                                className: "h-3.5 w-3.5 text-[var(--tectonic-terminal-mint)]"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                lineNumber: 229,
+                                                lineNumber: 272,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -6134,34 +6179,34 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                                     " ·",
                                                     ' ',
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                        className: "text-cyan-300",
+                                                        className: "text-[var(--tectonic-terminal-code)]",
                                                         children: activeGroup.title
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                        lineNumber: 232,
+                                                        lineNumber: 275,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                lineNumber: 230,
+                                                lineNumber: 273,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                        lineNumber: 228,
+                                        lineNumber: 271,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                lineNumber: 167,
+                                lineNumber: 196,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                            lineNumber: 87,
+                            lineNumber: 102,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6174,16 +6219,16 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                             type: "button",
                                             onClick: ()=>setActiveBreakdownIdx(idx),
-                                            className: `w-full rounded-2xl border p-4.5 text-left transition-all ${active ? 'border-cyan-400/60 bg-gradient-to-r from-indigo-500/15 to-cyan-500/10 shadow-md' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] hover:border-indigo-400/40'}`,
+                                            className: `w-full rounded-2xl border p-4.5 text-left transition-all ${active ? 'tectonic-highlighted-card' : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] hover:border-[var(--tectonic-highlight-border)]'}`,
                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "flex items-start gap-3.5",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: `flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-bold ${active ? 'bg-gradient-to-br from-[#6366F1] to-[#06B6D4] text-white' : 'border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] text-[var(--tectonic-text-muted)]'}`,
+                                                        className: `flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-bold ${active ? 'tectonic-btn-gradient' : 'border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text-muted)]'}`,
                                                         children: item.step
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                        lineNumber: 256,
+                                                        lineNumber: 301,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -6197,38 +6242,38 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                                lineNumber: 266,
+                                                                lineNumber: 311,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                className: "mt-1.5 text-xs leading-relaxed text-[var(--tectonic-text-muted)]",
+                                                                className: "mt-1.5 text-xs leading-relaxed text-[var(--tectonic-text-secondary)]",
                                                                 children: item.detail
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                                lineNumber: 269,
+                                                                lineNumber: 314,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                        lineNumber: 265,
+                                                        lineNumber: 310,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                                lineNumber: 255,
+                                                lineNumber: 300,
                                                 columnNumber: 21
                                             }, this)
                                         }, item.step, false, {
                                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                            lineNumber: 245,
+                                            lineNumber: 290,
                                             columnNumber: 19
                                         }, this);
                                     })
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                    lineNumber: 241,
+                                    lineNumber: 286,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -6240,43 +6285,43 @@ function Workspace3DSection({ onOpenBlueprintModal }) {
                                             children: "Open 3D Office & Blueprint"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                            lineNumber: 284,
+                                            lineNumber: 329,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$up$2d$right$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowUpRight$3e$__["ArrowUpRight"], {
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                            lineNumber: 285,
+                                            lineNumber: 330,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/Workspace3DSection.tsx",
-                                    lineNumber: 279,
+                                    lineNumber: 324,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/components/Workspace3DSection.tsx",
-                            lineNumber: 240,
+                            lineNumber: 285,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/Workspace3DSection.tsx",
-                    lineNumber: 85,
+                    lineNumber: 100,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/Workspace3DSection.tsx",
-            lineNumber: 24,
+            lineNumber: 39,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/Workspace3DSection.tsx",
-        lineNumber: 20,
+        lineNumber: 35,
         columnNumber: 5
     }, this);
 }
@@ -6386,7 +6431,7 @@ const OFFICE_STATIONS = [
         x: 52,
         y: 62,
         status: 'Working',
-        accent: '#06B6D4',
+        accent: 'var(--tectonic-primary)',
         metric: '1.2k tok/s · Route C',
         logLine: '[ADK] alex.dispatch() -> Delegated 3 sub-tasks across data & review bridges'
     },
@@ -6398,7 +6443,7 @@ const OFFICE_STATIONS = [
         x: 36,
         y: 41,
         status: 'Working',
-        accent: '#6366F1',
+        accent: 'var(--tectonic-secondary-node)',
         metric: 'AST 100% Valid',
         logLine: '[SCHEMA] liam.lock_contracts() -> Validated strict JSON & tool signatures'
     },
@@ -6410,7 +6455,7 @@ const OFFICE_STATIONS = [
         x: 16,
         y: 23,
         status: 'Standby',
-        accent: '#8B5CF6',
+        accent: 'var(--tectonic-secondary)',
         metric: 'MCP Connected',
         logLine: '[MCP] content_studio.sync() -> Rendered 4 campaign deliverables'
     },
@@ -6422,7 +6467,7 @@ const OFFICE_STATIONS = [
         x: 47,
         y: 14,
         status: 'Verifying',
-        accent: '#10B981',
+        accent: 'var(--tectonic-status-pass)',
         metric: '0 Violations',
         logLine: '[GUARD] input_policy_check() -> ALLOW · PII scrubbed in 4.2ms'
     },
@@ -6434,7 +6479,7 @@ const OFFICE_STATIONS = [
         x: 67,
         y: 23,
         status: 'Calling Tool',
-        accent: '#06B6D4',
+        accent: 'var(--tectonic-secondary-node)',
         metric: '50 GB Store · Top-5',
         logLine: '[RAG] vector_memory.cite() -> Grounded 5 internal SOP snippets'
     },
@@ -6446,7 +6491,7 @@ const OFFICE_STATIONS = [
         x: 86,
         y: 44,
         status: 'Verifying',
-        accent: '#F59E0B',
+        accent: 'var(--tectonic-primary)',
         metric: 'Critic 98/100',
         logLine: '[CRITIC] dual_critic_gate() -> Zero hallucinated tool calls confirmed'
     },
@@ -6458,7 +6503,7 @@ const OFFICE_STATIONS = [
         x: 76,
         y: 77,
         status: 'Calling Tool',
-        accent: '#3B82F6',
+        accent: 'var(--tectonic-bridge)',
         metric: '4 Connectors Live',
         logLine: '[TOOLS] mcp_gateway.exec() -> Postgres + GA4 query returned 200 OK'
     },
@@ -6470,7 +6515,7 @@ const OFFICE_STATIONS = [
         x: 62,
         y: 48,
         status: 'Working',
-        accent: '#10B981',
+        accent: 'var(--tectonic-status-pass)',
         metric: '$4.20 / $10.00',
         logLine: '[FINOPS] finops_quota_guard() -> OK · Monthly spend at 42% cap'
     }
@@ -6811,7 +6856,7 @@ const MCP_INTEGRATION_TILES = [
             'Ad Set Pause Guard',
             'Creative Fatigue Check'
         ],
-        accent: '#6366F1'
+        accent: '#34D399'
     },
     {
         id: 'ga4',
@@ -6823,7 +6868,7 @@ const MCP_INTEGRATION_TILES = [
             'Attribution Paths',
             'Realtime Conversions'
         ],
-        accent: '#06B6D4'
+        accent: '#38BDF8'
     },
     {
         id: 'postgres',
@@ -6847,7 +6892,7 @@ const MCP_INTEGRATION_TILES = [
             'SSRF IP Blocking',
             'Typed Retry Policies'
         ],
-        accent: '#8B5CF6'
+        accent: '#2DD4BF'
     }
 ];
 const DEPLOY_CURL_SNIPPET = `curl -X POST "https://tectonic-cli-gateway.run.app/v1/agents/revops-fleet/invoke" \\
@@ -7092,7 +7137,7 @@ const LIVING_OFFICE_CHAPTERS = [
             53,
             63
         ],
-        accentHex: '#F59E0B'
+        accentHex: '#34D399'
     },
     {
         index: '02 / 07',
@@ -7113,7 +7158,7 @@ const LIVING_OFFICE_CHAPTERS = [
             36,
             41
         ],
-        accentHex: '#F59E0B'
+        accentHex: '#38BDF8'
     },
     {
         index: '03 / 07',
@@ -7134,7 +7179,7 @@ const LIVING_OFFICE_CHAPTERS = [
             86,
             44
         ],
-        accentHex: '#8B5CF6'
+        accentHex: '#6EE7B7'
     },
     {
         index: '04 / 07',
@@ -7155,7 +7200,7 @@ const LIVING_OFFICE_CHAPTERS = [
             66,
             24
         ],
-        accentHex: '#06B6D4'
+        accentHex: '#2DD4BF'
     },
     {
         index: '05 / 07',
@@ -7197,7 +7242,7 @@ const LIVING_OFFICE_CHAPTERS = [
             77,
             76
         ],
-        accentHex: '#3B82F6'
+        accentHex: '#38BDF8'
     },
     {
         index: '07 / 07',
@@ -7218,7 +7263,7 @@ const LIVING_OFFICE_CHAPTERS = [
             17,
             23
         ],
-        accentHex: '#10B981'
+        accentHex: '#34D399'
     }
 ];
 const SYNTHESIS_PIPELINE_PILLS = [

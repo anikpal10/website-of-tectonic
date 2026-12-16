@@ -6,7 +6,7 @@ export function MetricsStrip() {
   return (
     <section
       aria-label="Key Platform Metrics"
-      className="border-b border-[var(--tectonic-border)] bg-[var(--tectonic-bg-alt)] py-10"
+      className="border-b border-[var(--tectonic-border)] py-10"
     >
       <div className="mx-auto grid max-w-[1380px] gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-10">
         {KEY_METRICS.map((metric) => (

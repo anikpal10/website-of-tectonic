@@ -13,18 +13,28 @@ export function BottomCtaAndFooter({ onLaunchStudio }: BottomCtaAndFooterProps) 
       {/* Bottom CTA Banner */}
       <section className="py-20">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
-          <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-r from-[#6366F1] via-[#3B82F6] to-[#06B6D4] p-[1.5px] shadow-[0_30px_90px_-20px_rgba(99,102,241,0.45)]">
-            <div className="relative overflow-hidden rounded-[calc(2rem-1.5px)] bg-[#0B1021] px-6 py-14 text-center sm:px-12 lg:py-20">
+          <div
+            className="relative overflow-hidden rounded-[2rem] p-[1.5px]"
+            style={{
+              background: 'var(--tectonic-banner-border)',
+              boxShadow: 'var(--tectonic-highlight-shadow)',
+            }}
+          >
+            <div className="relative overflow-hidden rounded-[calc(2rem-1.5px)] bg-[var(--tectonic-surface-solid)] px-6 py-14 text-center sm:px-12 lg:py-20">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[620px] -translate-x-1/2 rounded-full bg-gradient-to-r from-indigo-500/35 to-cyan-500/35 blur-[95px]"
+                className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[620px] -translate-x-1/2 rounded-full blur-[110px]"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at center, var(--tectonic-radial-1) 0%, var(--tectonic-radial-2) 55%, transparent 80%)',
+                }}
               />
 
               <div className="relative z-10 mx-auto max-w-3xl">
-                <h2 className="font-sans text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-                  Build an AI Team Before Your Coffee Cools.
+                <h2 className="font-sans text-3xl font-extrabold tracking-tight text-[var(--tectonic-text)] sm:text-5xl">
+                  Build an AI Solution before your coffee gets cold
                 </h2>
-                <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[var(--tectonic-text-secondary)] sm:text-lg">
                   Transform your natural language ideas into enterprise-grade multi-agent systems.
                 </p>
 
@@ -32,7 +42,7 @@ export function BottomCtaAndFooter({ onLaunchStudio }: BottomCtaAndFooterProps) 
                   <button
                     type="button"
                     onClick={onLaunchStudio}
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#06B6D4] to-[#3B82F6] px-8 py-4 text-sm font-extrabold text-[#060913] shadow-[0_0_36px_rgba(6,182,212,0.55)] transition-all hover:-translate-y-0.5 hover:brightness-110"
+                    className="tectonic-btn-gradient inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm font-extrabold"
                   >
                     <span>Launch Tectonic Studio Free →</span>
                   </button>
@@ -44,7 +54,7 @@ export function BottomCtaAndFooter({ onLaunchStudio }: BottomCtaAndFooterProps) 
       </section>
 
       {/* Enterprise Footer */}
-      <footer className="border-t border-[var(--tectonic-border)] bg-[var(--tectonic-bg)] py-12">
+      <footer className="border-t border-[var(--tectonic-border)] py-12">
         <div className="mx-auto flex max-w-[1380px] flex-col justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-10">
           <div>
             <TectonicLogo size="sm" />
@@ -59,7 +69,7 @@ export function BottomCtaAndFooter({ onLaunchStudio }: BottomCtaAndFooterProps) 
               <a
                 key={link.label}
                 href={link.href}
-                className="font-mono text-xs text-[var(--tectonic-text-muted)] transition-colors hover:text-cyan-400"
+                className="font-mono text-xs text-[var(--tectonic-text-muted)] transition-colors hover:text-[var(--tectonic-primary)]"
               >
                 {link.label}
               </a>

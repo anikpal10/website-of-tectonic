@@ -157,22 +157,22 @@ function SkyBridge({
     <group position={mid} rotation={[0, rotY, 0]}>
       <mesh receiveShadow>
         <boxGeometry args={[length, 0.08, 0.68]} />
-        <meshStandardMaterial color="#CBD5E1" />
+        <meshStandardMaterial color="#334155" />
       </mesh>
       <mesh position={[0, 0.14, 0.32]}>
         <boxGeometry args={[length, 0.18, 0.04]} />
         <meshPhysicalMaterial
-          color={active ? '#06B6D4' : '#94A3B8'}
+          color={active ? '#34D399' : '#64748B'}
           transparent
-          opacity={active ? 0.72 : 0.4}
+          opacity={active ? 0.78 : 0.4}
         />
       </mesh>
       <mesh position={[0, 0.14, -0.32]}>
         <boxGeometry args={[length, 0.18, 0.04]} />
         <meshPhysicalMaterial
-          color={active ? '#06B6D4' : '#94A3B8'}
+          color={active ? '#34D399' : '#64748B'}
           transparent
-          opacity={active ? 0.72 : 0.4}
+          opacity={active ? 0.78 : 0.4}
         />
       </mesh>
     </group>
@@ -212,24 +212,24 @@ function CentralOpenOffice({
         <meshStandardMaterial color="#E7DFD3" roughness={0.65} />
       </mesh>
 
-      {/* Architectural Walls + Black-Framed Portals */}
+      {/* Architectural Walls + Slate Portals */}
       <mesh castShadow receiveShadow position={[-0.2, 0.72, -2.05]}>
         <boxGeometry args={[6.4, 1.25, 0.12]} />
-        <meshStandardMaterial color="#E2E8F0" />
+        <meshStandardMaterial color="#CBD5E1" />
       </mesh>
       <mesh castShadow receiveShadow position={[-3.35, 0.72, 0.3]}>
         <boxGeometry args={[0.12, 1.25, 4.8]} />
-        <meshStandardMaterial color="#E2E8F0" />
+        <meshStandardMaterial color="#CBD5E1" />
       </mesh>
       {/* Doorway Portal to Guardrails */}
       <mesh position={[-0.8, 0.68, -2.02]}>
         <boxGeometry args={[0.85, 1.05, 0.18]} />
-        <meshStandardMaterial color="#0F172A" />
+        <meshStandardMaterial color="#151B20" />
       </mesh>
       {/* Doorway Portal to Process Studio */}
       <mesh position={[2.95, 0.68, -0.4]}>
         <boxGeometry args={[0.18, 1.05, 0.85]} />
-        <meshStandardMaterial color="#0F172A" />
+        <meshStandardMaterial color="#151B20" />
       </mesh>
 
       {/* Glass-Walled Conference Room (Right Half Inside Office) */}
@@ -239,13 +239,13 @@ function CentralOpenOffice({
       </mesh>
       <mesh castShadow position={[1.45, 0.32, 0.25]}>
         <boxGeometry args={[1.15, 0.08, 0.7]} />
-        <meshStandardMaterial color="#C8A986" />
+        <meshStandardMaterial color="#64748B" />
       </mesh>
 
-      {/* Green Sofa & Plants */}
+      {/* Sage Lounge Sofa & Plants */}
       <mesh castShadow position={[-2.25, 0.28, 1.45]}>
         <boxGeometry args={[1.1, 0.38, 0.5]} />
-        <meshStandardMaterial color="#2D5A43" />
+        <meshStandardMaterial color="#1B2229" />
       </mesh>
       {[
         [-2.8, 2.2],
@@ -254,7 +254,7 @@ function CentralOpenOffice({
       ].map(([px, pz], idx) => (
         <mesh key={idx} castShadow position={[px, 0.34, pz]}>
           <cylinderGeometry args={[0.14, 0.1, 0.35, 10]} />
-          <meshStandardMaterial color="#2E7D4F" />
+          <meshStandardMaterial color="#10B981" />
         </mesh>
       ))}
 
@@ -274,25 +274,25 @@ function CentralOpenOffice({
           <boxGeometry args={[0.48, 0.28, 0.04]} />
           <meshStandardMaterial
             ref={routerScreenMat}
-            color="#F59E0B"
-            emissive="#F59E0B"
+            color="#34D399"
+            emissive="#34D399"
             emissiveIntensity={isRouterActive ? 1.0 : 0.22}
           />
         </mesh>
         {isRouterActive ? (
-          <ActiveBlinkBeacon color="#F59E0B" innerRadius={0.6} outerRadius={0.82} height={1.2} />
+          <ActiveBlinkBeacon color="#34D399" innerRadius={0.6} outerRadius={0.82} height={1.2} />
         ) : null}
         {labelsMode === 'all' || isRouterActive ? (
           <Html position={[0, 1.05, 0]} center style={{ pointerEvents: 'none' }}>
             <div
               className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold shadow-md transition-all ${
                 isRouterActive
-                  ? 'animate-station-blink border-[#F59E0B] bg-[#0B1120] text-white'
-                  : 'border-amber-200 bg-white/90 text-[#0B1120]'
+                  ? 'animate-tectonic-beacon border-[#34D399] bg-[#151B20] text-[#F1F5F9]'
+                  : 'border-[#E2E8F0] bg-white/95 text-[#0F172A]'
               }`}
             >
               <span
-                className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#F59E0B] ${
+                className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#34D399] ${
                   isRouterActive ? 'animate-ping' : ''
                 }`}
               />
@@ -318,25 +318,25 @@ function CentralOpenOffice({
           <boxGeometry args={[0.48, 0.28, 0.04]} />
           <meshStandardMaterial
             ref={reqScreenMat}
-            color="#F59E0B"
-            emissive="#F59E0B"
+            color="#38BDF8"
+            emissive="#38BDF8"
             emissiveIntensity={isReqActive ? 1.0 : 0.2}
           />
         </mesh>
         {isReqActive ? (
-          <ActiveBlinkBeacon color="#F59E0B" innerRadius={0.6} outerRadius={0.82} height={1.2} />
+          <ActiveBlinkBeacon color="#38BDF8" innerRadius={0.6} outerRadius={0.82} height={1.2} />
         ) : null}
         {labelsMode === 'all' || isReqActive ? (
           <Html position={[0, 1.05, 0]} center style={{ pointerEvents: 'none' }}>
             <div
               className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold shadow-md transition-all ${
                 isReqActive
-                  ? 'animate-station-blink border-[#F59E0B] bg-[#0B1120] text-white'
-                  : 'border-amber-200 bg-white/90 text-[#0B1120]'
+                  ? 'animate-tectonic-beacon border-[#38BDF8] bg-[#151B20] text-[#F1F5F9]'
+                  : 'border-[#E2E8F0] bg-white/95 text-[#0F172A]'
               }`}
             >
               <span
-                className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#F59E0B] ${
+                className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#38BDF8] ${
                   isReqActive ? 'animate-ping' : ''
                 }`}
               />
@@ -368,7 +368,7 @@ function ExternalWing({
   variant: 'content' | 'guardrails' | 'memory' | 'process' | 'tools'
   onSelect: () => void
 }) {
-  const effColor = isActive && hasErrorPulse ? '#EF4444' : accentHex
+  const effColor = isActive && hasErrorPulse ? '#F87171' : accentHex
   const cylRef = useRef<THREE.Mesh>(null)
   const trimMatRef = useRef<THREE.MeshStandardMaterial>(null)
   const wallScreenMatRef = useRef<THREE.MeshStandardMaterial>(null)
@@ -398,7 +398,7 @@ function ExternalWing({
       {/* Wing Slate Platform */}
       <mesh receiveShadow castShadow position={[0, 0.14, 0]}>
         <boxGeometry args={[3.2, 0.28, 2.5]} />
-        <meshStandardMaterial color={isActive ? '#FFFFFF' : '#E2E8F0'} roughness={0.4} />
+        <meshStandardMaterial color={isActive ? '#F1F5F9' : '#CBD5E1'} roughness={0.4} />
       </mesh>
       <mesh position={[0, 0.29, 0]}>
         <boxGeometry args={[3.26, 0.05, 2.56]} />
@@ -413,7 +413,7 @@ function ExternalWing({
       {/* Main Wall Display */}
       <mesh castShadow position={[0, 1.0, -0.98]}>
         <boxGeometry args={[2.1, 1.15, 0.12]} />
-        <meshStandardMaterial color="#0B1120" />
+        <meshStandardMaterial color="#151B20" />
       </mesh>
       <mesh position={[0, 1.0, -0.9]}>
         <boxGeometry args={[1.9, 0.95, 0.04]} />
@@ -429,7 +429,7 @@ function ExternalWing({
       {variant === 'content' ? (
         <mesh position={[-0.95, 0.85, -0.35]}>
           <boxGeometry args={[0.1, 1.0, 1.2]} />
-          <meshStandardMaterial color="#16A34A" />
+          <meshStandardMaterial color="#10B981" />
         </mesh>
       ) : null}
 
@@ -438,8 +438,8 @@ function ExternalWing({
           <mesh ref={cylRef}>
             <cylinderGeometry args={[0.45, 0.45, 1.15, 24]} />
             <meshPhysicalMaterial
-              color="#06B6D4"
-              emissive="#06B6D4"
+              color="#2DD4BF"
+              emissive="#10B981"
               emissiveIntensity={isActive ? 0.95 : 0.4}
               transparent
               opacity={0.58}
@@ -461,8 +461,8 @@ function ExternalWing({
           <mesh position={[0, 0.58, 0.15]}>
             <boxGeometry args={[0.55, 0.55, 0.55]} />
             <meshStandardMaterial
-              color="#06B6D4"
-              emissive="#06B6D4"
+              color="#38BDF8"
+              emissive="#2DD4BF"
               emissiveIntensity={isActive ? 1.0 : 0.5}
             />
           </mesh>
@@ -479,11 +479,11 @@ function ExternalWing({
         <group>
           <mesh castShadow position={[-1.05, 0.65, -0.2]}>
             <boxGeometry args={[0.4, 0.85, 0.5]} />
-            <meshStandardMaterial color="#1E293B" />
+            <meshStandardMaterial color="#1B2229" />
           </mesh>
           <mesh castShadow position={[1.05, 0.65, -0.2]}>
             <boxGeometry args={[0.4, 0.85, 0.5]} />
-            <meshStandardMaterial color="#1E293B" />
+            <meshStandardMaterial color="#1B2229" />
           </mesh>
         </group>
       ) : null}
@@ -497,8 +497,8 @@ function ExternalWing({
           <div
             className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold shadow-md transition-all ${
               isActive
-                ? 'animate-station-blink border-[#06B6D4] bg-[#0B1120] text-white'
-                : 'border-slate-200 bg-white/90 text-slate-800'
+                ? 'animate-tectonic-beacon border-[#34D399] bg-[#151B20] text-[#F1F5F9]'
+                : 'border-[#E2E8F0] bg-white/95 text-[#0F172A]'
             }`}
           >
             <span
@@ -585,18 +585,23 @@ function OfficeSceneContent({
 
   return (
     <>
-      <color attach="background" args={[darkMode ? '#060913' : '#F1EFEA']} />
-      <ambientLight intensity={darkMode ? 0.9 : 1.25} />
+      <color attach="background" args={[darkMode ? '#0E1215' : '#F8FAFC']} />
+      <ambientLight intensity={darkMode ? 0.95 : 1.25} />
       <directionalLight
         castShadow
         position={[11, 16, 11]}
-        intensity={darkMode ? 1.1 : 1.35}
+        intensity={darkMode ? 1.15 : 1.35}
+        color={darkMode ? '#F1F5F9' : '#FFFFFF'}
         shadow-mapSize={[1024, 1024]}
       />
-      <directionalLight position={[-8, 6, -6]} intensity={darkMode ? 0.85 : 0.45} color="#06B6D4" />
+      <directionalLight
+        position={[-8, 6, -6]}
+        intensity={darkMode ? 0.85 : 0.48}
+        color={darkMode ? '#2DD4BF' : '#2563EB'}
+      />
 
       <gridHelper
-        args={[28, 28, darkMode ? '#1E293B' : '#D5D2CA', darkMode ? '#0F172A' : '#E5E2DA']}
+        args={[28, 28, darkMode ? '#334155' : '#CBD5E1', darkMode ? '#1B2229' : '#E2E8F0']}
         position={[0, 0, 0]}
       />
 
@@ -625,7 +630,7 @@ function OfficeSceneContent({
             <CourierPacket
               from={[0.4, 0, 1.3]}
               to={ch.position3D}
-              color={isCurrent ? '#F59E0B' : '#06B6D4'}
+              color={isCurrent ? '#34D399' : '#2563EB'}
               speed={isCurrent ? 1.05 : 0.35}
               offset={w.idx * 0.12}
             />

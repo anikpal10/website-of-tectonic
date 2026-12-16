@@ -59,7 +59,7 @@ export const LIVING_OFFICE_CHAPTERS: readonly LivingOfficeChapter[] = [
     logLine: '[10:16:40] alex · agent_builder → Tri-Route dispatch locked ROUTE C',
     position3D: [0.4, 0, 1.3],
     hotspot: [53, 63],
-    accentHex: '#F59E0B',
+    accentHex: '#34D399',
   },
   {
     index: '02 / 07',
@@ -74,7 +74,7 @@ export const LIVING_OFFICE_CHAPTERS: readonly LivingOfficeChapter[] = [
     logLine: '[10:16:42] liam · requirement_understanding → Locked typed I/O contracts',
     position3D: [-1.4, 0, -0.4],
     hotspot: [36, 41],
-    accentHex: '#F59E0B',
+    accentHex: '#38BDF8',
   },
   {
     index: '03 / 07',
@@ -89,7 +89,7 @@ export const LIVING_OFFICE_CHAPTERS: readonly LivingOfficeChapter[] = [
     logLine: '[10:16:44] clara · code_generator → Dual-critic review passed (9.6/10)',
     position3D: [6.4, 0, -0.4],
     hotspot: [86, 44],
-    accentHex: '#8B5CF6',
+    accentHex: '#6EE7B7',
   },
   {
     index: '04 / 07',
@@ -104,7 +104,7 @@ export const LIVING_OFFICE_CHAPTERS: readonly LivingOfficeChapter[] = [
     logLine: '[10:16:46] leo · office_runner → Seeded persistent SQLite + vector recall',
     position3D: [3.2, 0, -4.6],
     hotspot: [66, 24],
-    accentHex: '#06B6D4',
+    accentHex: '#2DD4BF',
   },
   {
     index: '05 / 07',
@@ -134,7 +134,7 @@ export const LIVING_OFFICE_CHAPTERS: readonly LivingOfficeChapter[] = [
     logLine: '[10:16:50] alex · agent_builder → Compiled @specialist cards & tool calls',
     position3D: [4.2, 0, 4.6],
     hotspot: [77, 76],
-    accentHex: '#3B82F6',
+    accentHex: '#38BDF8',
   },
   {
     index: '07 / 07',
@@ -149,7 +149,7 @@ export const LIVING_OFFICE_CHAPTERS: readonly LivingOfficeChapter[] = [
     logLine: '[10:16:52] clara · code_generator → Build verified · Ready to deploy',
     position3D: [-5.6, 0, -2.4],
     hotspot: [17, 23],
-    accentHex: '#10B981',
+    accentHex: '#34D399',
   },
 ] as const
 

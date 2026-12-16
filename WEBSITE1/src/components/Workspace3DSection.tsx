@@ -7,12 +7,27 @@ import { OFFICE_STATIONS, WORKSPACE_3D_BREAKDOWN } from '../data/landingData'
 type OfficeViewMode = 'daylight' | 'obsidian' | 'topology'
 
 type Workspace3DSectionProps = {
+  theme: 'light' | 'dark'
   onOpenBlueprintModal: () => void
 }
 
-export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionProps) {
-  const [mode, setMode] = useState<OfficeViewMode>('obsidian')
+export function Workspace3DSection({ theme, onOpenBlueprintModal }: Workspace3DSectionProps) {
+  const [modeSelection, setModeSelection] = useState<{
+    themeAtPick: 'light' | 'dark'
+    mode: OfficeViewMode
+  } | null>(null)
   const [activeBreakdownIdx, setActiveBreakdownIdx] = useState(0)
+
+  const mode: OfficeViewMode =
+    modeSelection && (modeSelection.mode === 'topology' || modeSelection.themeAtPick === theme)
+      ? modeSelection.mode
+      : theme === 'light'
+        ? 'daylight'
+        : 'obsidian'
+
+  const selectMode = (next: OfficeViewMode) => {
+    setModeSelection({ themeAtPick: theme, mode: next })
+  }
 
   const activeGroup = WORKSPACE_3D_BREAKDOWN[activeBreakdownIdx] ?? WORKSPACE_3D_BREAKDOWN[0]
 
@@ -25,7 +40,7 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
         {/* Section Header */}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[var(--tectonic-highlight-border)] bg-[var(--tectonic-highlight-tint)] px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--tectonic-primary)]">
               <Layers className="h-3.5 w-3.5" />
               3D WORKSPACE OBSERVABILITY
             </span>
@@ -38,15 +53,15 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
           <div
             role="group"
             aria-label="3D Office Visualization Modes"
-            className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] p-1.5"
+            className="flex flex-wrap items-center gap-1.5 rounded-2xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] p-1.5 backdrop-blur-[16px]"
           >
             <button
               type="button"
-              onClick={() => setMode('daylight')}
+              onClick={() => selectMode('daylight')}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold transition-all ${
                 mode === 'daylight'
-                  ? 'bg-amber-400 text-[#060913] shadow-sm'
-                  : 'text-[var(--tectonic-text-muted)] hover:text-[var(--tectonic-text)]'
+                  ? 'tectonic-btn-gradient'
+                  : 'text-[var(--tectonic-text-secondary)] hover:text-[var(--tectonic-text)]'
               }`}
             >
               <Sun className="h-3.5 w-3.5" />
@@ -55,11 +70,11 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
 
             <button
               type="button"
-              onClick={() => setMode('obsidian')}
+              onClick={() => selectMode('obsidian')}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold transition-all ${
                 mode === 'obsidian'
-                  ? 'bg-gradient-to-r from-[#6366F1] to-[#06B6D4] text-white shadow-sm'
-                  : 'text-[var(--tectonic-text-muted)] hover:text-[var(--tectonic-text)]'
+                  ? 'tectonic-btn-gradient'
+                  : 'text-[var(--tectonic-text-secondary)] hover:text-[var(--tectonic-text)]'
               }`}
             >
               <Moon className="h-3.5 w-3.5" />
@@ -68,11 +83,11 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
 
             <button
               type="button"
-              onClick={() => setMode('topology')}
+              onClick={() => selectMode('topology')}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 font-mono text-[11px] font-semibold transition-all ${
                 mode === 'topology'
-                  ? 'bg-cyan-500 text-[#060913] shadow-sm'
-                  : 'text-[var(--tectonic-text-muted)] hover:text-[var(--tectonic-text)]'
+                  ? 'tectonic-btn-gradient'
+                  : 'text-[var(--tectonic-text-secondary)] hover:text-[var(--tectonic-text)]'
               }`}
             >
               <Network className="h-3.5 w-3.5" />
@@ -84,25 +99,26 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
         {/* Interactive Container */}
         <div className="tectonic-glass-card mt-10 grid items-stretch gap-6 rounded-3xl p-4 sm:p-6 lg:grid-cols-12">
           {/* Left: Interactive 3D Isometric Office Visualization */}
-          <div className="relative flex min-h-[360px] flex-col overflow-hidden rounded-2xl border border-[var(--tectonic-border-strong)] bg-[#060913] sm:min-h-[440px] lg:col-span-7">
+          <div className="relative flex min-h-[360px] flex-col overflow-hidden rounded-2xl border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-diagram-bg)] sm:min-h-[440px] lg:col-span-7">
             {mode === 'topology' ? (
               <div className="tectonic-grid-bg relative flex h-full flex-1 flex-col justify-between p-6">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-cyan-400">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--tectonic-primary)]">
                     COORDINATOR TOPOLOGY GRAPH
                   </span>
-                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] text-emerald-300">
+                  <span className="rounded-full border border-[var(--tectonic-status-pass-border)] bg-[var(--tectonic-status-pass-bg)] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--tectonic-status-pass)]">
                     ADK Edges Verified
                   </span>
                 </div>
 
-                {/* SVG Interactive Topology Overlay */}
                 <svg viewBox="0 0 640 360" className="my-auto h-full max-h-[340px] w-full">
                   <polygon
                     points="320,26 596,180 320,334 44,180"
-                    fill="#0F1629"
-                    fillOpacity="0.9"
-                    stroke="rgba(99, 102, 241, 0.4)"
+                    style={{
+                      fill: 'var(--tectonic-surface-solid)',
+                      stroke: 'var(--tectonic-highlight-border)',
+                    }}
+                    fillOpacity="0.92"
                     strokeWidth="1.5"
                   />
                   {OFFICE_STATIONS.slice(1).map((station) => {
@@ -116,7 +132,11 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
                           y1="215"
                           x2={sx}
                           y2={sy}
-                          stroke={highlighted ? '#06B6D4' : '#475569'}
+                          style={{
+                            stroke: highlighted
+                              ? 'var(--tectonic-bridge-active)'
+                              : 'var(--tectonic-bridge-idle)',
+                          }}
                           strokeWidth={highlighted ? 2.5 : 1.3}
                           strokeDasharray="6 4"
                           className={highlighted ? 'animate-dash-flow' : ''}
@@ -125,15 +145,17 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
                           cx={sx}
                           cy={sy}
                           r={highlighted ? 11 : 7}
-                          fill={highlighted ? station.accent : '#131B31'}
-                          stroke={station.accent}
+                          style={{
+                            fill: highlighted ? station.accent : 'var(--tectonic-diagram-node)',
+                            stroke: station.accent,
+                          }}
                           strokeWidth="2"
                         />
                         <text
                           x={sx}
                           y={sy - 16}
                           textAnchor="middle"
-                          fill="#E2E8F0"
+                          style={{ fill: 'var(--tectonic-text)' }}
                           fontSize="10"
                           fontFamily="monospace"
                           fontWeight="600"
@@ -143,13 +165,18 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
                       </g>
                     )
                   })}
-                  {/* Central Coordinator Node */}
-                  <circle cx="329" cy="215" r="15" fill="#6366F1" stroke="#06B6D4" strokeWidth="3" />
+                  <circle
+                    cx="329"
+                    cy="215"
+                    r="15"
+                    style={{ fill: 'var(--tectonic-primary)', stroke: 'var(--tectonic-secondary)' }}
+                    strokeWidth="3"
+                  />
                   <text
                     x="329"
                     y="246"
                     textAnchor="middle"
-                    fill="#FFFFFF"
+                    style={{ fill: 'var(--tectonic-text)' }}
                     fontSize="11"
                     fontFamily="monospace"
                     fontWeight="700"
@@ -158,9 +185,11 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
                   </text>
                 </svg>
 
-                <div className="flex items-center justify-between font-mono text-[10.5px] text-slate-400">
+                <div className="flex items-center justify-between font-mono text-[10.5px] text-[var(--tectonic-text-muted)]">
                   <span>Click breakdown cards on the right to highlight active wings</span>
-                  <span className="text-cyan-300">8 Nodes Synchronized</span>
+                  <span className="font-semibold text-[var(--tectonic-secondary-node)]">
+                    8 Nodes Synchronized
+                  </span>
                 </div>
               </div>
             ) : (
@@ -179,7 +208,17 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
                   className="h-full w-full object-cover object-center transition-all duration-500"
                 />
 
-                {/* Glowing Bridges & Highlighted Station Pins */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      mode === 'daylight'
+                        ? 'radial-gradient(circle at 50% 50%, transparent 56%, rgba(15, 23, 42, 0.14) 100%)'
+                        : 'radial-gradient(circle at 50% 50%, transparent 48%, rgba(10, 13, 16, 0.45) 100%)',
+                  }}
+                />
+
                 <svg
                   viewBox="0 0 100 100"
                   preserveAspectRatio="none"
@@ -194,9 +233,13 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
                         y1="62"
                         x2={st.x}
                         y2={st.y}
-                        stroke={isHighlighted ? '#06B6D4' : '#6366F1'}
-                        strokeOpacity={isHighlighted ? 0.95 : 0.3}
-                        strokeWidth={isHighlighted ? 0.7 : 0.35}
+                        style={{
+                          stroke: isHighlighted
+                            ? 'var(--tectonic-bridge-active)'
+                            : 'var(--tectonic-bridge)',
+                        }}
+                        strokeOpacity={isHighlighted ? 0.95 : 0.32}
+                        strokeWidth={isHighlighted ? 0.72 : 0.36}
                         strokeDasharray="1.8 1.4"
                         className={isHighlighted ? 'animate-dash-flow' : ''}
                       />
@@ -212,8 +255,8 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
                       style={{ left: `${station.x}%`, top: `${station.y}%` }}
                       className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 rounded-full border px-2.5 py-0.5 font-mono text-[9.5px] font-bold whitespace-nowrap backdrop-blur-md transition-all ${
                         isHighlighted
-                          ? 'animate-tectonic-beacon z-20 border-cyan-400 bg-[#060913]/95 text-white shadow-lg'
-                          : 'z-10 border-white/15 bg-[#060913]/65 text-slate-300 opacity-75'
+                          ? 'animate-tectonic-beacon z-20 border-[var(--tectonic-primary)] bg-[var(--tectonic-terminal-bg)] text-[#F8FAFC] shadow-lg'
+                          : 'z-10 border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] text-[var(--tectonic-text)] opacity-85'
                       }`}
                     >
                       <span
@@ -225,11 +268,13 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
                   )
                 })}
 
-                <div className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#060913]/90 px-3 py-1.5 font-mono text-[10.5px] text-slate-200 backdrop-blur-md">
-                  <Cpu className="h-3.5 w-3.5 text-cyan-400" />
+                <div className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-2 rounded-full border border-[var(--tectonic-terminal-border)] bg-[var(--tectonic-terminal-bg)]/92 px-3 py-1.5 font-mono text-[10.5px] text-[#CBD5E1] backdrop-blur-md">
+                  <Cpu className="h-3.5 w-3.5 text-[var(--tectonic-terminal-mint)]" />
                   <span>
                     {mode === 'daylight' ? 'Bright Daylight Mode' : 'Obsidian Dark Mode'} ·{' '}
-                    <strong className="text-cyan-300">{activeGroup.title}</strong>
+                    <strong className="text-[var(--tectonic-terminal-code)]">
+                      {activeGroup.title}
+                    </strong>
                   </span>
                 </div>
               </>
@@ -248,16 +293,16 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
                     onClick={() => setActiveBreakdownIdx(idx)}
                     className={`w-full rounded-2xl border p-4.5 text-left transition-all ${
                       active
-                        ? 'border-cyan-400/60 bg-gradient-to-r from-indigo-500/15 to-cyan-500/10 shadow-md'
-                        : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] hover:border-indigo-400/40'
+                        ? 'tectonic-highlighted-card'
+                        : 'border-[var(--tectonic-border)] bg-[var(--tectonic-surface-elevated)] hover:border-[var(--tectonic-highlight-border)]'
                     }`}
                   >
                     <div className="flex items-start gap-3.5">
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-bold ${
                           active
-                            ? 'bg-gradient-to-br from-[#6366F1] to-[#06B6D4] text-white'
-                            : 'border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface)] text-[var(--tectonic-text-muted)]'
+                            ? 'tectonic-btn-gradient'
+                            : 'border border-[var(--tectonic-border-strong)] bg-[var(--tectonic-surface-solid)] text-[var(--tectonic-text-muted)]'
                         }`}
                       >
                         {item.step}
@@ -266,7 +311,7 @@ export function Workspace3DSection({ onOpenBlueprintModal }: Workspace3DSectionP
                         <h3 className="font-sans text-base font-bold text-[var(--tectonic-text)]">
                           {item.step}. {item.title}
                         </h3>
-                        <p className="mt-1.5 text-xs leading-relaxed text-[var(--tectonic-text-muted)]">
+                        <p className="mt-1.5 text-xs leading-relaxed text-[var(--tectonic-text-secondary)]">
                           {item.detail}
                         </p>
                       </div>
