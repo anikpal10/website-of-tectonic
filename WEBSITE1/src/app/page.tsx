@@ -59,8 +59,7 @@ export default function TectonicLandingPage() {
 
   const jumpToStudioTab = (tab: StudioTabId) => {
     setActiveStudioTab(tab)
-    const el = document.getElementById('platform')
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    window.dispatchEvent(new CustomEvent('tectonic:scroll-studio-tab', { detail: tab }))
   }
 
   return (

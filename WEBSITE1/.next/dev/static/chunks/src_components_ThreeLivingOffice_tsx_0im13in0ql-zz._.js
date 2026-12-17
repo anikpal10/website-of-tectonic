@@ -10,7 +10,6 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$react$2d$three$2d$fiber$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__ = __turbopack_context__.i("[project]/node_modules/@react-three/fiber/dist/react-three-fiber.esm.js [app-client] (ecmascript) <locals>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__F__as__useFrame$3e$__ = __turbopack_context__.i("[project]/node_modules/@react-three/fiber/dist/events-e51d7528.esm.js [app-client] (ecmascript) <export F as useFrame>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__D__as__useThree$3e$__ = __turbopack_context__.i("[project]/node_modules/@react-three/fiber/dist/events-e51d7528.esm.js [app-client] (ecmascript) <export D as useThree>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$web$2f$Html$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@react-three/drei/web/Html.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$core$2f$OrbitControls$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/@react-three/drei/core/OrbitControls.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$three$2f$build$2f$three$2e$core$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/three/build/three.core.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$data$2f$tectonicData$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/data/tectonicData.ts [app-client] (ecmascript)");
@@ -359,7 +358,7 @@ function SkyBridge({ from, to, active }) {
 }
 _s2(SkyBridge, "AQZWN3XtCuWg2alTs5wZN6gZo7g=");
 _c2 = SkyBridge;
-function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
+function CentralOpenOffice({ activeIdx, onSelectStation }) {
     _s3();
     const isRouterActive = activeIdx === 0;
     const isReqActive = activeIdx === 1;
@@ -394,7 +393,7 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 211,
+                        lineNumber: 209,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
@@ -402,13 +401,13 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                         roughness: 0.65
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 212,
+                        lineNumber: 210,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 210,
+                lineNumber: 208,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -428,20 +427,20 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 217,
+                        lineNumber: 215,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                         color: "#CBD5E1"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 218,
+                        lineNumber: 216,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 216,
+                lineNumber: 214,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -461,20 +460,20 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 221,
+                        lineNumber: 219,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                         color: "#CBD5E1"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 222,
+                        lineNumber: 220,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 220,
+                lineNumber: 218,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -492,20 +491,20 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 226,
+                        lineNumber: 224,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                         color: "#151B20"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 227,
+                        lineNumber: 225,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 225,
+                lineNumber: 223,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -523,20 +522,20 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 231,
+                        lineNumber: 229,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                         color: "#151B20"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 232,
+                        lineNumber: 230,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 230,
+                lineNumber: 228,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -554,7 +553,7 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 237,
+                        lineNumber: 235,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshPhysicalMaterial", {
@@ -563,13 +562,13 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                         opacity: 0.22
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 238,
+                        lineNumber: 236,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 236,
+                lineNumber: 234,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -588,20 +587,20 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 241,
+                        lineNumber: 239,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                         color: "#64748B"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 242,
+                        lineNumber: 240,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 240,
+                lineNumber: 238,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -620,20 +619,20 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 247,
+                        lineNumber: 245,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                         color: "#1B2229"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 248,
+                        lineNumber: 246,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 246,
+                lineNumber: 244,
                 columnNumber: 7
             }, this),
             [
@@ -666,20 +665,20 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                             ]
                         }, void 0, false, {
                             fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                            lineNumber: 256,
+                            lineNumber: 254,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                             color: "#10B981"
                         }, void 0, false, {
                             fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                            lineNumber: 257,
+                            lineNumber: 255,
                             columnNumber: 11
                         }, this)
                     ]
                 }, idx, true, {
                     fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                    lineNumber: 255,
+                    lineNumber: 253,
                     columnNumber: 9
                 }, this)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("group", {
@@ -709,20 +708,20 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                                 ]
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 270,
+                                lineNumber: 268,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                                 color: "#C8A986"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 271,
+                                lineNumber: 269,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 269,
+                        lineNumber: 267,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -740,7 +739,7 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                                 ]
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 274,
+                                lineNumber: 272,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
@@ -750,13 +749,13 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                                 emissiveIntensity: isRouterActive ? 1.0 : 0.22
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 275,
+                                lineNumber: 273,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 273,
+                        lineNumber: 271,
                         columnNumber: 9
                     }, this),
                     isRouterActive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ActiveBlinkBeacon, {
@@ -766,45 +765,13 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                         height: 1.2
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 283,
-                        columnNumber: 11
-                    }, this) : null,
-                    labelsMode === 'all' || isRouterActive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$web$2f$Html$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Html"], {
-                        position: [
-                            0,
-                            1.05,
-                            0
-                        ],
-                        center: true,
-                        style: {
-                            pointerEvents: 'none'
-                        },
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: `whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold shadow-md transition-all ${isRouterActive ? 'animate-tectonic-beacon border-[#34D399] bg-[#151B20] text-[#F1F5F9]' : 'border-[#E2E8F0] bg-white/95 text-[#0F172A]'}`,
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: `mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#34D399] ${isRouterActive ? 'animate-ping' : ''}`
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                    lineNumber: 294,
-                                    columnNumber: 15
-                                }, this),
-                                "Alex · Smart Router"
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                            lineNumber: 287,
-                            columnNumber: 13
-                        }, this)
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 286,
+                        lineNumber: 281,
                         columnNumber: 11
                     }, this) : null
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 262,
+                lineNumber: 260,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("group", {
@@ -834,20 +801,20 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                                 ]
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 314,
+                                lineNumber: 294,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                                 color: "#C8A986"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 315,
+                                lineNumber: 295,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 313,
+                        lineNumber: 293,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -865,7 +832,7 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                                 ]
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 318,
+                                lineNumber: 298,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
@@ -875,13 +842,13 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                                 emissiveIntensity: isReqActive ? 1.0 : 0.2
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 319,
+                                lineNumber: 299,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 317,
+                        lineNumber: 297,
                         columnNumber: 9
                     }, this),
                     isReqActive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ActiveBlinkBeacon, {
@@ -891,51 +858,19 @@ function CentralOpenOffice({ activeIdx, labelsMode, onSelectStation }) {
                         height: 1.2
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 327,
-                        columnNumber: 11
-                    }, this) : null,
-                    labelsMode === 'all' || isReqActive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$web$2f$Html$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Html"], {
-                        position: [
-                            0,
-                            1.05,
-                            0
-                        ],
-                        center: true,
-                        style: {
-                            pointerEvents: 'none'
-                        },
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: `whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold shadow-md transition-all ${isReqActive ? 'animate-tectonic-beacon border-[#38BDF8] bg-[#151B20] text-[#F1F5F9]' : 'border-[#E2E8F0] bg-white/95 text-[#0F172A]'}`,
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: `mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#38BDF8] ${isReqActive ? 'animate-ping' : ''}`
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                    lineNumber: 338,
-                                    columnNumber: 15
-                                }, this),
-                                "Requirements"
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                            lineNumber: 331,
-                            columnNumber: 13
-                        }, this)
-                    }, void 0, false, {
-                        fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 330,
+                        lineNumber: 307,
                         columnNumber: 11
                     }, this) : null
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 306,
+                lineNumber: 286,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-        lineNumber: 208,
+        lineNumber: 206,
         columnNumber: 5
     }, this);
 }
@@ -945,7 +880,7 @@ _s3(CentralOpenOffice, "UEuLthXVjJM7clfkWvLHLDkT+7s=", false, function() {
     ];
 });
 _c3 = CentralOpenOffice;
-function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, labelsMode, variant, onSelect }) {
+function ExternalWing({ position, accentHex, isActive, hasErrorPulse, variant, onSelect }) {
     _s4();
     const effColor = isActive && hasErrorPulse ? '#F87171' : accentHex;
     const cylRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
@@ -994,7 +929,7 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 400,
+                        lineNumber: 358,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
@@ -1002,13 +937,13 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                         roughness: 0.4
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 401,
+                        lineNumber: 359,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 399,
+                lineNumber: 357,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -1026,7 +961,7 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 404,
+                        lineNumber: 362,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
@@ -1036,13 +971,13 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                         emissiveIntensity: isActive ? 0.9 : 0
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 405,
+                        lineNumber: 363,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 403,
+                lineNumber: 361,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -1061,20 +996,20 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 415,
+                        lineNumber: 373,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                         color: "#151B20"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 416,
+                        lineNumber: 374,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 414,
+                lineNumber: 372,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -1092,7 +1027,7 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 419,
+                        lineNumber: 377,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
@@ -1102,13 +1037,13 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                         emissiveIntensity: isActive ? 1.1 : 0.22
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 420,
+                        lineNumber: 378,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 418,
+                lineNumber: 376,
                 columnNumber: 7
             }, this),
             variant === 'content' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -1126,20 +1061,20 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                         ]
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 431,
+                        lineNumber: 389,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                         color: "#10B981"
                     }, void 0, false, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 432,
+                        lineNumber: 390,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 430,
+                lineNumber: 388,
                 columnNumber: 9
             }, this) : null,
             variant === 'memory' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("group", {
@@ -1161,7 +1096,7 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                                 ]
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 439,
+                                lineNumber: 397,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshPhysicalMaterial", {
@@ -1172,13 +1107,13 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                                 opacity: 0.58
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 440,
+                                lineNumber: 398,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 438,
+                        lineNumber: 396,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -1197,20 +1132,20 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                                 ]
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 449,
+                                lineNumber: 407,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                                 color: "#334155"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 450,
+                                lineNumber: 408,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 448,
+                        lineNumber: 406,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -1229,26 +1164,26 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                                 ]
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 453,
+                                lineNumber: 411,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                                 color: "#334155"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 454,
+                                lineNumber: 412,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 452,
+                        lineNumber: 410,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 437,
+                lineNumber: 395,
                 columnNumber: 9
             }, this) : null,
             variant === 'tools' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("group", {
@@ -1268,7 +1203,7 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                                 ]
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 462,
+                                lineNumber: 420,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
@@ -1277,13 +1212,13 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                                 emissiveIntensity: isActive ? 1.0 : 0.5
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 463,
+                                lineNumber: 421,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 461,
+                        lineNumber: 419,
                         columnNumber: 11
                     }, this),
                     [
@@ -1307,26 +1242,26 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                                     ]
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                    lineNumber: 471,
+                                    lineNumber: 429,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                                     color: "#334155"
                                 }, void 0, false, {
                                     fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                    lineNumber: 472,
+                                    lineNumber: 430,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, idx, true, {
                             fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                            lineNumber: 470,
+                            lineNumber: 428,
                             columnNumber: 13
                         }, this))
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 460,
+                lineNumber: 418,
                 columnNumber: 9
             }, this) : null,
             variant === 'guardrails' || variant === 'process' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("group", {
@@ -1347,20 +1282,20 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                                 ]
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 481,
+                                lineNumber: 439,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                                 color: "#1B2229"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 482,
+                                lineNumber: 440,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 480,
+                        lineNumber: 438,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("mesh", {
@@ -1379,26 +1314,26 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                                 ]
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 485,
+                                lineNumber: 443,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("meshStandardMaterial", {
                                 color: "#1B2229"
                             }, void 0, false, {
                                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                                lineNumber: 486,
+                                lineNumber: 444,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                        lineNumber: 484,
+                        lineNumber: 442,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 479,
+                lineNumber: 437,
                 columnNumber: 9
             }, this) : null,
             isActive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ActiveBlinkBeacon, {
@@ -1408,49 +1343,13 @@ function ExternalWing({ position, label, accentHex, isActive, hasErrorPulse, lab
                 height: 1.82
             }, void 0, false, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 492,
-                columnNumber: 9
-            }, this) : null,
-            labelsMode === 'all' || isActive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$drei$2f$web$2f$Html$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Html"], {
-                position: [
-                    0,
-                    2.05,
-                    0
-                ],
-                center: true,
-                distanceFactor: 12,
-                style: {
-                    pointerEvents: 'none'
-                },
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: `whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold shadow-md transition-all ${isActive ? 'animate-tectonic-beacon border-[#34D399] bg-[#151B20] text-[#F1F5F9]' : 'border-[#E2E8F0] bg-white/95 text-[#0F172A]'}`,
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: `mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle ${isActive ? 'animate-ping' : ''}`,
-                            style: {
-                                backgroundColor: effColor
-                            }
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                            lineNumber: 504,
-                            columnNumber: 13
-                        }, this),
-                        label
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                    lineNumber: 497,
-                    columnNumber: 11
-                }, this)
-            }, void 0, false, {
-                fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 496,
+                lineNumber: 450,
                 columnNumber: 9
             }, this) : null
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-        lineNumber: 391,
+        lineNumber: 349,
         columnNumber: 5
     }, this);
 }
@@ -1460,7 +1359,7 @@ _s4(ExternalWing, "zVgWpxMhqdzLldhfZ9ybmQJNtBE=", false, function() {
     ];
 });
 _c4 = ExternalWing;
-function OfficeSceneContent({ activeIdx, scrollProgressRef, orbit360, labelsMode, hasErrorPulse, darkMode = false, onSelectStation }) {
+function OfficeSceneContent({ activeIdx, scrollProgressRef, orbit360, hasErrorPulse, darkMode = false, onSelectStation }) {
     _s5();
     const controlsRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
     const { camera } = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$events$2d$e51d7528$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__D__as__useThree$3e$__["useThree"])();
@@ -1566,14 +1465,14 @@ function OfficeSceneContent({ activeIdx, scrollProgressRef, orbit360, labelsMode
                 ]
             }, void 0, false, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 588,
+                lineNumber: 525,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ambientLight", {
                 intensity: darkMode ? 0.95 : 1.25
             }, void 0, false, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 589,
+                lineNumber: 526,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("directionalLight", {
@@ -1591,7 +1490,7 @@ function OfficeSceneContent({ activeIdx, scrollProgressRef, orbit360, labelsMode
                 ]
             }, void 0, false, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 590,
+                lineNumber: 527,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("directionalLight", {
@@ -1604,7 +1503,7 @@ function OfficeSceneContent({ activeIdx, scrollProgressRef, orbit360, labelsMode
                 color: darkMode ? '#2DD4BF' : '#2563EB'
             }, void 0, false, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 597,
+                lineNumber: 534,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("gridHelper", {
@@ -1621,16 +1520,15 @@ function OfficeSceneContent({ activeIdx, scrollProgressRef, orbit360, labelsMode
                 ]
             }, void 0, false, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 603,
+                lineNumber: 540,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CentralOpenOffice, {
                 activeIdx: activeIdx,
-                labelsMode: labelsMode,
                 onSelectStation: onSelectStation
             }, void 0, false, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 608,
+                lineNumber: 545,
                 columnNumber: 7
             }, this),
             wings.map((w)=>{
@@ -1644,21 +1542,19 @@ function OfficeSceneContent({ activeIdx, scrollProgressRef, orbit360, labelsMode
                             active: isCurrent
                         }, void 0, false, {
                             fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                            lineNumber: 619,
+                            lineNumber: 555,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ExternalWing, {
                             position: ch.position3D,
-                            label: ch.shortLabel.replace('● ', ''),
                             accentHex: ch.accentHex,
                             isActive: isCurrent,
                             hasErrorPulse: hasErrorPulse,
-                            labelsMode: labelsMode,
                             variant: w.variant,
                             onSelect: ()=>onSelectStation(w.idx)
                         }, void 0, false, {
                             fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                            lineNumber: 620,
+                            lineNumber: 556,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CourierPacket, {
@@ -1673,13 +1569,13 @@ function OfficeSceneContent({ activeIdx, scrollProgressRef, orbit360, labelsMode
                             offset: w.idx * 0.12
                         }, void 0, false, {
                             fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                            lineNumber: 630,
+                            lineNumber: 564,
                             columnNumber: 13
                         }, this)
                     ]
                 }, ch.id, true, {
                     fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                    lineNumber: 618,
+                    lineNumber: 554,
                     columnNumber: 11
                 }, this);
             }),
@@ -1696,13 +1592,13 @@ function OfficeSceneContent({ activeIdx, scrollProgressRef, orbit360, labelsMode
                 }
             }, void 0, false, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 641,
+                lineNumber: 575,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-        lineNumber: 587,
+        lineNumber: 524,
         columnNumber: 5
     }, this);
 }
@@ -1713,11 +1609,12 @@ _s5(OfficeSceneContent, "YNOmpGT/DoZYSvhPa6tQXHF6wqY=", false, function() {
     ];
 });
 _c5 = OfficeSceneContent;
-function ThreeLivingOffice({ activeIdx, scrollProgressRef, orbit360, labelsMode, hasErrorPulse, darkMode = false, onSelectStation, fallback2D }) {
+function ThreeLivingOffice({ activeIdx, scrollProgressRef, orbit360, labelsMode: _labelsMode, hasErrorPulse, darkMode = false, onSelectStation, fallback2D }) {
+    void _labelsMode;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CanvasErrorBoundary, {
         fallback: fallback2D,
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$react$2d$three$2f$fiber$2f$dist$2f$react$2d$three$2d$fiber$2e$esm$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["Canvas"], {
-            shadows: true,
+            shadows: "percentage",
             dpr: [
                 1,
                 1.75
@@ -1735,23 +1632,22 @@ function ThreeLivingOffice({ activeIdx, scrollProgressRef, orbit360, labelsMode,
                 activeIdx: activeIdx,
                 scrollProgressRef: scrollProgressRef,
                 orbit360: orbit360,
-                labelsMode: labelsMode,
                 hasErrorPulse: hasErrorPulse,
                 darkMode: darkMode,
                 onSelectStation: onSelectStation
             }, void 0, false, {
                 fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-                lineNumber: 675,
+                lineNumber: 610,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-            lineNumber: 669,
+            lineNumber: 604,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/ThreeLivingOffice.tsx",
-        lineNumber: 668,
+        lineNumber: 603,
         columnNumber: 5
     }, this);
 }

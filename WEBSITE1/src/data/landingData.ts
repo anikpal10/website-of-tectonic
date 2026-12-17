@@ -16,7 +16,7 @@ export const HERO_HIGHLIGHT_CARDS = [
   {
     id: 'zero-coding',
     title: 'Zero Coding',
-    description: 'Built by chatting in plain English.',
+    description: 'Built by chatting in your own word.',
     badge: 'ARCHITECT AI',
   },
   {
@@ -223,13 +223,21 @@ support_coordinator = LlmAgent(
 
 export type AdkPresetId = 'marketing' | 'sql' | 'support'
 
+export type AdkNodeSpec = {
+  id: string
+  name: string
+  summary: string
+  tool: string
+}
+
 export type AdkPreset = {
   id: AdkPresetId
   label: string
   userInput: string
-  coordinator: string
-  subAgents: readonly { name: string; role: string; tool: string; status: string }[]
-  terminalLogs: readonly string[]
+  coordinatorNode: AdkNodeSpec
+  subAgents: readonly AdkNodeSpec[]
+  verifyChecks: readonly string[]
+  adkCode: string
 }
 
 export const ADK_BUILDER_PRESETS: readonly AdkPreset[] = [
@@ -237,58 +245,144 @@ export const ADK_BUILDER_PRESETS: readonly AdkPreset[] = [
     id: 'marketing',
     label: 'Marketing Fleet',
     userInput:
-      'Audit our Q4 Meta Ads spend against GA4 signups, pause ad sets under 1.8x ROAS, and draft 3 compliant hooks.',
-    coordinator: 'Campaign Coordinator (ADK)',
+      '"Build me a marketing analysis agent team that reviews Meta Ads, GA4 conversions, and alerts me on Slack."',
+    coordinatorNode: {
+      id: 'lead-architect',
+      name: 'Lead Architect',
+      summary: 'Orchestrates paid channel pulls, conversion math & alerts',
+      tool: 'adk.route_workflow',
+    },
     subAgents: [
-      { name: 'Meta Ads Scout', role: 'Spend & CPA Pull', tool: 'mcp.meta_ads.insights()', status: '200 OK' },
-      { name: 'GA4 Attribution', role: 'Funnel Conversion', tool: 'mcp.ga4.run_report()', status: 'VERIFIED' },
-      { name: 'Creative Critic', role: 'Policy & Brand Gate', tool: 'critic.score_copy()', status: '98 / 100' },
+      {
+        id: 'meta-ads',
+        name: 'Meta Ads Specialist',
+        summary: 'ROAS & CPA anomalies',
+        tool: 'meta_ads_insights',
+      },
+      {
+        id: 'ga4-analyst',
+        name: 'GA4 Data Analyst',
+        summary: 'Funnel attribution & UTM cohorts',
+        tool: 'ga4_run_report',
+      },
+      {
+        id: 'slack-alert',
+        name: 'Slack Alert Bot',
+        summary: 'Verified executive digest delivery',
+        tool: 'slack_post_brief',
+      },
     ],
-    terminalLogs: [
-      '[00:00.12] ROUTE_C locked -> Synthesizing google.adk.agents.LlmAgent tree',
-      '[00:00.41] mcp.meta_ads.insights() -> Fetched 14 active ad sets ($4.20 budget used)',
-      '[00:00.89] mcp.ga4.run_report() -> Matched 312 trial conversions across UTM cohorts',
-      '[00:01.24] critic.score_copy() -> 3 compliant ad hooks verified (Hallucination rate: 0%)',
-      '[00:01.40] EXPORT_READY -> Generated 11 verified Python ADK files',
+    verifyChecks: [
+      'Topology: Hierarchical Leader/Worker',
+      'Critic Score: 98/100 (Safety & Schema Approved)',
+      'FinOps Budget Cap: Set to $10/mo',
+      'Status: Live & Ready in Sandbox',
     ],
+    adkCode: `from google.adk.agents import LlmAgent
+from tectonic_guardrails import FinOpsCap
+
+marketing_lead = LlmAgent(
+    name="lead_architect",
+    model="gemini-4-argon",
+    sub_agents=[meta_ads_specialist, ga4_data_analyst, slack_alert_bot],
+    after_tool_callback=FinOpsCap(monthly_limit_usd=10.00).track,
+)`,
   },
   {
     id: 'sql',
     label: 'SQL Revenue Ops',
     userInput:
-      'Query Postgres subscription tables for net dollar retention by segment and alert Finance on anomalies >12%.',
-    coordinator: 'RevOps Coordinator (ADK)',
+      '"Query Postgres subscription tables for net dollar retention by segment and alert Finance on anomalies >12%."',
+    coordinatorNode: {
+      id: 'revops-lead',
+      name: 'RevOps Coordinator',
+      summary: 'AST-guarded SQL orchestration & anomaly variance routing',
+      tool: 'adk.dispatch_revops',
+    },
     subAgents: [
-      { name: 'ReadOnly SQL Agent', role: 'AST-Checked Query', tool: 'mcp.postgres.query()', status: 'READ ONLY' },
-      { name: 'Variance Analyst', role: 'Cohort Anomaly Math', tool: 'python.calc_ndr()', status: 'PASS' },
-      { name: 'FinOps Guard', role: 'PII & Spend Gate', tool: 'finops_quota_guard()', status: 'OK' },
+      {
+        id: 'sql-readonly',
+        name: 'ReadOnly SQL Agent',
+        summary: 'AST-checked SELECT-only Postgres queries',
+        tool: 'postgres_readonly',
+      },
+      {
+        id: 'variance-analyst',
+        name: 'Variance Analyst',
+        summary: 'Cohort NDR & MRR churn deltas',
+        tool: 'calc_ndr_variance',
+      },
+      {
+        id: 'finance-guard',
+        name: 'FinOps Guard',
+        summary: 'PII column masking & quota enforcement',
+        tool: 'finops_quota_guard',
+      },
     ],
-    terminalLogs: [
-      '[00:00.09] input_policy_check() -> ALLOW (SQL SELECT-only AST enforcement)',
-      '[00:00.38] mcp.postgres.query() -> Scanned 48,920 subscription rows in 64ms',
-      '[00:00.71] python.calc_ndr() -> Enterprise NDR 118.4% | Mid-Market dip -4.1%',
-      '[00:01.02] redact_pii_schema_validate() -> PASS (customer emails masked)',
-      '[00:01.18] DELIVERY -> Executive Revenue Brief published via Webhook',
+    verifyChecks: [
+      'Topology: ReadOnly SQL + Guardrail Gate',
+      'Critic Score: 99/100 (AST Select-Only Verified)',
+      'FinOps Budget Cap: Set to $10/mo',
+      'Status: Live & Ready in Sandbox',
     ],
+    adkCode: `from google.adk.agents import LlmAgent
+from tectonic_guardrails import ReadOnlySqlPolicy, FinOpsCap
+
+revops_lead = LlmAgent(
+    name="revops_coordinator",
+    model="gemini-4-argon",
+    sub_agents=[readonly_sql_agent, variance_analyst, finops_guard],
+    before_tool_callback=ReadOnlySqlPolicy().verify_ast,
+    after_tool_callback=FinOpsCap(monthly_limit_usd=10.00).track,
+)`,
   },
   {
     id: 'support',
     label: 'Support Escalation',
     userInput:
-      'Triage urgent customer tickets, mask order numbers and emails, cite SLA docs, and escalate billing bugs.',
-    coordinator: 'Escalation Lead (ADK)',
+      '"Triage urgent customer tickets, mask order numbers and emails, cite SLA docs, and escalate billing bugs."',
+    coordinatorNode: {
+      id: 'triage-lead',
+      name: 'Escalation Lead',
+      summary: 'Routes sanitized tickets to RAG SLA lookup & engineering',
+      tool: 'adk.triage_ticket',
+    },
     subAgents: [
-      { name: 'PII Privacy Shield', role: 'Zero-LLM Redaction', tool: 'redact_pii()', status: '[REDACTED]' },
-      { name: 'SOP RAG Retriever', role: 'Cited SLA Lookup', tool: 'rag.cite_source()', status: '3 SOURCES' },
-      { name: 'Jira Escalator', role: 'Structured Handoff', tool: 'mcp.rest.escalate()', status: 'DISPATCHED' },
+      {
+        id: 'pii-shield',
+        name: 'PII Privacy Shield',
+        summary: 'Zero-LLM [REDACTED_ORDER] & email masking',
+        tool: 'redact_pii_tokens',
+      },
+      {
+        id: 'sop-rag',
+        name: 'SOP RAG Retriever',
+        summary: 'Multi-hop cited Refund SLA v4.2 grounding',
+        tool: 'rag_cite_source',
+      },
+      {
+        id: 'jira-escalator',
+        name: 'Jira Escalator',
+        summary: 'Priority P1 engineering handoff',
+        tool: 'mcp_jira_escalate',
+      },
     ],
-    terminalLogs: [
-      '[00:00.05] redact_pii() -> Replaced order #ORD-99412 -> [REDACTED_ORDER]',
-      '[00:00.31] rag.cite_source() -> Retrieved Refund SLA v4.2 (confidence: 0.96)',
-      '[00:00.64] dual_critic_gate() -> Verified response matches official billing policy',
-      '[00:00.92] mcp.rest.escalate() -> Priority P1 bundle sent to Billing Engineering',
-      '[00:01.05] AUDIT_LOG -> SHA-256 immutable trace recorded ($0.004 run cost)',
+    verifyChecks: [
+      'Topology: 0-LLM PII Shield + Cited RAG',
+      'Critic Score: 98/100 (Zero PII Leak Verified)',
+      'FinOps Budget Cap: Set to $10/mo',
+      'Status: Live & Ready in Sandbox',
     ],
+    adkCode: `from google.adk.agents import LlmAgent
+from tectonic_guardrails import PiiShield, FinOpsCap
+
+escalation_lead = LlmAgent(
+    name="escalation_lead",
+    model="gemini-4-argon",
+    sub_agents=[pii_privacy_shield, sop_rag_retriever, jira_escalator],
+    before_model_callback=PiiShield(redact=["ORDER_ID", "EMAIL"]).run,
+    after_tool_callback=FinOpsCap(monthly_limit_usd=10.00).track,
+)`,
   },
 ] as const
 
@@ -333,7 +427,7 @@ export const WORKSPACE_3D_BREAKDOWN: readonly WorkspaceBreakdownItem[] = [
 export const WORKFLOW_STEPS = [
   {
     number: '01',
-    title: 'Describe in Plain English',
+    title: 'Describe your own word',
     badge: '+ Autopilot',
     description:
       'Type what your business needs in one sentence. Tectonic Architect decomposes intent, locks schemas, and assigns specialist ADK roles automatically.',
@@ -481,7 +575,7 @@ export const COMPARISON_TABLE_ROWS = [
   {
     capability: 'Getting Started',
     hardWay: 'Weeks wiring brittle prompt chains, boilerplate SDKs, and custom schemas by hand.',
-    tectonicWay: 'Describe your goal in plain English—verified Google ADK agent team compiled in minutes.',
+    tectonicWay: 'Describe your goal in your own word—verified Google ADK agent team compiled in minutes.',
   },
   {
     capability: 'Team Reuse',
@@ -619,7 +713,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Do I need coding experience to use Tectonic?',
     answer:
-      'No coding experience is required. You describe your workflow in plain English, and Tectonic Architect designs the agent hierarchy, wires MCP tools, configures privacy guardrails, and tests everything in a visual 3D Office. Developers can still inspect, edit, or export 100% clean Google ADK Python code anytime.',
+      'No coding experience is required. You describe your workflow in your own word, and Tectonic Architect designs the agent hierarchy, wires MCP tools, configures privacy guardrails, and tests everything in a visual 3D Office. Developers can still inspect, edit, or export 100% clean Google ADK Python code anytime.',
   },
   {
     question: 'How does Tectonic stop runaway costs?',

@@ -133,12 +133,8 @@ export function StudioModal({ theme, mode, onClose, onJumpToSandbox }: StudioMod
                   onSelectStation={setActiveStationIdx}
                   fallback2D={
                     <img
-                      src={
-                        isDark
-                          ? '/images/tectonic-office-clean-dark.webp'
-                          : '/images/tectonic-office-clean-light.webp'
-                      }
-                      alt="3D Office Fallback"
+                      src="/images/tectonic-office-3d.gif"
+                      alt="3D Office Live Animated Simulation Fallback"
                       className="h-full w-full object-cover"
                     />
                   }

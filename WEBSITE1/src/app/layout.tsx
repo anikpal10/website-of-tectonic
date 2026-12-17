@@ -27,14 +27,14 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://tectonic.ai'),
   title: 'Tectonic Agent Studio | Enterprise Multi-Agent AI Orchestration & 3D Workspace',
   description:
-    'Describe what your team needs in plain English. Tectonic designs verified Google ADK agent teams, visualizes every step in a live 3D Office, and connects via Website API Key or Client SDK.',
+    'Describe what your team needs in your own word. Tectonic designs verified Google ADK agent teams, visualizes every step in a live 3D Office, and connects via Website API Key or Client SDK.',
   icons: {
     icon: '/favicon/favicon.svg',
   },
   openGraph: {
     title: 'Tectonic Agent Studio | Enterprise Multi-Agent Orchestration',
     description:
-      'Design verified Google ADK multi-agent fleets in plain English, monitor them inside a live 3D Office, and deploy anywhere with Website API Keys or Client SDK.',
+      'Design verified Google ADK multi-agent fleets in your own word, monitor them inside a live 3D Office, and deploy anywhere with Website API Keys or Client SDK.',
     images: ['/images/tectonic-og-card.svg'],
   },
 }

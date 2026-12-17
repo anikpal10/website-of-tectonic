@@ -11,7 +11,7 @@ export function ComparisonTableSection() {
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-10">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--tectonic-primary)]">
+          <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--tectonic-mint)]">
             SIDE-BY-SIDE BENCHMARK
           </span>
           <h2 className="mt-3 font-sans text-3xl font-extrabold tracking-tight text-[var(--tectonic-text)] sm:text-4xl lg:text-[2.65rem]">
@@ -27,16 +27,10 @@ export function ComparisonTableSection() {
                   <th className="w-[22%] px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider text-[var(--tectonic-text-muted)]">
                     Capability
                   </th>
-                  <th
-                    className="w-[39%] px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider"
-                    style={{ color: 'var(--tectonic-status-fail)' }}
-                  >
+                  <th className="w-[39%] px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider text-[#F87171]">
                     The Hard Way
                   </th>
-                  <th
-                    className="w-[39%] px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider"
-                    style={{ color: 'var(--tectonic-status-pass)' }}
-                  >
+                  <th className="w-[39%] px-6 py-4 font-mono text-xs font-bold uppercase tracking-wider text-[var(--tectonic-mint)]">
                     The Tectonic Way
                   </th>
                 </tr>
@@ -53,13 +47,7 @@ export function ComparisonTableSection() {
 
                     <td className="px-6 py-4.5">
                       <div className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--tectonic-text-secondary)] sm:text-[13px]">
-                        <span
-                          className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                          style={{
-                            backgroundColor: 'var(--tectonic-status-fail-bg)',
-                            color: 'var(--tectonic-status-fail)',
-                          }}
-                        >
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F87171]/15 text-[#F87171]">
                           <X className="h-3.5 w-3.5" />
                         </span>
                         <span>{row.hardWay}</span>
@@ -68,13 +56,7 @@ export function ComparisonTableSection() {
 
                     <td className="px-6 py-4.5">
                       <div className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--tectonic-text)] sm:text-[13px]">
-                        <span
-                          className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
-                          style={{
-                            backgroundColor: 'var(--tectonic-status-pass-bg)',
-                            color: 'var(--tectonic-status-pass)',
-                          }}
-                        >
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#34D399]/18 text-[#34D399]">
                           <Check className="h-3.5 w-3.5" />
                         </span>
                         <span>{row.tectonicWay}</span>

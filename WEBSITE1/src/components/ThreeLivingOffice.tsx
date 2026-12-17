@@ -2,7 +2,7 @@
 
 import { Component, type ReactNode, useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Html, OrbitControls } from '@react-three/drei'
+import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
 import { LIVING_OFFICE_CHAPTERS } from '../data/tectonicData'
@@ -181,11 +181,9 @@ function SkyBridge({
 
 function CentralOpenOffice({
   activeIdx,
-  labelsMode,
   onSelectStation,
 }: {
   activeIdx: number
-  labelsMode: 'active' | 'all'
   onSelectStation: (idx: number) => void
 }) {
   const isRouterActive = activeIdx === 0
@@ -282,24 +280,6 @@ function CentralOpenOffice({
         {isRouterActive ? (
           <ActiveBlinkBeacon color="#34D399" innerRadius={0.6} outerRadius={0.82} height={1.2} />
         ) : null}
-        {labelsMode === 'all' || isRouterActive ? (
-          <Html position={[0, 1.05, 0]} center style={{ pointerEvents: 'none' }}>
-            <div
-              className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold shadow-md transition-all ${
-                isRouterActive
-                  ? 'animate-tectonic-beacon border-[#34D399] bg-[#151B20] text-[#F1F5F9]'
-                  : 'border-[#E2E8F0] bg-white/95 text-[#0F172A]'
-              }`}
-            >
-              <span
-                className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#34D399] ${
-                  isRouterActive ? 'animate-ping' : ''
-                }`}
-              />
-              Alex · Smart Router
-            </div>
-          </Html>
-        ) : null}
       </group>
 
       {/* Desk 2: Requirements / Liam (Mid-Left Inside Office) */}
@@ -326,24 +306,6 @@ function CentralOpenOffice({
         {isReqActive ? (
           <ActiveBlinkBeacon color="#38BDF8" innerRadius={0.6} outerRadius={0.82} height={1.2} />
         ) : null}
-        {labelsMode === 'all' || isReqActive ? (
-          <Html position={[0, 1.05, 0]} center style={{ pointerEvents: 'none' }}>
-            <div
-              className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold shadow-md transition-all ${
-                isReqActive
-                  ? 'animate-tectonic-beacon border-[#38BDF8] bg-[#151B20] text-[#F1F5F9]'
-                  : 'border-[#E2E8F0] bg-white/95 text-[#0F172A]'
-              }`}
-            >
-              <span
-                className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#38BDF8] ${
-                  isReqActive ? 'animate-ping' : ''
-                }`}
-              />
-              Requirements
-            </div>
-          </Html>
-        ) : null}
       </group>
     </group>
   )
@@ -351,20 +313,16 @@ function CentralOpenOffice({
 
 function ExternalWing({
   position,
-  label,
   accentHex,
   isActive,
   hasErrorPulse,
-  labelsMode,
   variant,
   onSelect,
 }: {
   position: readonly [number, number, number]
-  label: string
   accentHex: string
   isActive: boolean
   hasErrorPulse: boolean
-  labelsMode: 'active' | 'all'
   variant: 'content' | 'guardrails' | 'memory' | 'process' | 'tools'
   onSelect: () => void
 }) {
@@ -491,26 +449,6 @@ function ExternalWing({
       {isActive ? (
         <ActiveBlinkBeacon color={effColor} innerRadius={1.65} outerRadius={1.86} height={1.82} />
       ) : null}
-
-      {labelsMode === 'all' || isActive ? (
-        <Html position={[0, 2.05, 0]} center distanceFactor={12} style={{ pointerEvents: 'none' }}>
-          <div
-            className={`whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold shadow-md transition-all ${
-              isActive
-                ? 'animate-tectonic-beacon border-[#34D399] bg-[#151B20] text-[#F1F5F9]'
-                : 'border-[#E2E8F0] bg-white/95 text-[#0F172A]'
-            }`}
-          >
-            <span
-              className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle ${
-                isActive ? 'animate-ping' : ''
-              }`}
-              style={{ backgroundColor: effColor }}
-            />
-            {label}
-          </div>
-        </Html>
-      ) : null}
     </group>
   )
 }
@@ -519,11 +457,10 @@ function OfficeSceneContent({
   activeIdx,
   scrollProgressRef,
   orbit360,
-  labelsMode,
   hasErrorPulse,
   darkMode = false,
   onSelectStation,
-}: Omit<ThreeLivingOfficeProps, 'fallback2D'>) {
+}: Omit<ThreeLivingOfficeProps, 'fallback2D' | 'labelsMode'>) {
   const controlsRef = useRef<OrbitControlsImpl>(null)
   const { camera } = useThree()
   const manualDraggingRef = useRef(false)
@@ -607,7 +544,6 @@ function OfficeSceneContent({
 
       <CentralOpenOffice
         activeIdx={activeIdx}
-        labelsMode={labelsMode}
         onSelectStation={onSelectStation}
       />
 
@@ -619,11 +555,9 @@ function OfficeSceneContent({
             <SkyBridge from={w.bridgeFrom} to={ch.position3D} active={isCurrent} />
             <ExternalWing
               position={ch.position3D}
-              label={ch.shortLabel.replace('● ', '')}
               accentHex={ch.accentHex}
               isActive={isCurrent}
               hasErrorPulse={hasErrorPulse}
-              labelsMode={labelsMode}
               variant={w.variant}
               onSelect={() => onSelectStation(w.idx)}
             />
@@ -658,16 +592,17 @@ export default function ThreeLivingOffice({
   activeIdx,
   scrollProgressRef,
   orbit360,
-  labelsMode,
+  labelsMode: _labelsMode,
   hasErrorPulse,
   darkMode = false,
   onSelectStation,
   fallback2D,
 }: ThreeLivingOfficeProps) {
+  void _labelsMode
   return (
     <CanvasErrorBoundary fallback={fallback2D}>
       <Canvas
-        shadows
+        shadows="percentage"
         dpr={[1, 1.75]}
         camera={{ position: [11.2, 8.8, 11.2], fov: 35 }}
         className="h-full w-full"
@@ -676,7 +611,6 @@ export default function ThreeLivingOffice({
           activeIdx={activeIdx}
           scrollProgressRef={scrollProgressRef}
           orbit360={orbit360}
-          labelsMode={labelsMode}
           hasErrorPulse={hasErrorPulse}
           darkMode={darkMode}
           onSelectStation={onSelectStation}

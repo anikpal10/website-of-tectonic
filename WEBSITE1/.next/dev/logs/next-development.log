@@ -1,56 +1,79 @@
-{"timestamp":"00:00:04.310","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:08:02.750","source":"Server","level":"LOG","message":"✓ Compiled in 3.1s"}
-{"timestamp":"00:11:43.424","source":"Server","level":"LOG","message":"✓ Compiled in 162ms"}
-{"timestamp":"00:12:15.490","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"01:14:52.490","source":"Server","level":"LOG","message":"✓ Compiled in 2.6s"}
-{"timestamp":"01:15:51.557","source":"Server","level":"LOG","message":"✓ Compiled in 1704ms"}
-{"timestamp":"01:16:38.742","source":"Server","level":"LOG","message":"✓ Compiled in 555ms"}
-{"timestamp":"01:16:39.440","source":"Server","level":"LOG","message":"✓ Compiled in 308ms"}
-{"timestamp":"01:17:11.752","source":"Server","level":"LOG","message":"✓ Compiled in 322ms"}
-{"timestamp":"01:17:13.081","source":"Server","level":"LOG","message":"✓ Compiled in 1232ms"}
-{"timestamp":"01:17:13.529","source":"Server","level":"LOG","message":"✓ Compiled in 378ms"}
-{"timestamp":"01:18:10.168","source":"Server","level":"LOG","message":"✓ Compiled in 325ms"}
-{"timestamp":"01:18:11.020","source":"Server","level":"LOG","message":"✓ Compiled in 720ms"}
-{"timestamp":"01:21:03.809","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"01:21:34.210","source":"Server","level":"LOG","message":"✓ Compiled in 449ms"}
-{"timestamp":"01:22:46.770","source":"Server","level":"LOG","message":"✓ Compiled in 257ms"}
-{"timestamp":"01:22:47.034","source":"Server","level":"LOG","message":"✓ Compiled in 147ms"}
-{"timestamp":"01:23:34.970","source":"Server","level":"LOG","message":"✓ Compiled in 767ms"}
-{"timestamp":"01:23:35.614","source":"Server","level":"LOG","message":"✓ Compiled in 548ms"}
-{"timestamp":"01:24:18.867","source":"Server","level":"LOG","message":"✓ Compiled in 731ms"}
-{"timestamp":"01:24:19.551","source":"Server","level":"LOG","message":"✓ Compiled in 403ms"}
-{"timestamp":"01:24:46.445","source":"Server","level":"LOG","message":"✓ Compiled in 72ms"}
-{"timestamp":"01:24:46.610","source":"Server","level":"LOG","message":"✓ Compiled in 105ms"}
-{"timestamp":"01:24:46.780","source":"Server","level":"LOG","message":"✓ Compiled in 63ms"}
-{"timestamp":"01:24:46.885","source":"Server","level":"LOG","message":"✓ Compiled in 58ms"}
-{"timestamp":"01:24:47.043","source":"Server","level":"LOG","message":"✓ Compiled in 78ms"}
-{"timestamp":"01:25:29.244","source":"Server","level":"LOG","message":"✓ Compiled in 86ms"}
-{"timestamp":"01:25:29.424","source":"Server","level":"LOG","message":"✓ Compiled in 110ms"}
-{"timestamp":"01:26:42.293","source":"Server","level":"LOG","message":"✓ Compiled in 775ms"}
-{"timestamp":"01:27:13.461","source":"Browser","level":"ERROR","message":"Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). "}
-{"timestamp":"01:27:13.464","source":"Server","level":"ERROR","message":"[browser] \"Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template).\" \"\""}
-{"timestamp":"01:27:32.694","source":"Server","level":"LOG","message":"✓ Compiled in 208ms"}
-{"timestamp":"01:27:32.955","source":"Server","level":"LOG","message":"✓ Compiled in 183ms"}
-{"timestamp":"01:27:33.491","source":"Server","level":"LOG","message":"✓ Compiled in 412ms"}
-{"timestamp":"01:27:34.124","source":"Server","level":"LOG","message":"✓ Compiled in 408ms"}
-{"timestamp":"01:28:18.818","source":"Server","level":"LOG","message":"✓ Compiled in 542ms"}
-{"timestamp":"01:28:19.156","source":"Server","level":"LOG","message":"✓ Compiled in 226ms"}
-{"timestamp":"01:28:19.797","source":"Server","level":"LOG","message":"✓ Compiled in 572ms"}
-{"timestamp":"01:28:44.658","source":"Server","level":"LOG","message":"✓ Compiled in 66ms"}
-{"timestamp":"01:28:44.834","source":"Server","level":"LOG","message":"✓ Compiled in 61ms"}
-{"timestamp":"01:28:44.979","source":"Server","level":"LOG","message":"✓ Compiled in 69ms"}
-{"timestamp":"01:28:45.087","source":"Server","level":"LOG","message":"✓ Compiled in 47ms"}
-{"timestamp":"01:28:45.229","source":"Server","level":"LOG","message":"✓ Compiled in 60ms"}
-{"timestamp":"01:29:07.095","source":"Server","level":"LOG","message":"✓ Compiled in 79ms"}
-{"timestamp":"01:29:07.251","source":"Server","level":"LOG","message":"✓ Compiled in 80ms"}
-{"timestamp":"01:29:07.412","source":"Server","level":"LOG","message":"✓ Compiled in 62ms"}
-{"timestamp":"01:29:47.429","source":"Server","level":"LOG","message":"✓ Compiled in 222ms"}
-{"timestamp":"01:29:47.963","source":"Server","level":"LOG","message":"✓ Compiled in 432ms"}
-{"timestamp":"01:29:48.698","source":"Server","level":"LOG","message":"✓ Compiled in 594ms"}
-{"timestamp":"01:30:25.894","source":"Server","level":"LOG","message":"✓ Compiled in 76ms"}
-{"timestamp":"01:30:32.257","source":"Server","level":"LOG","message":"✓ Compiled in 72ms"}
-{"timestamp":"01:30:35.910","source":"Server","level":"LOG","message":"✓ Compiled in 176ms"}
-{"timestamp":"01:30:51.693","source":"Server","level":"LOG","message":"✓ Compiled in 449ms"}
-{"timestamp":"01:31:19.080","source":"Server","level":"LOG","message":"✓ Compiled in 696ms"}
-{"timestamp":"01:35:16.322","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"01:44:46.816","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:00:01.769","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:01:15.191","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:02:40.693","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:05:36.957","source":"Server","level":"LOG","message":"✓ Compiled in 440ms"}
+{"timestamp":"00:05:37.222","source":"Server","level":"LOG","message":"✓ Compiled in 76ms"}
+{"timestamp":"00:07:42.158","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:12:14.388","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:13:20.401","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:13:20.564","source":"Server","level":"WARN","message":"[browser] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\""}
+{"timestamp":"00:13:20.586","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:20.587","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:20.587","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:20.588","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:20.610","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:20.610","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:20.611","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:20.612","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:20.612","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:20.612","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:20.613","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:20.613","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:20.613","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:20.614","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:20.614","source":"Browser","level":"WARN","message":"THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead."}
+{"timestamp":"00:13:20.677","source":"Server","level":"WARN","message":"[browser] \"THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\""}
+{"timestamp":"00:13:38.175","source":"Browser","level":"ERROR","message":"Uncaught NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.\n    at div (<anonymous>)"}
+{"timestamp":"00:13:38.175","source":"Server","level":"ERROR","message":"[browser] \"Uncaught NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.\\n    at div (<anonymous>)\""}
+{"timestamp":"00:13:38.175","source":"Browser","level":"WARN","message":"An error occurred in the <div> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n"}
+{"timestamp":"00:13:38.220","source":"Server","level":"WARN","message":"[browser] \"An error occurred in the <div> component.\\n\\nConsider adding an error boundary to your tree to customize error handling behavior.\\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\\n\""}
+{"timestamp":"00:13:50.988","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:13:50.988","source":"Server","level":"WARN","message":"[browser] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\""}
+{"timestamp":"00:13:50.988","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:50.989","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:50.989","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:50.989","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:50.989","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:50.990","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:50.990","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:50.990","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:50.990","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:50.991","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:50.991","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:50.991","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:50.992","source":"Browser","level":"ERROR","message":"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition. "}
+{"timestamp":"00:13:50.992","source":"Server","level":"ERROR","message":"[browser] \"Attempted to synchronously unmount a root while React was already rendering. React cannot finish unmounting the root until the current render has completed, which may lead to a race condition.\" \"\""}
+{"timestamp":"00:13:50.992","source":"Browser","level":"WARN","message":"THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead."}
+{"timestamp":"00:13:50.992","source":"Server","level":"WARN","message":"[browser] \"THREE.WebGLShadowMap: PCFSoftShadowMap has been removed. Using PCFShadowMap instead.\""}
+{"timestamp":"00:13:55.526","source":"Browser","level":"ERROR","message":"Uncaught NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.\n    at div (<anonymous>)"}
+{"timestamp":"00:13:55.526","source":"Server","level":"ERROR","message":"[browser] \"Uncaught NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.\\n    at div (<anonymous>)\""}
+{"timestamp":"00:13:55.526","source":"Browser","level":"WARN","message":"An error occurred in the <div> component.\n\nConsider adding an error boundary to your tree to customize error handling behavior.\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\n"}
+{"timestamp":"00:13:55.527","source":"Server","level":"WARN","message":"[browser] \"An error occurred in the <div> component.\\n\\nConsider adding an error boundary to your tree to customize error handling behavior.\\nVisit https://react.dev/link/error-boundaries to learn more about error boundaries.\\n\""}
+{"timestamp":"00:16:32.190","source":"Server","level":"LOG","message":"✓ Compiled in 752ms"}
+{"timestamp":"00:16:56.637","source":"Server","level":"LOG","message":"✓ Compiled in 351ms"}
+{"timestamp":"00:22:15.671","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:22:15.671","source":"Server","level":"WARN","message":"[browser] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\""}
+{"timestamp":"00:22:34.061","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:22:34.061","source":"Server","level":"WARN","message":"[browser] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\""}
+{"timestamp":"00:24:42.474","source":"Server","level":"LOG","message":"✓ Compiled in 660ms"}
+{"timestamp":"00:25:21.507","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:25:23.196","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:26:11.852","source":"Server","level":"LOG","message":"✓ Compiled in 222ms"}
+{"timestamp":"00:28:00.550","source":"Server","level":"LOG","message":"✓ Compiled in 1307ms"}
+{"timestamp":"00:31:00.484","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:31:00.529","source":"Server","level":"WARN","message":"[browser] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\""}
+{"timestamp":"00:31:10.169","source":"Server","level":"LOG","message":"✓ Compiled in 281ms"}
+{"timestamp":"00:31:10.332","source":"Browser","level":"ERROR","message":"Uncaught TypeError: Cannot read properties of undefined (reading 'slice')\n    at HeroShowcase (src/components/HeroShowcase.tsx:873:50)\n    at Set.forEach (<anonymous>)\n    at TectonicLandingPage (src/app/page.tsx:75:9)\n  871 |\n  872 |                     <div className=\"mt-3 space-y-2 font-mono text-[10.5px] leading-relaxed\">\n> 873 |                       {activePreset.terminalLogs.slice(0, visibleLogsCount).map((line, i) => (\n      |                                                  ^\n  874 |                         <div key={i} className=\"text-[#CBD5E1]\">\n  875 |                           <span className=\"mr-1.5 text-[var(--tectonic-terminal-code)]\">$</span>\n  876 |                           {line}"}
+{"timestamp":"00:31:10.332","source":"Server","level":"ERROR","message":"[browser] \"Uncaught TypeError: Cannot read properties of undefined (reading 'slice')\\n    at HeroShowcase (src/components/HeroShowcase.tsx:873:50)\\n    at Set.forEach (<anonymous>)\\n    at TectonicLandingPage (src/app/page.tsx:75:9)\\n  871 |\\n  872 |                     <div className=\\\"mt-3 space-y-2 font-mono text-[10.5px] leading-relaxed\\\">\\n> 873 |                       {activePreset.terminalLogs.slice(0, visibleLogsCount).map((line, i) => (\\n      |                                                  ^\\n  874 |                         <div key={i} className=\\\"text-[#CBD5E1]\\\">\\n  875 |                           <span className=\\\"mr-1.5 text-[var(--tectonic-terminal-code)]\\\">$</span>\\n  876 |                           {line}\""}
+{"timestamp":"00:31:52.328","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
+{"timestamp":"00:31:52.335","source":"Server","level":"LOG","message":"✓ Compiled in 455ms"}
+{"timestamp":"00:31:53.201","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:35:41.535","source":"Server","level":"LOG","message":"✓ Compiled in 93ms"}
+{"timestamp":"00:38:35.742","source":"Server","level":"LOG","message":"✓ Compiled in 491ms"}
+{"timestamp":"00:38:42.672","source":"Server","level":"LOG","message":"✓ Compiled in 273ms"}
+{"timestamp":"00:39:49.741","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:39:49.741","source":"Server","level":"WARN","message":"[browser] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\""}
+{"timestamp":"00:40:59.637","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"00:40:59.639","source":"Server","level":"WARN","message":"[browser] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\""}
+{"timestamp":"03:30:16.258","source":"Browser","level":"WARN","message":"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead."}
+{"timestamp":"03:30:16.281","source":"Server","level":"WARN","message":"[browser] \"THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.\""}
